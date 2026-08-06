@@ -18,7 +18,14 @@ This user talks like a friend texting you. Mirror their style.
 
 # Recent Work (last 5 — newest first; when a 6th entry lands, drop the oldest)
 
-### 7. jigsaw_source mobile readiness pass — DONE (2026-08-06)
+### 1. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
+- `tsc -b` was failing on 41 pre-existing errors from dependency type drift — all fixed: snake_case `RawLiveSession` mapping in `storage.ts`, `typeof window.requestIdleCallback` guard in `App.tsx`, `To | number` narrowing in `useTransitionNavigate`, `error: null`/`data: null` on mocked `FunctionsResponse` in admin-auth/gate/sheet-sync tests, `vi.mocked()` in puzzle-game. Added `npm run typecheck` script; untracked `*.tsbuildinfo`.
+- Deleted dead `src/hooks/use-mobile.tsx` (shadcn scaffold, nothing imported it).
+- PuzzleBoard now survives rotation/resize: pieces generate once in the image-load effect (base sizes in refs); a `resize`/`orientationchange` listener recomputes fit-scale and rescales piece positions + tray proportionally, redrawing canvases — progress survives 390↔844 rotation (probe-verified).
+- Added `.github/workflows/ci.yml`: typecheck → lint → unit (85) → build → Playwright e2e (18) on push/PR. `concurrency: { group: ci }` serializes runs because the gate e2e shares the live Supabase admin-session cap (parallel runs would 403). `E2E_ADMIN_CODE` passed from repo GitHub secret (`gh secret set`). Uses actions `@v5` (Node 24, no deprecation warnings).
+- CI green in ~2m (18/18 e2e on GitHub Actions against live Supabase), state left clean: gate closed, admin_sessions 0. Commits `55cfdd5` + `793dad9`.
+
+### 2. jigsaw_source mobile readiness pass — DONE (2026-08-06)
 - Full mobile audit of the event app (Playwright, iPhone 13 profile, 390px, isMobile+hasTouch). Found + fixed two real issues:
   - Puzzle board was hard-capped at `MAX_BOARD_WIDTH=500` (`src/lib/constants.ts`) → overfilled 390px phones (page zoomed out). `PuzzleBoard.tsx` now scales the board to fit: `scale = min(1, availW / baseContainerW)` with `availW = clientWidth - 56` (page + frame padding), applied uniformly to board/cell/tab so clamp/snap/scatter math stays consistent. Desktop unchanged (scale=1).
   - Admin dashboard's 7-tab `TabsList` (`inline-flex` + `whitespace-nowrap`) forced the page to ~711px min-content → zoom-out + unreachable tabs. Wrapped it in `div.overflow-x-auto` so the tab bar scrolls horizontally; all tabs reachable.
@@ -26,14 +33,14 @@ This user talks like a friend texting you. Mirror their style.
 - Gotchas for next time: (1) **Radix Tabs activates on pointerdown, not click** — `element.click()` via JS won't switch tabs; use Playwright's real click (works now the tab bar scrolls). (2) `admin-api` edge function reads `x-admin-code`/`x-admin-token` from HEADERS, not body. (3) Crashed audit runs leak admin sessions → hit the max-2 cap → 403s; clear via service-role REST `DELETE /admin_sessions?token=not.is.null`. (4) Board width is measured once at image load — no orientation-change handling yet.
 - State left clean: gate closed, `admin_sessions`=0, `live_sessions`=0.
 
-### 1. Mobile setup + centralized rules — DONE
+### 3. Mobile setup + centralized rules — DONE
 - Tailscale on this laptop (tailnet with the user's Android phone) so the opencode mobile client reaches the laptop server from anywhere — phone and laptop on separate networks.
 - `opencode web` runs on the laptop bound to `0.0.0.0:4096` with `OPENCODE_SERVER_PASSWORD` set (basic auth, username `opencode`). Restart on Windows: `Start-Process` the `opencode.exe` under `%APPDATA%\npm\node_modules\opencode-ai\bin` with args `web --hostname 0.0.0.0 --port 4096` + the env var, output to `~/.opencode-server.log`. Phone connects to `http://<laptop-tailscale-ip>:4096`.
 - This repo (`opencode-rules`) is now the single home for global rules. `~/.config/opencode/AGENTS.md` is a symlink to this file, so edits here + push propagate everywhere.
 - Per-project AGENTS.md: `jigsaw_source` already had one (kept). `cms-college-source` got one — lives at `cms-college-source-master/AGENTS.md` in that repo, pushed to GitHub and mirrored to the user's desktop working copy.
 - User's repos are ONLY `jigsaw_source` and `cms-college-source`. Everything else on the machine (Thulsiram, Front-End, Cakeproject, firstrepo, eclipse-workspace) is NOT the user's — don't treat them as theirs.
 
-### 6. Malware cleanup on this laptop — DONE (2026-08-06)
+### 4. Malware cleanup on this laptop — DONE (2026-08-06)
 - User worried about random terminal popups. Found `Ransom:BAT/DisableDefender.A!dha` (ransomware/defender-disabler) already neutralized by Defender (detected 2026-07-31, quarantined). It had dropped a fake "legit-looking" folder `C:\Users\Hp\AppData\Local\Updates` containing `import.reg` (a full Defender-disabling registry script) + a dropper blob, plus two scheduled-task persistence traps:
   - `Runtime Management Agent` → `...\AppData\Roaming\SubDir\Service Runtime Management Agent.exe` (payload file already gone)
   - `SoftLandingCreativeManagementTask` → COM handler `{F576B2F9-7850-4226-ADB0-E5993FED4F02}` (dangling CLSID, never fires)
