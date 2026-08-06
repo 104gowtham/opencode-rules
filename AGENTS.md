@@ -18,7 +18,16 @@ This user talks like a friend texting you. Mirror their style.
 
 # Recent Work (last 5 — newest first; when a 6th entry lands, drop the oldest)
 
-### 1. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
+### 1. jigsaw_source overnight audit + security fixes — DONE (2026-08-07)
+- Read every page/component/hook/lib/edge-function/migration in jigsaw_source. 4 real issues found + fixed, committed `96c2faf`, pushed, redeployed to Cloudflare.
+  - **CSV formula injection** (`src/lib/storage.ts`): player-entered fields exported raw → cells starting `=`,`+`,`-`,`@` became live spreadsheet formulas. New exported `csvCell()` doubles embedded quotes + prefixes `'`; `downloadPlayersCSV` uses it. +3 unit tests (88 total).
+  - **Silent-fail admin actions**: `deleteLevel`/`clearPlayers` always toasted success (edge result discarded; `.catch()` was dead code). Now return `{ok,error}` + honest failure toasts.
+  - **Dead hover/hint code** (`Index.tsx`): empty `onMouseOver` div meant menu hints could never render. Added `onMouseEnter`/`onMouseLeave` props to `GameMenuItem`, wired them in.
+  - **Side effects in a `setState` updater** (`PuzzleBoard.handlePointerUp`): `onPiecePlaced`/`setCompleted` ran inside `setPieces(prev=>…)` (double-invoked in StrictMode). Refactored to compute outside, pass plain value.
+- Verified: theme vars exist (`bg-muted`/`text-primary`/`border-border` render), `public/ref.mp4` present, RLS hardening intact across all 12 migrations. Checks: typecheck 0/0, lint 0/0, unit 88/88, build green, Playwright e2e 18/18 live (~48s). State clean (admin_sessions 0, live_sessions 0). Cloudflare `jigsaw-protocol.pages.dev` SPA fallback re-verified (`_redirects` present in dist, no `404.html`).
+- Bonus: user asked whether screen-off == sleep before leaving the audit running overnight. This machine's power plan has display-off AND sleep both `0` (never) on AC/DC; hibernate disabled. Caution: the **lid-close action setting is absent from the Windows power plan** on this HP (firmware/BIOS-controlled) — tell them to leave the lid open or set it in BIOS.
+
+### 2. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
 - `tsc -b` was failing on 41 pre-existing errors from dependency type drift — all fixed: snake_case `RawLiveSession` mapping in `storage.ts`, `typeof window.requestIdleCallback` guard in `App.tsx`, `To | number` narrowing in `useTransitionNavigate`, `error: null`/`data: null` on mocked `FunctionsResponse` in admin-auth/gate/sheet-sync tests, `vi.mocked()` in puzzle-game. Added `npm run typecheck` script; untracked `*.tsbuildinfo`.
 - Deleted dead `src/hooks/use-mobile.tsx` (shadcn scaffold, nothing imported it).
 - PuzzleBoard now survives rotation/resize: pieces generate once in the image-load effect (base sizes in refs); a `resize`/`orientationchange` listener recomputes fit-scale and rescales piece positions + tray proportionally, redrawing canvases — progress survives 390↔844 rotation (probe-verified).
