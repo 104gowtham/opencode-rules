@@ -18,14 +18,20 @@ This user talks like a friend texting you. Mirror their style.
 
 # Recent Work (last 5 — newest first; when a 6th entry lands, drop the oldest)
 
-### 1. jigsaw_source: projector scoreboard + unranked practice bay — DONE (2026-08-07)
+### 1. jigsaw_source: Live Sessions cleanup — ended sessions hidden from the Live tab + DB purge — DONE (2026-08-07)
+- User's test run left a `FINISHED` row in the admin Live Sessions list forever. Root cause: `list_sessions` returns every row (no status filter) and `AdminLiveSessions` filtered only by phase — so ended sessions lingered in the tab indefinitely. The lifecycle itself was FINE (diagnosed live: row showed `FINISHED`, so `end()` fired on completion). Session rows were never deleted for playing phases either.
+- Fix: `AdminLiveSessions.tsx` hides non-active sessions by default with a **Show Ended (N)** toggle + "N ended" header count (audit still reachable). Migration `20260807120000_live_session_purge.sql` re-schedules the `jigsaw-live-sweep` cron to delete abandoned gate-waiters (any status) idle >3 min, keep mid-puzzle idle>5min → disconnected, and purge fully-ended rows older than 1 day (finished games already have player_records).
+- QA: unit 119/119 (+3), typecheck/lint/build green. `supabase db push` + manual `wrangler pages deploy dist --project-name jigsaw-protocol`. Verified live: 0 rows default, gowtham row only after Show Ended.
+- **Deploy lesson (repeat visit):** Cloudflare Pages project `jigsaw-protocol` has **Git Provider: No** — pushes do NOT auto-deploy. Deploy manually with wrangler (it IS logged in here). Diagnostic Playwright runs leak admin sessions → clear via service-role REST; service_role key comes from `npx supabase projects api-keys` (parse the `eyJ…` token; `admin_sessions` column is `token`, not `id`).
+
+### 2. jigsaw_source: projector scoreboard + unranked practice bay — DONE (2026-08-07)
 - Two new features shipped same day as the adaptive cutoffs (commit `44d4d29`):
   - `/display` — wall/TV scoreboard: 4s auto-refresh of the bracket leaderboard, huge podium cards + standings, round badge, R1/R2 cut + R3 podium footer, LIVE/STANDBY + link-lost/stale indicators, live clock.
   - `/practice` — unranked tutorial kiosk on the home menu: ops-briefing steps then a real 3×3 easy puzzle. No gate, no player details, no live session, no scores, no timer. Lives entirely OFF the event clock — HOD-proof.
 - QA: unit 116/116 (+8), typecheck 0/0, lint 0/0, build green, e2e 20/20. Pushed, deployed (`/display` + `/practice` 200 on `jigsaw-protocol.pages.dev`). Live state clean: gate closed, admin_sessions 0.
 - **Flake lessons (repeat visits):** (1) gate.spec still times out under machine load → leaks 2 admin sessions → next run 403s on every admin login; clear via service-role REST `DELETE /admin_sessions?token=not.is.null`. (2) Playwright routes match **LIFO** — a specific mock must be registered AFTER the generic one or the generic wins.
 
-### 2. jigsaw_source: adaptive host-confirmed bracket cutoffs — DONE (2026-08-07)
+### 3. jigsaw_source: adaptive host-confirmed bracket cutoffs — DONE (2026-08-07)
 - Bracket rounds no longer hard-code 30/15/3 — **adaptive cutoffs**: suggestion = ⌈finishers ÷ 2⌉ (`suggestCutoff` in `src/lib/bracket.ts` + `supabase/functions/_shared/bracket.ts`), host confirms or overrides per round in `AdminBracket.tsx` (per-round Set Cut + "Use suggestion"), `podiumSize` (1–10) configurable for R3.
 - Cut marks only apply once confirmed (`confirmedCut(config, round)`); R1/R2 leaderboard stays IN PROGRESS until the round's cut is set; R3 podium = least-time finishers first, then most-recently-eliminated, top `podiumSize`.
 - `set_round` MERGES `{round?, cutoffs?, podiumSize?}` into `settings.bracket` (no replace); new `get_bracket` action; `bracket-api` leaderboard returns `cutoffs`/`podiumSize`. `DifficultyBriefing.tsx` is rule-based (no hard-coded numbers).
@@ -33,7 +39,7 @@ This user talks like a friend texting you. Mirror their style.
 - Full QA: unit 108/108, typecheck 0/0, lint 0/0, build green, Playwright e2e 18/18 (~60s) incl. autoplay assertion. Committed `dff78bd`, pushed, pages redeployed (`jigsaw-protocol.pages.dev` 200). Live state clean: gate closed, `bracket` key removed, admin_sessions 0.
 - **Flake lesson:** full `npm test` under heavy machine load failed player-setup/puzzle-game with escalating "Test timed out in 5000ms" (1→4→8 failures); at idle it's 108/108 in ~30s. Load flake, NOT a code bug — retry idle.
 
-### 3. jigsaw_source overnight audit + security fixes — DONE (2026-08-07)
+### 4. jigsaw_source overnight audit + security fixes — DONE (2026-08-07)
 - Read every page/component/hook/lib/edge-function/migration in jigsaw_source. 4 real issues found + fixed, committed `96c2faf`, pushed, redeployed to Cloudflare.
   - **CSV formula injection** (`src/lib/storage.ts`): player-entered fields exported raw → cells starting `=`,`+`,`-`,`@` became live spreadsheet formulas. New exported `csvCell()` doubles embedded quotes + prefixes `'`; `downloadPlayersCSV` uses it. +3 unit tests (88 total).
   - **Silent-fail admin actions**: `deleteLevel`/`clearPlayers` always toasted success (edge result discarded; `.catch()` was dead code). Now return `{ok,error}` + honest failure toasts.
@@ -42,20 +48,12 @@ This user talks like a friend texting you. Mirror their style.
 - Verified: theme vars exist (`bg-muted`/`text-primary`/`border-border` render), `public/ref.mp4` present, RLS hardening intact across all 12 migrations. Checks: typecheck 0/0, lint 0/0, unit 88/88, build green, Playwright e2e 18/18 live (~48s). State clean (admin_sessions 0, live_sessions 0). Cloudflare `jigsaw-protocol.pages.dev` SPA fallback re-verified (`_redirects` present in dist, no `404.html`).
 - Bonus: user asked whether screen-off == sleep before leaving the audit running overnight. This machine's power plan has display-off AND sleep both `0` (never) on AC/DC; hibernate disabled. Caution: the **lid-close action setting is absent from the Windows power plan** on this HP (firmware/BIOS-controlled) — tell them to leave the lid open or set it in BIOS.
 
-### 4. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
+### 5. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
 - `tsc -b` was failing on 41 pre-existing errors from dependency type drift — all fixed: snake_case `RawLiveSession` mapping in `storage.ts`, `typeof window.requestIdleCallback` guard in `App.tsx`, `To | number` narrowing in `useTransitionNavigate`, `error: null`/`data: null` on mocked `FunctionsResponse` in admin-auth/gate/sheet-sync tests, `vi.mocked()` in puzzle-game. Added `npm run typecheck` script; untracked `*.tsbuildinfo`.
 - Deleted dead `src/hooks/use-mobile.tsx` (shadcn scaffold, nothing imported it).
 - PuzzleBoard now survives rotation/resize: pieces generate once in the image-load effect (base sizes in refs); a `resize`/`orientationchange` listener recomputes fit-scale and rescales piece positions + tray proportionally, redrawing canvases — progress survives 390↔844 rotation (probe-verified).
 - Added `.github/workflows/ci.yml`: typecheck → lint → unit (85) → build → Playwright e2e (18) on push/PR. `concurrency: { group: ci }` serializes runs because the gate e2e shares the live Supabase admin-session cap (parallel runs would 403). `E2E_ADMIN_CODE` passed from repo GitHub secret (`gh secret set`). Uses actions `@v5` (Node 24, no deprecation warnings).
 - CI green in ~2m (18/18 e2e on GitHub Actions against live Supabase), state left clean: gate closed, admin_sessions 0. Commits `55cfdd5` + `793dad9`.
-
-### 5. jigsaw_source mobile readiness pass — DONE (2026-08-06)
-- Full mobile audit of the event app (Playwright, iPhone 13 profile, 390px, isMobile+hasTouch). Found + fixed two real issues:
-  - Puzzle board was hard-capped at `MAX_BOARD_WIDTH=500` (`src/lib/constants.ts`) → overfilled 390px phones (page zoomed out). `PuzzleBoard.tsx` now scales the board to fit: `scale = min(1, availW / baseContainerW)` with `availW = clientWidth - 56` (page + frame padding), applied uniformly to board/cell/tab so clamp/snap/scatter math stays consistent. Desktop unchanged (scale=1).
-  - Admin dashboard's 7-tab `TabsList` (`inline-flex` + `whitespace-nowrap`) forced the page to ~711px min-content → zoom-out + unreachable tabs. Wrapped it in `div.overflow-x-auto` so the tab bar scrolls horizontally; all tabs reachable.
-- Audit result: home/options/player-setup + all 7 admin tabs + open-gate player flow → `/play` all `inner=390 scrollWidth=390`, 0 horizontal overflow, 0 console errors. Checks: unit 85/85, lint 0/0, build green, e2e 18/18. Committed + pushed (`d6dd729`). Repo AGENTS.md entry added there too.
-- Gotchas for next time: (1) **Radix Tabs activates on pointerdown, not click** — `element.click()` via JS won't switch tabs; use Playwright's real click (works now the tab bar scrolls). (2) `admin-api` edge function reads `x-admin-code`/`x-admin-token` from HEADERS, not body. (3) Crashed audit runs leak admin sessions → hit the max-2 cap → 403s; clear via service-role REST `DELETE /admin_sessions?token=not.is.null`. (4) Board width is measured once at image load — no orientation-change handling yet.
-- State left clean: gate closed, `admin_sessions`=0, `live_sessions`=0.
 
 # Machine notes (permanent, not recent work)
 - User's repos are ONLY `jigsaw_source` and `cms-college-source`. Everything else on the machine (Thulsiram, Front-End, Cakeproject, firstrepo, eclipse-workspace) is NOT the user's — don't treat them as theirs.
