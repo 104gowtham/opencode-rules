@@ -68,3 +68,13 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 - PuzzleBoard now survives rotation/resize: pieces generate once in the image-load effect (base sizes in refs); a `resize`/`orientationchange` listener recomputes fit-scale and rescales piece positions + tray proportionally, redrawing canvases — progress survives 390↔844 rotation (probe-verified).
 - Added `.github/workflows/ci.yml`: typecheck → lint → unit (85) → build → Playwright e2e (18) on push/PR. `concurrency: { group: ci }` serializes runs because the gate e2e shares the live Supabase admin-session cap (parallel runs would 403). `E2E_ADMIN_CODE` passed from repo GitHub secret (`gh secret set`). Uses actions `@v5` (Node 24, no deprecation warnings).
 - CI green in ~2m (18/18 e2e on GitHub Actions against live Supabase), state left clean: gate closed, admin_sessions 0. Commits `55cfdd5` + `793dad9`.
+
+# Connections (wired up 2026-08-22 — all three authed and verified)
+- **GitHub**: `gh` CLI v2.98.0 (winget). Logged in as `lucifer098123-beep`, token in Windows keyring, scopes `gist, read:org, repo` → full private-repo access. Git protocol https. Remote MCP endpoint `https://api.githubcopilot.com/mcp/` accepts this token (verified HTTP 200).
+- **Cloudflare**: `wrangler` v4.125.0 (npm global). OAuth login as `lucifer098123@gmail.com`. Account ID: `6661ee3eca1170d34f41487b48670432`. Credentials: `%APPDATA%\xdg.config\.wrangler\config\default.toml`. jigsaw_source Pages git integration already auto-deploys on push to main (see Recent Work #1).
+- **Supabase**: CLI v2.115.0 via the npm package `supabase` (NOT on winget/scoop — the npm package wraps the official binary; don't hunt for installers). Logged in. Projects:
+  - `jigsaw_player_database` — ref `qfnstbrdzhajnlkstvzi`, org `kemwovlwbfwggypeczux`, South Asia (Mumbai)
+  - `mindmatrix` — ref `zcyncfsnpsiydsmfjepk`, org `vercel_icfg_2OZijY1ar9lWTcB7ZOd0DSMp`, East US (N. Virginia)
+  - Quirk: `supabase login` refuses non-TTY ("provide --token flag") — run it in a real terminal or use `--token sbp_...`.
+- Global rules copy of this file lives at `~/.config/opencode/AGENTS.md`; source of truth is the `opencode-rules` repo — if they drift, sync from the repo.
+
