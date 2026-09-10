@@ -207,11 +207,24 @@ The official build plan for benny's identity-and-memory engine. Everything below
 - Each known project = a ROOM with its own shelf (project-level `AGENTS.md` + relevant category files). Walking into a room loads only that room's shelf. Other rooms stay binary — this is what keeps RAM and context cheap.
 - **Real `projects/` folder** on disk holds actual project files (each subfolder = a project). Plus a **`projects.md` overlay registry** for redirects only: name → path for projects that live elsewhere (e.g. `jigsaw_source → C:\Users\Hp\git\jigsaw_source`). Path is per-entry, user-defined, anywhere on the machine. Registry is hand-editable AND benny-editable ("add this folder to projects" appends a row).
 
-**Commands (user-facing front doors, all native to opencode: slash command + question-tool UI + shelves as storage):**
+**Commands (user-facing front doors, all native to opencode: slash command + question-tool UI + shelves as storage). The room's shelf always defines its own ritual (`/run`, `/deploy`, `/sweep-db` read it — never hardcode):**
 - `/projects` — the ROOM PICKER. Scans real `projects/` folder + merges `projects.md` redirects → lists room names → user picks → benny WALKS IN: sets working dir, reads the room's shelf (AGENTS.md + category files), summarises the project, states the previous edits, explains where it's parked/hanging right now (mid-feature? blocked? waiting on a decision?), then hands back: "here's where we are — build, fix, pivot, or park?" User steers.
 - `/ideas` — browse past ideas by category (question-tool lists categories → shows that shelf's ideas → pick one → loads the card) OR create a NEW one via plan-mode (benny asks structured questions: idea, scope, category, first step → writes a proper card into the category shelf + index).
 - `/push-git` — one-command git push: check repo state → stage → write a commit message in the repo's style → commit → push. No friction for the productively-lazy user.
 - NO `.bat` files on the Desktop — `/projects` replaces the room-key concept entirely.
+
+**THE TOOLBELT (sealed 2026-09-10, subject to growth):**
+- `/projects` — room picker + walk-in briefing
+- `/ideas` — browse past / plan new
+- `/status` — what's parked, next up, due (reminders)
+- `/status-sys` — machine vitals: RAM/disk/CPU + opencode footprint
+- `/notes` — quick-save a thought to the right shelf (tagged one-liner or full card)
+- `/run <what>` — build/dev/test via the room's ritual
+- `/deploy` — room's deploy steps + result report
+- `/sweep-db` — confirmed wipe to stage 0 (shows what will be wiped → user confirms → fires → minor.log line). jigsaw stage 0 = live_sessions/admin_sessions/player_records cleared, gate closed.
+- `/cleanup` — kill orphaned procs / leaked test instances
+- `/learn` — deliberately log a lesson to the `lessons` shelf mid-session
+- User keeps expanding this list as ideas land — update the blueprint as new doors are accepted.
 
 **Build order:** memory skeleton (`memory/` folder: `index.md`, `history/` month files, category shelf files, `projects.md`, `minor.log`) → `/projects` (room walk-in + briefing) → `/ideas` (browse + plan-mode) → `/push-git`. After that: SQLite-style shelving / autonomy-with-hard-cap (scope/budget/blast-radius/checkpoints) are the next frontier.
 
