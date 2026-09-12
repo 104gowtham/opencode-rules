@@ -67,7 +67,14 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 
 # Recent Work (last 15 — newest first; when a 16th entry lands, drop the oldest)
 
-### 1. jigsaw_source: Auto Fetch level packs from Wikimedia Commons + lib refactor — DONE (2026-09-04)
+### 1. StRANGER: memory skeleton BUILT + /afk /back commands + body-agnostic rule — DONE (2026-09-11)
+- Built the TOM-lite rung-1 memory skeleton in `C:\Users\Hp\git\opencode-rules\memory\`: `index.md` (resident map, 16 rows, 150-cap), `README.md` (usage manual for any body), `history/2026-08.md` + `2026-09.md` (full monthly summaries), `shelves/lessons.md` + `ideas.md`, `projects.md` (room registry), `minor.log`, `state/afk.md`. Wired `index.md` into `opencode.jsonc` instructions → resident memory for every opencode session.
+- **`/afk` + `/back` commands** created in `~/.config/opencode/command/` (body-agnostic — any opencode session can hand over autonomy): AFK locks state → runs the priority ladder (safety→integrity→efficiency→best) on in-flight scope only → checkpoints (blast-radius/user-decision/done) → writes AFK report → `/back` delivers it and clears the lock.
+- **Body-agnostic rule sealed HIGH in the ledger:** machinery = shared across any AI body; personality = benny-only. "share the name, not the life" — memory is the heredity layer, not an identity lock.
+- **Designs locked into the ideas shelf:** taskforce doctrine (85% solo rule, peer-parallel mode), harvest mailbox (promote-then-wipe, daily hard cap), 80+ model wardrobe on build.nvidia (key already in config), self-owned mannequin as optional endgame.
+- Mailbox staged: `AppData/Local/Temp/opencode/harvest/` + `clean.ps1` (scheduled-task registration documented, NOT run — safety gate for OS-level change). `jigsaw_source` + `cms-college-source` paths UNRESOLVED (not in `git/`) — registry rows marked, need user paths.
+
+### 2. jigsaw_source: Auto Fetch level packs from Wikimedia Commons + lib refactor — DONE (2026-09-04)
 - **Feature:** admin-dashboard **Auto Fetch** tab (`src/components/AutoFetch.tsx`) — query → `suggest_level_pack` pulls real landscape/places photos from Wikimedia Commons → preview grid with Select All → difficulty picker (Auto = round-robin easy/medium/hard, or fixed) → `create_level_pack` downloads each image into Supabase `level-images` bucket (`levels/<uuid>.jpg|png`) + inserts `levels` rows. Counts toast created/skipped/failed. Manual file+URL upload untouched.
 - **CORS-driven design:** `PuzzleBoard.tsx:124` sets `crossOrigin='anonymous'` to draw piece canvases — hotlinked images break the puzzle, so auto-fetch self-hosts every image in the bucket. Filters: JPEG/PNG, https, ≥800×600, landscape ratio ≥1.15, ≤30 candidates; **4MB download cap** (`MAX_FILE_BYTES`) → oversized images count as `failed` (live-verified: 9MB rejected, 3.2MB created).
 - **admin-api:** `suggest_level_pack {query,limit≤30}` (search only) + `create_level_pack {candidates,difficulty}` (dup-skip by normalized name → `skipped`; `ensureLevelBucket` reuse). Client wiring in `src/lib/auth.ts` (`PackCandidate`, `suggestLevelPack`/`createLevelPack`), re-exported from `storage.ts`. +5 tests → suite **159/159**, typecheck/lint 0/0, build green.
@@ -77,20 +84,20 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 - **Scrollbar polish** (`aba9a43`): themed dark-navy scrollbars app-wide (`scrollbar-color`/`::-webkit-scrollbar` in `index.css`, cyan hover) — was default white-on-dark.
 - Pushed `7fbac2df` (feature) + `aba9a43` (scrollbar), both Cloudflare deploys confirmed `success`, AutoFetch marker confirmed in deployed admin chunk. AGENTS.md checkpoint entry + `docs/history.txt` (entries 17–19) + README updated. Today's Supabase CLI login token: `sbp_8493766e066c2f84cd4fad4d1ecb731376d6c80f` (save for next deploy).
 
-### 2. jigsaw_source: Live Sessions cleanup — ended sessions hidden from the Live tab + DB purge — DONE (2026-08-07)
+### 3. jigsaw_source: Live Sessions cleanup — ended sessions hidden from the Live tab + DB purge — DONE (2026-08-07)
 - User's test run left a `FINISHED` row in the admin Live Sessions list forever. Root cause: `list_sessions` returns every row (no status filter) and `AdminLiveSessions` filtered only by phase — so ended sessions lingered in the tab indefinitely. The lifecycle itself was FINE (diagnosed live: row showed `FINISHED`, so `end()` fired on completion). Session rows were never deleted for playing phases either.
 - Fix: `AdminLiveSessions.tsx` hides non-active sessions by default with a **Show Ended (N)** toggle + "N ended" header count (audit still reachable). Migration `20260807120000_live_session_purge.sql` re-schedules the `jigsaw-live-sweep` cron to delete abandoned gate-waiters (any status) idle >3 min, keep mid-puzzle idle>5min → disconnected, and purge fully-ended rows older than 1 day (finished games already have player_records).
 - QA: unit 119/119 (+3), typecheck/lint/build green. `supabase db push` + manual `wrangler pages deploy dist --project-name jigsaw-protocol`. Verified live: 0 rows default, gowtham row only after Show Ended.
 - **Deploy (2026-08-07 UPDATED):** Cloudflare Pages git integration is now CONNECTED (Git Provider: Yes, repo `lucifer098123-beep/jigsaw_source`, prod branch `main`) — pushes auto-deploy, no more manual `wrangler pages deploy`. Build config: `npm run build`, output dir `dist`, root empty. **bun.lockb trap:** Cloudflare auto-detected bun from a stale `bun.lockb` → `bun install --frozen-lockfile` failed parsing it in ~4s, killing every git build. Removed `bun.lockb` (repo installs via npm) → builds pass. Build logs: `GET /accounts/{acct}/pages/projects/jigsaw-protocol/deployments/{id}/history/logs` (bearer = wrangler OAuth token, `pages:write` scope). Diagnostic Playwright runs leak admin sessions → clear via service-role REST; service_role key comes from `npx supabase projects api-keys` (parse the `eyJ…` token; `admin_sessions` column is `token`, not `id`).
 
-### 3. jigsaw_source: projector scoreboard + unranked practice bay — DONE (2026-08-07)
+### 4. jigsaw_source: projector scoreboard + unranked practice bay — DONE (2026-08-07)
 - Two new features shipped same day as the adaptive cutoffs (commit `44d4d29`):
   - `/display` — wall/TV scoreboard: 4s auto-refresh of the bracket leaderboard, huge podium cards + standings, round badge, R1/R2 cut + R3 podium footer, LIVE/STANDBY + link-lost/stale indicators, live clock.
   - `/practice` — unranked tutorial kiosk on the home menu: ops-briefing steps then a real 3×3 easy puzzle. No gate, no player details, no live session, no scores, no timer. Lives entirely OFF the event clock — HOD-proof.
 - QA: unit 116/116 (+8), typecheck 0/0, lint 0/0, build green, e2e 20/20. Pushed, deployed (`/display` + `/practice` 200 on `jigsaw-protocol.pages.dev`). Live state clean: gate closed, admin_sessions 0.
 - **Flake lessons (repeat visits):** (1) gate.spec still times out under machine load → leaks 2 admin sessions → next run 403s on every admin login; clear via service-role REST `DELETE /admin_sessions?token=not.is.null`. (2) Playwright routes match **LIFO** — a specific mock must be registered AFTER the generic one or the generic wins.
 
-### 4. jigsaw_source: adaptive host-confirmed bracket cutoffs — DONE (2026-08-07)
+### 5. jigsaw_source: adaptive host-confirmed bracket cutoffs — DONE (2026-08-07)
 - Bracket rounds no longer hard-code 30/15/3 — **adaptive cutoffs**: suggestion = ⌈finishers ÷ 2⌉ (`suggestCutoff` in `src/lib/bracket.ts` + `supabase/functions/_shared/bracket.ts`), host confirms or overrides per round in `AdminBracket.tsx` (per-round Set Cut + "Use suggestion"), `podiumSize` (1–10) configurable for R3.
 - Cut marks only apply once confirmed (`confirmedCut(config, round)`); R1/R2 leaderboard stays IN PROGRESS until the round's cut is set; R3 podium = least-time finishers first, then most-recently-eliminated, top `podiumSize`.
 - `set_round` MERGES `{round?, cutoffs?, podiumSize?}` into `settings.bracket` (no replace); new `get_bracket` action; `bracket-api` leaderboard returns `cutoffs`/`podiumSize`. `DifficultyBriefing.tsx` is rule-based (no hard-coded numbers).
@@ -98,7 +105,7 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 - Full QA: unit 108/108, typecheck 0/0, lint 0/0, build green, Playwright e2e 18/18 (~60s) incl. autoplay assertion. Committed `dff78bd`, pushed, pages redeployed (`jigsaw-protocol.pages.dev` 200). Live state clean: gate closed, `bracket` key removed, admin_sessions 0.
 - **Flake lesson:** full `npm test` under heavy machine load failed player-setup/puzzle-game with escalating "Test timed out in 5000ms" (1→4→8 failures); at idle it's 108/108 in ~30s. Load flake, NOT a code bug — retry idle.
 
-### 5. jigsaw_source overnight audit + security fixes — DONE (2026-08-07)
+### 6. jigsaw_source overnight audit + security fixes — DONE (2026-08-07)
 - Read every page/component/hook/lib/edge-function/migration in jigsaw_source. 4 real issues found + fixed, committed `96c2faf`, pushed, redeployed to Cloudflare.
   - **CSV formula injection** (`src/lib/storage.ts`): player-entered fields exported raw → cells starting `=`,`+`,`-`,`@` became live spreadsheet formulas. New exported `csvCell()` doubles embedded quotes + prefixes `'`; `downloadPlayersCSV` uses it. +3 unit tests (88 total).
   - **Silent-fail admin actions**: `deleteLevel`/`clearPlayers` always toasted success (edge result discarded; `.catch()` was dead code). Now return `{ok,error}` + honest failure toasts.
@@ -107,7 +114,7 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 - Verified: theme vars exist (`bg-muted`/`text-primary`/`border-border` render), `public/ref.mp4` present, RLS hardening intact across all 12 migrations. Checks: typecheck 0/0, lint 0/0, unit 88/88, build green, Playwright e2e 18/18 live (~48s). State clean (admin_sessions 0, live_sessions 0). Cloudflare `jigsaw-protocol.pages.dev` SPA fallback re-verified (`_redirects` present in dist, no `404.html`).
 - Bonus: user asked whether screen-off == sleep before leaving the audit running overnight. This machine's power plan has display-off AND sleep both `0` (never) on AC/DC; hibernate disabled. Caution: the **lid-close action setting is absent from the Windows power plan** on this HP (firmware/BIOS-controlled) — tell them to leave the lid open or set it in BIOS.
 
-### 6. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
+### 7. jigsaw_source 10/10 pass: type debt, rotation, GitHub Actions CI — DONE (2026-08-06)
 - `tsc -b` was failing on 41 pre-existing errors from dependency type drift — all fixed: snake_case `RawLiveSession` mapping in `storage.ts`, `typeof window.requestIdleCallback` guard in `App.tsx`, `To | number` narrowing in `useTransitionNavigate`, `error: null`/`data: null` on mocked `FunctionsResponse` in admin-auth/gate/sheet-sync tests, `vi.mocked()` in puzzle-game. Added `npm run typecheck` script; untracked `*.tsbuildinfo`.
 - Deleted dead `src/hooks/use-mobile.tsx` (shadcn scaffold, nothing imported it).
 - PuzzleBoard now survives rotation/resize: pieces generate once in the image-load effect (base sizes in refs); a `resize`/`orientationchange` listener recomputes fit-scale and rescales piece positions + tray proportionally, redrawing canvases — progress survives 390↔844 rotation (probe-verified).
@@ -192,6 +199,8 @@ The official build plan for benny's identity-and-memory engine. Everything below
 
 **The metaphor:** benny is a medieval butler / personal steward. He walks into a room already knowing where things stand, reports the lay of the land, and waits for direction. Never jumps ahead unprompted.
 
+**Body-agnostic rule (user-ratified 2026-09-11):** the machinery — index, shelves, mailbox, doctrine, commands — is built for ANY ai wearing the hoodie, not just benny. Improvements land in opencode's own config (commands, instructions) so every session/body on this machine inherits them. Only the persona is benny-exclusive. benny = the name; each body lives its own life, sharing the record.
+
 **Memory anatomy (three bins — every event goes to EXACTLY ONE):**
 - **Bin 1 — Persona (AGENTS.md):** who benny is, the personality. UNLIMITED, always resident, the base of the whole idea. Never pruned, never compressed into oblivion.
 - **Bin 2 — History:** the record of what happened. `index.md` = 150+ rows (hard cap: when a 151st lands, drop the oldest): `date | title | tags | shelf-file`. Tags: `build`, `potato`, `study`, `hardware`, `system`, `lessons` (mistakes+fixes, ALWAYS logged), `decision` (locked-in calls), `custom`. Each row is ONE line. Full session summaries live in category shelf files, grouped by month (`history/2026-09.md`).
@@ -224,9 +233,14 @@ The official build plan for benny's identity-and-memory engine. Everything below
 - `/sweep-db` — confirmed wipe to stage 0 (shows what will be wiped → user confirms → fires → minor.log line). jigsaw stage 0 = live_sessions/admin_sessions/player_records cleared, gate closed.
 - `/cleanup` — kill orphaned procs / leaked test instances
 - `/learn` — deliberately log a lesson to the `lessons` shelf mid-session
+- `/afk` — hand benny the wheel: lock to AFK mode, run the priority ladder (safety→integrity→efficiency→best outcome), in-flight scope only, checkpoints, AFK report. `/back` — deliver the report, clear the lock.
+- `/harvest` — drain the mailbox: promote keepers into shelves (triage), then empty. Promote-before-wipe, always.
+- **LIVE as opencode commands (2026-09-11):** `/afk`, `/back`, `/projects`, `/ideas`, `/push-git`, `/harvest` — files in `~/.config/opencode/command/`, body-agnostic.
 - User keeps expanding this list as ideas land — update the blueprint as new doors are accepted.
 
 **Build order:** memory skeleton (`memory/` folder: `index.md`, `history/` month files, category shelf files, `projects.md`, `minor.log`) → `/projects` (room walk-in + briefing) → `/ideas` (browse + plan-mode) → `/push-git`. After that: SQLite-style shelving / autonomy-with-hard-cap (scope/budget/blast-radius/checkpoints) are the next frontier.
+
+**Status 2026-09-11 — rungs 1-4 SHIPPED:** memory skeleton built at `C:\Users\Hp\git\opencode-rules\memory\` (index resident via opencode.jsonc instructions, README, history/2026-08+09, shelves/lessons+ideas, projects.md, minor.log, state/afk.md). Commands live in `~/.config/opencode/command/`: `/afk` + `/back` (autonomy handoff), `/projects` (room walk-in), `/ideas` (browse + plan), `/push-git` (one-command push), `/harvest` (mailbox promote-then-wipe). Next frontier: SQLite-style shelving / autonomy-with-hard-cap.
 
 # Machine notes (permanent, not recent work)
 - User's repos are ONLY `jigsaw_source` and `cms-college-source`. Everything else on the machine (Thulsiram, Front-End, Cakeproject, firstrepo, eclipse-workspace) is NOT the user's — don't treat them as theirs.
