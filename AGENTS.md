@@ -67,7 +67,17 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 
 # Recent Work (last 15 — newest first; when a 16th entry lands, drop the oldest)
 
-### 1. StRANGER: memory skeleton BUILT + /afk /back commands + body-agnostic rule — DONE (2026-09-11)
+### 1. Memory ENGINE shipped (benny-AI machinery ported to the steward) — DONE (2026-09-12)
+- User's ask: "implement the same idea as benny but for you." Ported the Benny-AI memory system into `memory/engine/` — actual structured machinery, not markdown shelves:
+  - `tomstore.py` — episodes (timestamped events) + prefs (facts w/ confidence) + patterns (recombination: repeated phrases across episodes auto-cache as muscle-memory). Growth = the same trick benny brains use.
+  - `history.py` — versioned milestones the steward can narrate ("know my own story") — **V0.3.0** live.
+  - `judge.py` — the moral spine: W-questions (who/what/where/why/weight) → **green/warn/refuse**. Offline = freedom; outbound (push/deploy/upload) = warn; real-person target = refuse; harmful/illicit = refuse flat. Every judgment audited to `data/audit/judge_YYYY-MM-DD.jsonl`.
+  - `tom.py` — CLI door (note / learn / grow / story / status / judge / milestone / purge). Stdlib, ₹0, stays binary till summoned — RAM doctrine held.
+- Verified live: note + learn persist; all 4 verdicts correct (green offline / warn push / refuse person / refuse keylogger); V0.3.0 milestone + story render; test data purged after.
+- Commands now engine-backed: new `/notes` `/learn` `/status` `/judge`, `/harvest` feeds the engine too. Toolbelt live count: 10.
+- Same night: **benny webface** in the Benny-AI room (browser face for the terminal agent — serene-tech orb UI, localhost-only, zero deps, verified); room registry reconciled against `gh repo list` (9 repos, `potatohub` no longer unborn); projects home remembered (`C:\Users\Hp\Desktop\projects`).
+
+### 2. StRANGER: memory skeleton BUILT + /afk /back commands + body-agnostic rule — DONE (2026-09-11)
 - Built the TOM-lite rung-1 memory skeleton in `C:\Users\Hp\git\opencode-rules\memory\`: `index.md` (resident map, 16 rows, 150-cap), `README.md` (usage manual for any body), `history/2026-08.md` + `2026-09.md` (full monthly summaries), `shelves/lessons.md` + `ideas.md`, `projects.md` (room registry), `minor.log`, `state/afk.md`. Wired `index.md` into `opencode.jsonc` instructions → resident memory for every opencode session.
 - **`/afk` + `/back` commands** created in `~/.config/opencode/command/` (body-agnostic — any opencode session can hand over autonomy): AFK locks state → runs the priority ladder (safety→integrity→efficiency→best) on in-flight scope only → checkpoints (blast-radius/user-decision/done) → writes AFK report → `/back` delivers it and clears the lock.
 - **Body-agnostic rule sealed HIGH in the ledger:** machinery = shared across any AI body; personality = benny-only. "share the name, not the life" — memory is the heredity layer, not an identity lock.
@@ -235,15 +245,15 @@ The official build plan for benny's identity-and-memory engine. Everything below
 - `/learn` — deliberately log a lesson to the `lessons` shelf mid-session
 - `/afk` — hand benny the wheel: lock to AFK mode, run the priority ladder (safety→integrity→efficiency→best outcome), in-flight scope only, checkpoints, AFK report. `/back` — deliver the report, clear the lock.
 - `/harvest` — drain the mailbox: promote keepers into shelves (triage), then empty. Promote-before-wipe, always.
-- **LIVE as opencode commands (2026-09-11):** `/afk`, `/back`, `/projects`, `/ideas`, `/push-git`, `/harvest` — files in `~/.config/opencode/command/`, body-agnostic.
+- **LIVE as opencode commands (2026-09-11/12):** `/afk`, `/back`, `/projects`, `/ideas`, `/push-git`, `/harvest`, `/notes`, `/learn`, `/status`, `/judge` — files in `~/.config/opencode/command/`, body-agnostic.
 - User keeps expanding this list as ideas land — update the blueprint as new doors are accepted.
 
 **Build order:** memory skeleton (`memory/` folder: `index.md`, `history/` month files, category shelf files, `projects.md`, `minor.log`) → `/projects` (room walk-in + briefing) → `/ideas` (browse + plan-mode) → `/push-git`. After that: SQLite-style shelving / autonomy-with-hard-cap (scope/budget/blast-radius/checkpoints) are the next frontier.
 
-**Status 2026-09-11 — rungs 1-4 SHIPPED:** memory skeleton built at `C:\Users\Hp\git\opencode-rules\memory\` (index resident via opencode.jsonc instructions, README, history/2026-08+09, shelves/lessons+ideas, projects.md, minor.log, state/afk.md). Commands live in `~/.config/opencode/command/`: `/afk` + `/back` (autonomy handoff), `/projects` (room walk-in), `/ideas` (browse + plan), `/push-git` (one-command push), `/harvest` (mailbox promote-then-wipe). Next frontier: SQLite-style shelving / autonomy-with-hard-cap.
+**Status 2026-09-12 — rungs 1-4 + MEMORY ENGINE SHIPPED:** memory skeleton built at `C:\Users\Hp\git\opencode-rules\memory\` (index resident via opencode.jsonc instructions, README, history/2026-08+09, shelves/lessons+ideas, projects.md, minor.log, state/afk.md). **`memory/engine/` ports benny-AI's machinery to the steward:** `tomstore.py` (episodes/prefs/patterns + recombination), `history.py` (versioned story, now V0.3.0), `judge.py` (W-question moral spine, audits to `data/audit/`), `tom.py` CLI door. Engine stays binary unless summoned — RAM doctrine held. Commands live in `~/.config/opencode/command/`: `/afk` + `/back` (autonomy handoff), `/projects` (room walk-in), `/ideas` (browse + plan), `/push-git` (one-command push), `/harvest` (mailbox promote-then-wipe), `/notes` `/learn` `/status` `/judge` (engine-backed). Next frontier: SQLite-style shelving / autonomy-with-hard-cap.
 
 # Machine notes (permanent, not recent work)
-- User's repos are ONLY `jigsaw_source` and `cms-college-source`. Everything else on the machine (Thulsiram, Front-End, Cakeproject, firstrepo, eclipse-workspace) is NOT the user's — don't treat them as theirs.
+- User's GitHub (verified 2026-09-12, `gh repo list`): `opencode-rules`, `Benny-AI` (public), `jigsaw_source`, `teyvat-craft`, `mindmatrix`, `jigsaw-protocol`, `potatohub`, `Mind-Matrix`, `cms-college-source`. Real local clones live under `C:\Users\Hp\Desktop\projects\` (see `memory/projects.md` registry — trust the registry, not this list). Other folders on the machine (Thulsiram, Front-End, Cakeproject, firstrepo, eclipse-workspace) are NOT the user's — don't treat them as theirs.
 - DO NOT poke the Defender engine (`Stop-Service WinDefend`, `sc stop WinDefend`) — tamper protection flags it as `Trojan:Win32/MpTamperSrvDisableAV.H/.I` false positives and the engine spins harder. High CPU after a scan = restart the machine. `MpCmdRun.exe -GetScans` is EPERM from opencode's shell.
 - Bloat services stay disabled (user: "let the dead rest"): HP telemetry caps, Intel SUR + DSA, Xbox `GamingServices`/`GamingServicesNet` (these two self-re-enable via a Microsoft watchdog — registry `Start=4` if they return). Google/Brave updater tasks were re-enabled — leave them.
 - Second Windows profile `lucif` is not the user's primary — treat carefully.

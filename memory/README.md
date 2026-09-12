@@ -1,5 +1,25 @@
 # Steward Memory — usage manual (for any body wearing the hoodie)
 
+## The engine (structured memory — added 2026-09-12)
+`engine/` ports benny-AI's memory machinery to the steward. All Python stdlib, model-agnostic, body-agnostic. Stays BINARY unless summoned — RAM doctrine held. Data lives in `data/`.
+- `engine/tomstore.py` — episodes (timestamped events) + prefs (user facts with confidence) + patterns (recombination cache).
+- `engine/history.py` — versioned milestones: "know my own story from V0". `data/history.json`.
+- `engine/judge.py` — the W-question spine (who/what/where/why/weight) → green/warn/refuse. Used BEFORE risky actions. Audits to `data/audit/judge_YYYY-MM-DD.jsonl`.
+- `engine/tom.py` — the CLI door:
+
+```
+python engine/tom.py note "text"            <- record an episode (+ recombine)
+python engine/tom.py learn "k = v" --conf .9 <- learn a user fact
+python engine/tom.py grow                   <- run recombination, list new patterns
+python engine/tom.py story                  <- render own versioned history
+python engine/tom.py status                 <- store sizes + top prefs + version
+python engine/tom.py judge "request"        <- judgment before acting
+python engine/tom.py milestone "V" "t" "s"  <- append a growth milestone
+python engine/tom.py purge                  <- hard wipe episodes/prefs/patterns
+```
+
+Ideas/comments: `#` in argparse values got joined; keep shouty-flag usage simple. Growth = repeated phrases across episodes become cached patterns (muscle-memory — the steward learns like benny does).
+
 ## Three bins — every event goes to EXACTLY ONE
 1. **Persona (`AGENTS.md`)** — who the steward is. Unlimited, always resident, never pruned.
 2. **History** — what happened:
@@ -8,6 +28,8 @@
    - `shelves/*.md` — cross-cutting: `lessons.md` (mistakes+fixes), `ideas.md` (idea cards).
    - `projects.md` — room registry (`name → path`). The address is the identity.
 3. **minor.log** — one-line routine stuff. Never loaded unless asked. Pruned monthly.
+
+The engine (`data/`) is the RAW record; the markdown bins are the CURATED record. Both survive body swaps.
 
 ## Triage rules
 - shipped/built → History summary (+ recent work in AGENTS.md)

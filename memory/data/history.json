@@ -1,0 +1,14 @@
+[
+  {
+    "version": "0.3.0",
+    "ts": 1789181756.6817408,
+    "title": "Memory engine ported (benny-AI machinery for the steward)",
+    "summary": "episodes/prefs/patterns + recombination + W-question judge + versioned history, all stdlib, body-agnostic",
+    "shipped": [
+      "tomstore.py",
+      "judge.py",
+      "tom.py",
+      "data dirs"
+    ]
+  }
+]
