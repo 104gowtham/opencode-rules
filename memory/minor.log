@@ -1,0 +1,13 @@
+# minor.log — one-line routine stuff. Pruned monthly. Promoted to History when a line grows a story.
+2026-08-06 | power plan: display/sleep never, hibernate off; lid-close is BIOS-controlled (leave lid open)
+2026-08-06 | opencode.exe = Bun binary, top RAM hog ~900MB in long sessions
+2026-08-07 | do NOT poke Defender (Stop-Service WinDefend) — tamper protection false-positives; high CPU after scan = restart
+2026-08-07 | bloat services stay disabled: HP telemetry, Intel SUR/DSA, Xbox GamingServices (watchdog re-enables — Start=4 if back)
+2026-08-07 | second Windows profile `lucif` is NOT primary — handle carefully
+2026-09-04 | Supabase CLI token renewed — reuse for edge deploys until expiry
+2026-09-04 | nvidia provider apiKey present in opencode.jsonc (build.nvidia bench pending)
+2026-09-11 | memory skeleton built in opencode-rules/memory (index/history/shelves/projects/minor.log/state)
+2026-09-11 | /afk + /back commands created in ~/.config/opencode/command
+2026-09-11 | harvest mailbox staged: AppData/Local/Temp/opencode/harvest + clean.ps1 (scheduled task NOT registered — awaiting user ok)
+2026-09-11 | opencode.jsonc instructions now include memory/index.md (resident for every session)
+2026-09-11 | afk | user handed the wheel overnight — rungs 1-4 + integrity pass + commit planned
