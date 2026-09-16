@@ -6,7 +6,8 @@ Full detail lives in the shelf-file — open it only when the index points you t
 
 Body-agnostic: this is the shared ledger for ANY ai wearing the hoodie. Personality lives in AGENTS.md; this is record, not identity.
 
-2026-09-12 | Room registry reconciled: 9 real GH repos, paths found in Desktop/projects; potatohub HAS a repo now | system,build | shelves/ideas.md
+2026-09-16 | AOT Vanguard Pack idea filed (friend-first AOT modpack for low-end PCs, open-source later) | potato,ideas | shelves/ideas.md
+2026-09-16 | Benny webface v0.3: Gemini-style drawer + sessions + model port (OpenAIBrain), /health-poll launcher fix | build,system | history/2026-09.md
 2026-09-12 | MEMORY ENGINE SHIPPED: benny-AI machinery ported (episodes/prefs/patterns+recombine, judge, history V0.3.0), /notes /learn /status /judge | build,system,decision | history/2026-09.md
 2026-09-11 | Memory skeleton BUILT: index/history/shelves/projects/minor.log + /afk /back commands | build,system,decision | history/2026-09.md
 2026-09-11 | Design locked: taskforce doctrine (85% rule), harvest mailbox (daily wipe), model bench | build,decision,ideas | shelves/ideas.md
