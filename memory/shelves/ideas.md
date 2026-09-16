@@ -11,6 +11,12 @@ Card format: title | what | scope | status | first step.
 - **GATE (his own rule):** ask the "bigger vision" question first — everything above is one tile of a bigger mural.
 - **first step:** ask bigger-vision question → run Web App SOP.
 
+### AOT Vanguard Pack (friend-first, then open-source)
+- **what:** realistic Attack on Titan experience modpack built for low-end PCs — his friend's toaster (≈ benny's own machine specs as the floor). Potato optimization core (Sodium/Lithium/FerriteCore-class stack) + AOT content: map, titan entities, weapons, ODM gear/gadgets, toolkits. **NO special texture packs** — classic vanilla overworld look only; only the mods' own textures. Texture packs are banned from the pack (VRAM + potato doctrine).
+- **scope:** one friend first (real target hardware, exact-ish specs), then release open-source — mirror teyvat-craft's "inspired by, no original assets, free forever" philosophy.
+- **status:** idea
+- **first step:** lock the friend's exact specs (RAM/CPU/GPU) as the baseline → confirm AOT mod availability for the target Fabric version → prototype the setup script.
+
 ## build
 ### Taskforce doctrine (locked design, 2026-09-11)
 - **85% rule:** benny carries the task solo by default; fires other AIs ONLY when too much to handle or too little time. Default = solo, taskforce = exception.
