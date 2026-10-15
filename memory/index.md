@@ -1,27 +1,10 @@
+2026-10-13 | Network hardening STASHED: firewall Public-profile lock + WARP (encrypted DNS + tunnel) + BitLocker plan tried, then reverted same day ("only what was present before shall continue"). Full re-apply commands saved. PAT kept OUT of git (not a network layer). UEFI + Secure Boot + TPM ready for BitLocker whenever | system,decision | shelves/network-hardening.md
+2026-10-01 | Java/Python purge: 7 JDKs → 1. Corretto 21.0.12.9 LTS kept (JAVA_HOME+PATH repointed), Temurin 27 + Corretto 8/25 + Oracle JRE8 + Java Auto Updater removed, 3 ghost PATH entries cleared, .m2 (789MB) + pip cache (95MB) deleted = ~1.9GB. Python 3.14.3 already newest — no LTS concept | system,lessons | shelves/lessons.md
+2026-09-30 | Boot menu: 3-door greeting (walk into a project / start something new / casual) written into AGENTS.md as the boot strap; skips itself when the first message is already a task. Fixed the fuzzy-name coin flip — "jigsaw" and "M" silently picked the wrong room, now 2+ matches ASK. 53/53 tests | build,lessons,decision | shelves/lessons.md
+2026-09-30 | TOOLBELT made real: `plugins/toolbelt.js` registers 4 actual tools (rooms_list, room_walkin, push_git, sys_status) via `@opencode-ai/plugin`; `/projects` + `/push-git` shrank to thin callers. 26/26 tests. Caught 3 real bugs: false "Pushed" on failed push, forward-slash paths read as retired, silent `.env` exclusion disarming the secret scanner | build,lessons,decision | shelves/lessons.md
+2026-09-30 | Minecraft pack artifacts CLEARED: `Desktop\projects\aot-vanguard` deleted (modpack zips, Fabric server, Paradis datapack, 595MB — repo had 0 commits); 15KB spec backup in temp; 20 mod jars in `.minecraft\mods` kept | build,decision,system | history/2026-09.md
+2026-09-27 | System sweep: mobile/APK apparatus deleted (Android SDK 8.1GB + .gradle 2.8GB + dead expo/eas CLIs), npm cache 14GB wiped, MCP chain flattened to global bins — 30.5→55.4GB free. Found glm-vision's `PASTE_KEY_HERE` dead key | system,lessons,decision | shelves/lessons.md
+2026-09-23 | BlackArch USB diagnosed (was a fine dd'd ISO, nothing broken); stick reformatted exFAT "BlackArch"; Acer Z14-55M linux consult — official ISOs all 2023, recommend Arch-first + strap.sh | build,potato,decision | history/2026-09.md
+2026-09-20 | vanilla-server RETIRED: server files nuked, 1.21.1 modded world moved to .minecraft\saves\isekai-crew | build,potato,decision | history/2026-09.md
+2026-09-20 | Client-pack one-click failsafe (install.bat + zip, fabric 26.3 auto-install) | build,potato | history/2026-09.md
 # Steward Memory Index — resident
-
-Read this first, every session. One line per event. Cap: 150 rows — when the 151st lands, drop the oldest.
-Format: `date | title | tags | shelf-file`. Tags: `build potato study hardware system lessons decision custom`.
-Full detail lives in the shelf-file — open it only when the index points you there. Max one hop to any answer.
-
-Body-agnostic: this is the shared ledger for ANY ai wearing the hoodie. Personality lives in AGENTS.md; this is record, not identity.
-
-2026-09-16 | AOT Vanguard Pack idea filed (friend-first AOT modpack for low-end PCs, open-source later) | potato,ideas | shelves/ideas.md
-2026-09-16 | Benny webface v0.3: Gemini-style drawer + sessions + model port (OpenAIBrain), /health-poll launcher fix | build,system | history/2026-09.md
-2026-09-12 | MEMORY ENGINE SHIPPED: benny-AI machinery ported (episodes/prefs/patterns+recombine, judge, history V0.3.0), /notes /learn /status /judge | build,system,decision | history/2026-09.md
-2026-09-11 | Memory skeleton BUILT: index/history/shelves/projects/minor.log + /afk /back commands | build,system,decision | history/2026-09.md
-2026-09-11 | Design locked: taskforce doctrine (85% rule), harvest mailbox (daily wipe), model bench | build,decision,ideas | shelves/ideas.md
-2026-09-10 | TOM-lite blueprint LOCKED: 3 bins, 150-cap index, room registry, toolbelt, build order | decision,system | history/2026-09.md
-2026-09-04 | jigsaw Auto Fetch + src/lib refactor + scrollbar polish (159/159) | build,lessons | history/2026-09.md
-2026-08-22 | Connections authed: gh / wrangler / supabase CLI | system | history/2026-08.md
-2026-08-16 | Study style locked: pattern-first, worked examples, one check per concept | study | history/2026-08.md
-2026-08-15 | Next-up locked: showroom prep + PotatoHub bigger-vision gate | decision,hardware,potato | history/2026-08.md
-2026-08-10 | Martial-arts mind locked as idea engine origin (pattern-reading) | system | history/2026-08.md
-2026-08-09 | PotatoHub idea designed: potato search+recs, fry meter, mentor tier | potato,ideas | shelves/ideas.md
-2026-08-08 | Web App Project SOP established (Desktop scaffold → AGENTS.md → GH repo) | system | history/2026-08.md
-2026-08-07 | Live Sessions cleanup + DB purge; Cloudflare git deploy; bun.lockb trap | build,lessons | history/2026-08.md
-2026-08-07 | /display scoreboard + /practice unranked bay | build | history/2026-08.md
-2026-08-07 | Adaptive host-confirmed bracket cutoffs | build | history/2026-08.md
-2026-08-07 | Overnight audit: CSV injection, silent toasts, hover hints, setState fix | build,lessons | history/2026-08.md
-2026-08-06 | jigsaw 10/10: type debt (41), rotation/resize, GitHub Actions CI | build | history/2026-08.md
-2026-07-31 | Malware neutralized + trap cleanup | system | history/2026-08.md

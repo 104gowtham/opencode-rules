@@ -5,12 +5,15 @@ All paths below were reconciled against `gh repo list` (2026-09-12, user pasted 
 
 | name | path | status |
 |------|------|--------|
+| vanilla-server | RETIRED 2026-09-20 (project folder deleted) | was a dedicated MC server. Its world was moved to `.minecraft\saves\isekai-crew`, but that save is **GONE as of 2026-09-30** — `saves\` holds only `New World` (61MB, 468 regions, created 09-22) + `gen-test` (empty, Chunky pregen test). No copy on any drive. MC modpack line = CONCLUDED 2026-09-30 |
 | opencode-rules | `C:\Users\Hp\git\opencode-rules` | the brain room — persona + memory source of truth |
+| aot-vanguard | DELETED 2026-09-30 (folder nuked, 595MB; git repo had 0 commits) | was AOT Vanguard modpack + dedicated Fabric server (Paradis overworld, playit tunnel). Mod list + setup scripts spec backup: `AppData\Local\Temp\opencode\aot-vanguard-spec-backup` (15KB). Individual mod jars in `.minecraft\mods` KEPT (20 jars) |
 | jigsaw_source | `C:\Users\Hp\Desktop\projects\jigsaw_event\jigsaw_saource` | active, auto-deploys, clean on main |
 | cms-college-source | zip export only: `C:\Users\Hp\Desktop\projects\cms_clg_web\cms-college-source-master` (NOT a git clone) | user's, inactive |
 | potatohub | `C:\Users\Hp\Desktop\projects\potatohub` | HAS a GitHub repo + local clone — no longer unborn! see ideas shelf |
 | Benny-AI | `C:\Users\Hp\Desktop\projects\Benny-AI` | public GH repo `lucifer098123-beep/Benny-AI` |
-| teyvat-craft | `C:\Users\Hp\Desktop\projects\teyvat-craft` | private GH repo, created 2026-09-02 |
+| timetable-app | `C:\Users\Hp\Desktop\projects\timetable-app` | Expo SDK 57 RN app (expo-notifications, 1.21). **MOBILE BUILD TOOLCHAIN DELETED 2026-09-27** — Android SDK 8.1GB + .gradle 2.8GB gone, no APK builds without re-downloading the SDK. Uncommitted `M app.json` + `M package.json` (added `package` id, switched to `expo run:android`) still parked |
+| teyvat-craft | RECYCLED 2026-09-21 (local folder moved to Recycle Bin) | GH repo `lucifer098123-beep/teyvat-craft` still exists as vault |
 | mindmatrix | `C:\Users\Hp\Desktop\projects\mindmatrix` | private GH repo + Supabase project |
 | jigsaw-protocol | GitHub repo only (no local folder seen) | private, created 2026-08-21 |
 | Mind-Matrix | GitHub repo only (no local folder seen) | private, created 2026-08-19 — distinct from `mindmatrix` |
