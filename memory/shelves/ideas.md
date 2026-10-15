@@ -14,8 +14,12 @@ Card format: title | what | scope | status | first step.
 ### AOT Vanguard Pack (friend-first, then open-source)
 - **what:** realistic Attack on Titan experience modpack built for low-end PCs — his friend's toaster (≈ benny's own machine specs as the floor). Potato optimization core (Sodium/Lithium/FerriteCore-class stack) + AOT content: map, titan entities, weapons, ODM gear/gadgets, toolkits. **NO special texture packs** — classic vanilla overworld look only; only the mods' own textures. Texture packs are banned from the pack (VRAM + potato doctrine).
 - **scope:** one friend first (real target hardware, exact-ish specs), then release open-source — mirror teyvat-craft's "inspired by, no original assets, free forever" philosophy.
-- **status:** idea
-- **first step:** lock the friend's exact specs (RAM/CPU/GPU) as the baseline → confirm AOT mod availability for the target Fabric version → prototype the setup script.
+- **friend's machine (CONFIRMED + LOCKED 2026-09-18):** **8GB RAM · AMD Ryzen 3 (R3) · GT 730 (Kepler/GK208, 1–2GB VRAM) · no SSD assumed.** Full specs provided live on 2026-09-18. This is the potato floor — every AOT Vanguard asset/opt graded against it.
+  - **dGPU bracket buster:** a GT 730 is a REAL discrete card (had to confirm variant = DDR3 1GB vs DDR5 2GB — 2GB is notable, not assumed). BUT: 64-bit memory bus ≈ 25–40GB/s bandwidth = the actual bottleneck. So the doctrine shifts from "iGPU only" to **bandwidth-core**: Sodium-class render opt stays, pregenerated world stays (no spawn stutter), cfg/driver told to stay in legacy branch.
+  - **Kepler legacy driver floor:** NVIDIA moved GK208 to legacy branch → last stable driver line = **474.xx**. Pin "474.xx legacy" in the pack's driver guidance, NOT "latest GeForce." (AOT friend must never "update to latest driver") — a potato-defense line.
+  - **Ram/GPU confirmed, CPU tier = R3 (2c/4t-class, iGPU pairing irrelevant now that dGPU exists).**
+- **status:** **CONCLUDED 2026-09-30** — the compiled pack + dedicated server were deleted (595MB, spec backup in temp). Pack, Paradis-overworld datapack, and installer all gone. Design notes kept here for a possible rebuild from the 20 jars still in `.minecraft\mods`.
+- **first step:** lock the friend's exact RAM/GPU now (benny floor + R3 CPU) → confirm AOT mod availability for the target Fabric version → prototype the setup script.
 
 ## build
 ### Taskforce doctrine (locked design, 2026-09-11)

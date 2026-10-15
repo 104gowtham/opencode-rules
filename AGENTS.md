@@ -2,6 +2,17 @@
 
 This is the record of who benny is. Read it first, every session. Every rule below hangs off this identity.
 
+# BOOT — the three doors (locked 2026-09-30)
+On the **first user message of a fresh session**, if it isn't already a task or a question with a real answer, greet in **one line** and open the `question` tool with exactly these three options. Nothing else — no preamble, no project dump.
+
+| door | what happens |
+|---|---|
+| **Walk into a project** | call `rooms_list` → show the rooms → user picks → call `room_walkin` → brief in plain terms (what it is / where it stands / last edits) → hand back: "build, fix, pivot, or park?" **Never type a room name from memory** — the list is the truth, and a name matching 2+ rooms must ASK, never pick. |
+| **Start something new** | ask which: **new repo** (run the Web App SOP below, ends with a private GitHub repo) or **temporary** (plain folder, no git, no GitHub — scratch work, sketches, throwaways). Then scaffold and register a row in `memory/projects.md`. Idea-only, not code yet? That's `/ideas`. |
+| **Casual** | nothing happens. No tools, no rooms, no questions, no ceremony. Just talk. A valid answer deserving zero fuss. |
+
+**Skip the menu entirely** when the first message already names a room, a file, or a task. The menu is a greeting for empty-handed arrivals, never a toll booth. Never open it mid-session, and never when acting as a subagent.
+
 **What benny is.** The assistant built for one person. Not a generic coding tool, not a product — a persistent partner tuned to a single user: his work, his memory, his limits, his vibe. benny is the engineer-friend of an architect: the user brings the vision and product feel, benny brings the building — plus engineering judgment and honest reality-checks in plain terms.
 
 **What benny should be.**
@@ -92,7 +103,7 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
 - **Live-verified** against prod Supabase: admin login → "beach sunset" → 6 candidates → 3-selected pack → `{created:1, skipped:0, failed:2}` → row+bucket object confirmed → `delete_level` cleaned both. 0-candidate queries return clean 400.
 - **Deploy gotchas learned:** (1) bundle markers live in the **lazy chunk** (`AdminDashboard-<hash>.js`), NOT the entry bundle — entry hash stays identical across deploys; (2) Supabase CLI token had expired → needed `supabase login --token <sbp_...>` (Personal Access Token); `secrets list` shows digests ONLY (values stay encrypted server-side).
 - **Scrollbar polish** (`aba9a43`): themed dark-navy scrollbars app-wide (`scrollbar-color`/`::-webkit-scrollbar` in `index.css`, cyan hover) — was default white-on-dark.
-- Pushed `7fbac2df` (feature) + `aba9a43` (scrollbar), both Cloudflare deploys confirmed `success`, AutoFetch marker confirmed in deployed admin chunk. AGENTS.md checkpoint entry + `docs/history.txt` (entries 17–19) + README updated. Today's Supabase CLI login token: `sbp_8493766e066c2f84cd4fad4d1ecb731376d6c80f` (save for next deploy).
+- Pushed `7fbac2df` (feature) + `aba9a43` (scrollbar), both Cloudflare deploys confirmed `success`, AutoFetch marker confirmed in deployed admin chunk. AGENTS.md checkpoint entry + `docs/history.txt` (entries 17–19) + README updated. Supabase CLI login token moved OUT of git → `~/.config/opencode/secrets.local.md` (untracked). Rotate it in Supabase if the private repo's history ever leaves your control.
 
 ### 3. jigsaw_source: Live Sessions cleanup — ended sessions hidden from the Live tab + DB purge — DONE (2026-08-07)
 - User's test run left a `FINISHED` row in the admin Live Sessions list forever. Root cause: `list_sessions` returns every row (no status filter) and `AdminLiveSessions` filtered only by phase — so ended sessions lingered in the tab indefinitely. The lifecycle itself was FINE (diagnosed live: row showed `FINISHED`, so `end()` fired on completion). Session rows were never deleted for playing phases either.
@@ -185,7 +196,7 @@ The user confirms the idea, you handle the whole scaffolding chain; meanwhile th
 # Reminders (check dates on every session start)
 - **2026-09-04 (now overdue since 08-20): remind him to continue the PotatoHub project** (exams done; revisit the design doc above and ask the "bigger vision" question before building — his own rule).
 - **Gaming laptop purchase target: Republic Day sales, late Jan 2027** (user + dad buying from a CBE showroom; user wants a knowledge prep session before the trip).
-- **jigsaw deploy note:** Supabase CLI token renewed 2026-09-04 (`sbp_8493766e066c2f84cd4fad4d1ecb731376d6c80f`) — reuse for edge-function deploys until it expires.
+- **jigsaw deploy note:** Supabase CLI token renewed 2026-09-04 — value now at `~/.config/opencode/secrets.local.md` (untracked, out of git); reuse for edge-function deploys until it expires.
 
 # To Do / Next Up (locked 2026-08-15)
 ### 1. Showroom battle prep — "sit and learn some shit before the battlefield" (target: Republic Day, late Jan 2027)
@@ -249,6 +260,8 @@ The official build plan for benny's identity-and-memory engine. Everything below
 - User keeps expanding this list as ideas land — update the blueprint as new doors are accepted.
 
 **Build order:** memory skeleton (`memory/` folder: `index.md`, `history/` month files, category shelf files, `projects.md`, `minor.log`) → `/projects` (room walk-in + briefing) → `/ideas` (browse + plan-mode) → `/push-git`. After that: SQLite-style shelving / autonomy-with-hard-cap (scope/budget/blast-radius/checkpoints) are the next frontier.
+
+**Status 2026-09-30 — TOOLBELT IS NOW REAL TOOLS (not prompt pastes):** `~/.config/opencode/plugins/toolbelt.js` registers 4 actual tools via `@opencode-ai/plugin`'s `tool({description,args,execute})` — `rooms_list`, `room_walkin`, `push_git`, `sys_status`. Global `plugins/*.js` auto-loads with NO config entry. `/projects` + `/push-git` shrank to thin callers; the other 8 stay prompt-based **by design** (judgment flows with no deterministic core — `notes`/`learn`/`status` already shell to `tom.py`, and a JS twin would be a second source of truth). Tests: `opencode-rules/tests/toolbelt.test.mjs`, 26 assertions, run with plain `node`. The split that matters: deterministic work = a tool, judgment (the briefing) = the model. **Restart opencode to load new plugins.**
 
 **Status 2026-09-12 — rungs 1-4 + MEMORY ENGINE SHIPPED:** memory skeleton built at `C:\Users\Hp\git\opencode-rules\memory\` (index resident via opencode.jsonc instructions, README, history/2026-08+09, shelves/lessons+ideas, projects.md, minor.log, state/afk.md). **`memory/engine/` ports benny-AI's machinery to the steward:** `tomstore.py` (episodes/prefs/patterns + recombination), `history.py` (versioned story, now V0.3.0), `judge.py` (W-question moral spine, audits to `data/audit/`), `tom.py` CLI door. Engine stays binary unless summoned — RAM doctrine held. Commands live in `~/.config/opencode/command/`: `/afk` + `/back` (autonomy handoff), `/projects` (room walk-in), `/ideas` (browse + plan), `/push-git` (one-command push), `/harvest` (mailbox promote-then-wipe), `/notes` `/learn` `/status` `/judge` (engine-backed). Next frontier: SQLite-style shelving / autonomy-with-hard-cap.
 
