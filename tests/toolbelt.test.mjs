@@ -33,8 +33,26 @@ fs.writeFileSync(
 )
 process.env.TOM_MEMORY_DIR = MEM
 
-const { Toolbelt } = await import("file:///C:/Users/Hp/.config/opencode/plugins/toolbelt.js")
-const t = (await Toolbelt({})).tool
+// V2 plugin shape: default export { id, setup }; tools land via ctx.tool.transform(editor => editor.add(...)).
+// Shim the plugin context, then hand back the same `t.<name>.execute(...)` surface the suite is written against.
+const mod = await import("file:///C:/Users/Hp/.config/opencode/plugins/toolbelt.js")
+const tools = {}
+const dirs = { [FX]: FX, [SEC]: SEC } // sessionID -> directory, so a session resolves to its repo
+await mod.default.setup({
+  tool: {
+    transform: async (cb) => {
+      await cb({ namespace() {}, add: (tool) => (tools[tool.name] = tool) })
+    },
+  },
+  session: { get: async ({ sessionID }) => ({ directory: dirs[sessionID] ?? process.cwd() }) },
+})
+const wrap = (name) => ({
+  execute: async (input = {}, context = {}) => {
+    const r = await tools[name].execute(input, { sessionID: context.sessionID ?? context.directory ?? "s1", ...context })
+    return typeof r === "string" ? r : r.content
+  },
+})
+const t = { rooms_list: wrap("rooms_list"), room_walkin: wrap("room_walkin"), push_git: wrap("push_git"), sys_status: wrap("sys_status") }
 
 let fails = 0
 const assert = (cond, msg) => {
