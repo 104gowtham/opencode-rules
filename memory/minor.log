@@ -1,4 +1,5 @@
 # minor.log — one-line routine stuff. Pruned monthly. Promoted to History when a line grows a story.
+2026-09-25 07:07 | back | afk ended (timetable-app: Tasks 1-10 committed, mid-Task 11, Task 12 needs phone+repo decision)
 2026-08-06 | power plan: display/sleep never, hibernate off; lid-close is BIOS-controlled (leave lid open)
 2026-08-06 | opencode.exe = Bun binary, top RAM hog ~900MB in long sessions
 2026-08-07 | do NOT poke Defender (Stop-Service WinDefend) — tamper protection false-positives; high CPU after scan = restart
@@ -11,3 +12,15 @@
 2026-09-11 | harvest mailbox staged: AppData/Local/Temp/opencode/harvest + clean.ps1 (scheduled task NOT registered — awaiting user ok)
 2026-09-11 | opencode.jsonc instructions now include memory/index.md (resident for every session)
 2026-09-11 | afk | user handed the wheel overnight — rungs 1-4 + integrity pass + commit planned
+2026-09-18 | fixed submit-player eligibility bug: rush Codespace upload pushed git only, edge fn never deployed -> live 400 Invalid input on check -> redeployed submit-player --use-api, live probe green
+afk | 2026-09-18 06:40 | user stepped away
+afk-session | 2026-09-18 | memory-bubble preload (briefing->play, 15s hold), round-lock enforced in PuzzleGame+briefing, CI .env guard + 3 VITE/E2E secrets wired, unit 167/167
+2026-09-20 19:13 | afk | user stepped away
+2026-09-21 | teyvat-craft + teyvat-craft1 local folders moved to Recycle Bin (committed history safe in GH repo); registry row marked RECYCLED
+2026-09-21 | ui-ux-pro-max skill v2.13.0 installed globally at ~/.agents/skills/ui-ux-pro-max (auto-loaded by opencode every session). search.py + design-system generator verified working under Python. Local copy source: Desktop\projects\Benny-AI\ui-ux-pro-max-skill-main
+2026-09-21 | skill pack installed via vercel-labs skills CLI: grill-me + handoff (mattpocock/skills), superpowers x15 (obra/superpowers), caveman x20 (JuliusBrussee/skills) � all into ~/.agents/skills, free, MIT. 49 skill dirs total now
+2026-09-23 | USB stick (dd'd BlackArch 2023 ISO) would not mount: diskpart/VDS "cannot zero sectors 5@0101000F", clean/format all access-denied, LBA<2048 writes OK but partition region write-locked by stale volume. Fix: `Rufus.exe -device 0 -format -fs exFAT -label BlackArch -quick` via GUI exe CLI-medium actually formatted it; volume finally mounted D: 57.6GB exFAT BLACKARCH. Ghost letters E/F/V squatted MountedDevices, purged via `mountvol /R`. Lesson: stuck USB-after-ISO = Rufus CLI, not diskpart war.
+afk | 2026-09-25 06:40 | user stepped away — timetable app brainstorm done, spec + plan written, parked at plan-review/execution-method gate
+back | 2026-09-25 06:41 | afk ended
+afk | 2026-09-25 06:46 | user stepped away — executing timetable-app plan (12 tasks, inline)
+2026-09-27 | system sweep: 24.9GB freed (30.5->55.4GB free). Android SDK + .gradle + expo-cli/react-native-cli/eas-cli deleted, npm _cacache+_npx wiped, timetable-app android/dist/.expo gone (regenerable), ANDROID_HOME+JAVA_HOME cleared, MCP chain flattened to global bins (glm-vision-mcp-server + pollinations-mcp). timetable-app added to projects.md. LEFT FOR USER: JDK 27 Temurin still in Program Files (291MB - own permission deny blocks benny). OPEN: ZAI_API_KEY = PASTE_KEY_HERE means glm-vision is non-functional; hosted gen.pollinations.ai/mcp returns 401 (needs key) so local retired pkg stays.
