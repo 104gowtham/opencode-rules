@@ -154,6 +154,47 @@ writeFileSync(join(tmp, "ledger.json"), "{ broken");
 const corrupt = lib.loadLedger();
 ok(corrupt === null || corrupt.corrupt === true, "a corrupt ledger is flagged, not silently emptied");
 
+// --- tracker ops ---------------------------------------------------------
+console.log("tracker ops");
+const T = { version: 1, games: {} };
+let S = lib.recordFacts(T, "zzz", {
+  version: "3.3 Journey to the Sky",
+  banners: [{ phase: "3.3 P1", from: "2026-10-21", to: "2026-11-11", characters: ["phoenix", "velina"], confidence: "official" }],
+  free_income: { unit: "polychrome", per_day: 60, per_cycle: 1440, source: "community-estimate" },
+  meta: [{ character: "velina", note: "tier 0 anomaly" }],
+  sources_used: ["https://zenless.hoyoverse.com/en-us/news/166000"],
+});
+ok(S.games.zzz.version === "3.3 Journey to the Sky", "version recorded");
+ok(S.games.zzz.banners.length === 1, "banner recorded");
+ok(S.games.zzz.banners[0].characters.length === 2, "banner characters recorded");
+ok(S.games.zzz.free_income.source === "community-estimate", "income keeps its source label");
+ok(S.games.zzz.sources_used.length === 1, "sources recorded");
+ok(/^\d{4}-\d{2}-\d{2}$/.test(S.games.zzz.as_of), "as_of stamped as a date");
+
+// re-recording the same banner replaces it instead of duplicating
+S = lib.recordFacts(S, "zzz", { banners: [{ phase: "3.3 P1", from: "2026-10-21", to: "2026-11-11", characters: ["phoenix"], confidence: "official" }] });
+ok(S.games.zzz.banners.length === 1, "the same banner phase is replaced, not duplicated");
+ok(S.games.zzz.banners[0].characters.length === 1, "the banner update lands");
+
+// meta entries are unique per character
+S = lib.recordFacts(S, "zzz", { meta: [{ character: "velina", note: "tier 0 anomaly" }, { character: "norma", note: "stun support" }] });
+ok(S.games.zzz.meta.length === 2, "meta de-duplicates by character");
+
+// staleness
+const fresh = lib.staleness({ games: { zzz: { as_of: new Date().toISOString().slice(0, 10) } } }, "zzz");
+ok(fresh.stale === false, "today's data is fresh");
+const old = lib.staleness({ games: { zzz: { as_of: "2026-09-01" } } }, "zzz");
+ok(old.stale === true && old.days_old > 7, "9-day-old data is stale");
+const missing = lib.staleness({ games: {} }, "zzz");
+ok(missing.stale === true, "missing data counts as stale");
+
+// the curl recipe is handed over, not executed
+const src = lib.sourcesFor(games, "genshin");
+ok(src.curl.includes("curl.exe"), "sources hand over a curl recipe");
+ok(src.curl.includes("-A "), "the curl recipe carries a browser User-Agent");
+ok(!/api\.ambr\.top|api\.hakush\.in/.test(src.curl), "the recipe references no dead domain");
+ok(src.routes.tier.length > 0, "the recipe lists tier sources");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

@@ -136,3 +136,63 @@ export function addNote(ledger, gameId, text, accountLabel) {
   next.updated_at = new Date().toISOString()
   return next
 }
+
+// --- tracker --------------------------------------------------------------
+
+export const today = () => new Date().toISOString().slice(0, 10)
+
+export function recordFacts(state, gameId, facts) {
+  const next = structuredClone(state ?? { version: 1, games: {} })
+  next.games ??= {}
+  const g = (next.games[gameId] ??= {})
+  if (facts.version) g.version = facts.version
+  if (facts.free_income) g.free_income = facts.free_income
+  if (facts.resets) g.resets = facts.resets
+  if (Array.isArray(facts.banners)) {
+    g.banners ??= []
+    for (const b of facts.banners) {
+      const key = b.phase ?? b.name ?? `${b.from}-${b.to}`
+      const i = g.banners.findIndex((x) => (x.phase ?? x.name ?? `${x.from}-${x.to}`) === key)
+      if (i >= 0) g.banners[i] = { ...g.banners[i], ...b }
+      else g.banners.push(b)
+    }
+  }
+  if (Array.isArray(facts.meta)) {
+    g.meta ??= []
+    for (const m of facts.meta) {
+      const i = g.meta.findIndex((x) => x.character === m.character)
+      if (i >= 0) g.meta[i] = { ...g.meta[i], ...m }
+      else g.meta.push(m)
+    }
+  }
+  if (Array.isArray(facts.sources_used)) {
+    g.sources_used = [...new Set([...(g.sources_used ?? []), ...facts.sources_used])]
+  }
+  g.as_of = today()
+  return next
+}
+
+export function staleness(state, gameId, now = new Date()) {
+  const asOf = state?.games?.[gameId]?.as_of
+  if (!asOf) return { as_of: null, days_old: null, stale: true }
+  const d = Math.floor((now.getTime() - new Date(`${asOf}T00:00:00Z`).getTime()) / 86400000)
+  return { as_of: asOf, days_old: d, stale: d > 7 }
+}
+
+const UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+// The plugin never fetches. It hands over the exact recipe and lets the model run it.
+export function sourcesFor(games, gameId) {
+  const g = findGame(games, gameId)
+  if (!g) return null
+  const routes = g.routes ?? {}
+  const all = [...(routes.official ?? []), ...(routes.api ?? []).map((a) => a.url), ...(routes.tier ?? []), ...(routes.news ?? [])]
+  const lines = all.map((u) => `curl.exe -s -A "${UA}" --max-time 25 -L "${u}"`)
+  return {
+    display: g.display,
+    routes,
+    curl: lines.join("\n"),
+    note: "Run these, extract the facts, then write them back with gacha record {op:\"record\"}. Do not paste raw pages into the answer.",
+  }
+}
