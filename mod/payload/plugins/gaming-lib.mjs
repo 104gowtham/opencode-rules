@@ -215,6 +215,35 @@ export function renderIncome(free_income) {
   return source ? `${body} — source: ${source}` : body
 }
 
+// One readable blob for a game's live state: version, banner rows with honest date
+// phrasing, free income, the tier-data caveat, sources. Never prints a bare `null`.
+export function renderState(display, block, head = "") {
+  const lines = [`${display} — ${block?.version ?? "?"}`]
+  if (head) lines.push(head)
+  const banners = block?.banners ?? []
+  lines.push(banners.length ? "banners:" : "banners: none recorded")
+  for (const b of banners) {
+    const when =
+      b.from && b.to ? `${b.from} → ${b.to}` :
+      b.to ? `ends ${b.to}` :
+      b.from ? `from ${b.from}` :
+      "dates not announced"
+    const conf = b.confidence ? ` [${b.confidence}]` : ""
+    const chars = (b.characters ?? []).join(", ")
+    lines.push(`• ${b.phase ?? b.name ?? "banner"} (${when})${chars ? ` — ${chars}` : ""}${conf}`)
+  }
+  lines.push(`free income: ${renderIncome(block?.free_income)}`)
+  if (block?.tier_data_status) {
+    const t = block.tier_data_status === "none"
+      ? "none — no reliable community ranking exists yet, so answer 'unranked'"
+      : block.tier_data_status
+    lines.push(`tier data: ${t}`)
+  }
+  const src = block?.sources_used ?? []
+  if (src.length) lines.push(`sources: ${src.join(", ")}`)
+  return lines.join("\n")
+}
+
 // --- snapshot -------------------------------------------------------------
 
 export function renderSnapshot(ledger) {
