@@ -197,6 +197,24 @@ export function sourcesFor(games, gameId) {
   }
 }
 
+// --- rendering ---------------------------------------------------------------
+
+// One readable line for a free-income block: prefer the per-day figure, fall back
+// to the per-cycle figure (and its pull count), else "unknown". Never invents.
+export function renderIncome(free_income) {
+  if (!free_income || typeof free_income !== "object") return "unknown"
+  const { unit, per_day, per_cycle, per_cycle_pulls, source } = free_income
+  let body = null
+  if (typeof per_day === "number") body = `${per_day}/${unit ?? "?"}`
+  else if (typeof per_cycle === "number") {
+    body = typeof per_cycle_pulls === "number"
+      ? `${per_cycle_pulls} pulls/cycle (${per_cycle} ${unit ?? "?"})`
+      : `${per_cycle} ${unit ?? "?"}/cycle`
+  }
+  if (!body) return "unknown"
+  return source ? `${body} — source: ${source}` : body
+}
+
 // --- snapshot -------------------------------------------------------------
 
 export function renderSnapshot(ledger) {

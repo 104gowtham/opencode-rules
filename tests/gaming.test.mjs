@@ -204,6 +204,16 @@ ok(snap.includes("2026"), "snapshot is dated");
 ok(snap.split("\n").length < 60, "snapshot stays compact");
 ok(/ledger snapshot/i.test(snap), "snapshot has a heading");
 
+// --- income rendering ----------------------------------------------------
+console.log("income rendering");
+const inc1 = lib.renderIncome({ unit: "primogems", per_day: null, per_cycle: 13760, per_cycle_pulls: 86, source: "community-estimate" });
+ok(inc1.includes("13760"), "cycle figure is used when per-day is absent");
+ok(inc1.includes("86"), "pull count is quoted");
+ok(inc1.includes("community-estimate"), "income carries its source label");
+ok(lib.renderIncome({ unit: "polychrome", per_day: 60, source: "community-estimate" }).includes("60/polychrome"), "per-day figure renders as 60/polychrome");
+ok(lib.renderIncome(null) === "unknown", "absent income is unknown");
+ok(lib.renderIncome({ unit: "oroberyl", per_pull: null, per_cycle: null, source: "official" }) === "unknown", "all-null income is unknown");
+
 // --- f2p lint ------------------------------------------------------------
 console.log("f2p lint");
 const lint = await import(pathToFileURL(join(root, "mod", "tools", "f2p-lint.mjs")).href);
