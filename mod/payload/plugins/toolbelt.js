@@ -3,6 +3,7 @@
 // helper (throws away types), so a plain object loads and the file stays dependency-free.
 import fs from "node:fs"
 import os from "node:os"
+import path from "node:path"
 import { execFileSync } from "node:child_process"
 import * as gaming from "./gaming-lib.mjs"
 
@@ -403,6 +404,23 @@ export default {
               if (src) return { content: `${src.display}\n\n${src.curl}\n\n${src.note}` }
               const all = Object.keys(games.games ?? {}).map((id) => `${id}: ${gaming.sourcesFor(games, id).routes.tier.join(", ")}`).join("\n")
               return { content: `All games:\n${all}\n\nAsk again with a game id for the exact curl recipe.` }
+            }
+            case "snapshot": {
+              const ledger = gaming.loadLedger()
+              const body = gaming.renderSnapshot(ledger)
+              const shelf = path.join(MEM, "shelves", "gaming.md")
+              const marker = "## Ledger snapshot"
+              let text = ""
+              try {
+                text = fs.readFileSync(shelf, "utf8")
+              } catch {}
+              const block = `${marker} — ${gaming.today()}\n${body.split("\n").slice(1).join("\n")}`
+              const next = text.includes(marker)
+                ? text.replace(/## Ledger snapshot[^\n]*\n[\s\S]*$/, "") + block + "\n"
+                : (text.trimEnd() ? text.trimEnd() + "\n\n" : "") + block + "\n"
+              fs.mkdirSync(path.dirname(shelf), { recursive: true })
+              fs.writeFileSync(shelf, next, "utf8")
+              return { content: `Snapshot written to ${shelf}\n\n${body}` }
             }
             default:
               return { content: `Unknown op "${op}". Use: init | roster | find | account | state | record | note | sources | snapshot` }

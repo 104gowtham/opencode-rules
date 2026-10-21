@@ -196,3 +196,25 @@ export function sourcesFor(games, gameId) {
     note: "Run these, extract the facts, then write them back with gacha record {op:\"record\"}. Do not paste raw pages into the answer.",
   }
 }
+
+// --- snapshot -------------------------------------------------------------
+
+export function renderSnapshot(ledger) {
+  const lines = [`## Ledger snapshot — ${today()}`]
+  for (const [gid, block] of Object.entries(ledger?.games ?? {})) {
+    const accounts = block.accounts ?? []
+    if (!accounts.length) {
+      lines.push(`- ${gid}: no accounts on file`)
+      continue
+    }
+    for (const a of accounts) {
+      const res = Object.entries(a.resources ?? {}).map(([k, v]) => `${v} ${k}`).join(", ")
+      const chars = a.characters ?? []
+      const shown = chars.slice(0, 40).join(", ")
+      const more = chars.length > 40 ? ` +${chars.length - 40} more` : ""
+      lines.push(`- ${gid} · ${a.label}${a.server ? ` (${a.server})` : ""} — AR ${a.ar ?? "?"} — ${chars.length} chars${shown ? `: ${shown}${more}` : ""} — ${res || "no balances"}${a.pity?.since_5star != null ? ` — pity ${a.pity.since_5star}` : ""}`)
+      if (a.notes?.length) lines.push(`  - notes: ${a.notes.join(" | ")}`)
+    }
+  }
+  return lines.join("\n")
+}
