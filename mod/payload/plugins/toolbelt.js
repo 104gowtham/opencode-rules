@@ -373,6 +373,37 @@ export default {
               gaming.saveLedger(next)
               return { content: `Noted in ${g.display}${input.account ? " · " + input.account : " (game level)"}.` }
             }
+            case "state": {
+              const g = gaming.findGame(games, input.game)
+              if (!g) return { content: `Unknown game "${input.game}". Known: ${Object.keys(games.games ?? {}).join(", ")}` }
+              const state = gaming.loadState()
+              const block = state.games?.[g.id]
+              const st = gaming.staleness(state, g.id)
+              if (!block) return { content: `No live state for ${g.display} yet. Run gacha sources, fetch, then gacha record.` }
+              const head = st.stale ? `⚠ STALE — as of ${st.as_of} (${st.days_old} days old). Verify before acting.` : `as of ${st.as_of}`
+              return { content: `${g.display} — ${block.version ?? "?"}\n${head}\nbanners:\n${(block.banners ?? []).map((b) => `• ${b.phase ?? b.name} (${b.from} → ${b.to}) — ${(b.characters ?? []).join(", ")}${b.confidence ? " [" + b.confidence + "]" : ""}`).join("\n")}\nfree income: ${block.free_income ? `${block.free_income.per_day ?? "?"}/${block.free_income.unit ?? "?"} per day — source: ${block.free_income.source}` : "unknown"}\nsources: ${(block.sources_used ?? []).join(", ")}` }
+            }
+            case "record": {
+              if (!input.game || !input.facts) return { content: "record needs `game` and `facts` (a JSON string)." }
+              const g = gaming.findGame(games, input.game)
+              if (!g) return { content: `Unknown game "${input.game}".` }
+              let facts
+              try {
+                facts = JSON.parse(input.facts)
+              } catch (e) {
+                return { content: `facts is not valid JSON: ${e.message}` }
+              }
+              const next = gaming.recordFacts(gaming.loadState(), g.id, facts)
+              gaming.saveState(next)
+              return { content: `Recorded for ${g.display} — as of ${next.games[g.id].as_of}.` }
+            }
+            case "sources": {
+              const src = input.game ? gaming.sourcesFor(games, input.game) : null
+              if (input.game && !src) return { content: `Unknown game "${input.game}". Known: ${Object.keys(games.games ?? {}).join(", ")}` }
+              if (src) return { content: `${src.display}\n\n${src.curl}\n\n${src.note}` }
+              const all = Object.keys(games.games ?? {}).map((id) => `${id}: ${gaming.sourcesFor(games, id).routes.tier.join(", ")}`).join("\n")
+              return { content: `All games:\n${all}\n\nAsk again with a game id for the exact curl recipe.` }
+            }
             default:
               return { content: `Unknown op "${op}". Use: init | roster | find | account | state | record | note | sources | snapshot` }
           }
