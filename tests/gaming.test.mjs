@@ -224,6 +224,27 @@ ok(lint.scan("The Welkin Moon is a good deal if you ever spend.").length > 0, "w
 ok(lint.scan("This banner is a skip — free pulls only.").length === 0, "a skip verdict is NOT flagged");
 ok(lint.scan("I would buy the battle pass.").length > 0, "purchase language is flagged");
 
+// --- state rendering -----------------------------------------------------
+console.log("state rendering");
+const bannerDated = { phase: "7.1 P1", from: "2026-10-13", to: "2026-11-03", characters: ["Escoffier", "Skirk"], confidence: "community-estimate" };
+const bannerUndated = { phase: "Severian + Norma", characters: ["Severian"], confidence: "teased" };
+const rs1 = lib.renderState("Zenless Zone Zero", { version: "3.3", banners: [bannerDated, bannerUndated],
+  free_income: { unit: "polychrome", per_day: 60, source: "community-estimate" } }, "as of 2026-10-21");
+ok(rs1.includes("2026-10-13 → 2026-11-03"), "dated banner shows both dates");
+ok(!/null/.test(rs1), "undated banner never prints null");
+ok(rs1.includes("dates not announced"), "undated banner says so in words");
+ok(rs1.includes("[community-estimate]") && rs1.includes("[teased]"), "confidence is shown per banner");
+ok(rs1.includes("as of 2026-10-21"), "the as-of line passes through");
+const rs2 = lib.renderState("Arknights: Endfield", { version: "1.6", banners: [], free_income: null, tier_data_status: "none" });
+ok(/tier data: none/i.test(rs2), "tier-data status surfaces");
+ok(/unknown/i.test(rs2), "unknown income says unknown");
+ok(rs2.includes("banners: none recorded"), "no banners says so instead of an empty block");
+ok(rs2.includes("Arknights: Endfield — 1.6"), "header carries display + version");
+const rs3 = lib.renderState("Genshin Impact", { version: "7.1", banners: [{ phase: "Weapon - Epitome Invocation", from: "2026-10-13", to: "2026-11-03", characters: [] }] });
+const weaponRow = rs3.split("\n").find((l) => l.startsWith("• Weapon"));
+ok(weaponRow && weaponRow.endsWith(")"), "a banner with no characters does not print a dangling dash");
+ok(!/\s{2}/.test(weaponRow ?? ""), "no double spaces in a banner row");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

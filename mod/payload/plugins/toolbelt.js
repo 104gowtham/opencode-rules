@@ -382,7 +382,7 @@ export default {
               const st = gaming.staleness(state, g.id)
               if (!block) return { content: `No live state for ${g.display} yet. Run gacha sources, fetch, then gacha record.` }
               const head = st.stale ? `⚠ STALE — as of ${st.as_of} (${st.days_old} days old). Verify before acting.` : `as of ${st.as_of}`
-              return { content: `${g.display} — ${block.version ?? "?"}\n${head}\nbanners:\n${(block.banners ?? []).map((b) => `• ${b.phase ?? b.name} (${b.from} → ${b.to}) — ${(b.characters ?? []).join(", ")}${b.confidence ? " [" + b.confidence + "]" : ""}`).join("\n")}\nfree income: ${gaming.renderIncome(block.free_income)}\nsources: ${(block.sources_used ?? []).join(", ")}` }
+              return { content: gaming.renderState(g.display, block, head) }
             }
             case "record": {
               if (!input.game || !input.facts) return { content: "record needs `game` and `facts` (a JSON string)." }
