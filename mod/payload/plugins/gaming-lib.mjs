@@ -35,8 +35,6 @@ export const EMPTY_STATE = { version: 1, games: {} }
 
 export const loadGames = () => readJson(gamesPath(), { version: 1, games: {} })
 export const saveGames = (o) => writeJson(gamesPath(), o)
-export const loadLedger = () => readJson(ledgerPath(), structuredClone(EMPTY_LEDGER))
-export const saveLedger = (o) => writeJson(ledgerPath(), o)
 export const loadState = () => readJson(statePath(), structuredClone(EMPTY_STATE))
 export const saveState = (o) => writeJson(statePath(), o)
 
@@ -57,4 +55,84 @@ export function findGame(games, q) {
   if (fuzzy.length === 1) return { id: fuzzy[0][0], ...fuzzy[0][1] }
   if (fuzzy.length > 1) return { ambiguous: fuzzy.map(([id, g]) => ({ id, display: g.display })) }
   return null
+}
+
+// --- ledger ---------------------------------------------------------------
+
+// A corrupt ledger is flagged, not silently read as an empty roster.
+// A missing file and an unparseable file are different states: the first is
+// "nothing captured yet", the second is data loss the caller must see.
+export function loadLedger() {
+  let text
+  try {
+    text = fs.readFileSync(ledgerPath(), "utf8")
+  } catch {
+    return structuredClone(EMPTY_LEDGER)
+  }
+  let raw
+  try {
+    raw = JSON.parse(text)
+  } catch {
+    return { ...structuredClone(EMPTY_LEDGER), corrupt: true }
+  }
+  if (!raw || typeof raw !== "object" || typeof raw.games !== "object")
+    return { ...structuredClone(EMPTY_LEDGER), corrupt: true }
+  return raw
+}
+export const saveLedger = (o) => writeJson(ledgerPath(), o)
+
+export function listAccounts(ledger, gameId) {
+  return ledger?.games?.[gameId]?.accounts ?? []
+}
+
+export function ownerOf(ledger, gameId, charName) {
+  const k = norm(charName)
+  const accounts = listAccounts(ledger, gameId)
+  const hits = accounts.filter((a) => (a.characters ?? []).some((c) => norm(c) === k)).map((a) => a.label)
+  return { name: charName, owned: hits.length > 0, accounts: hits }
+}
+
+// Never pick one game when a name exists in several.
+export function findCharacter(games, ledger, name) {
+  const k = norm(name)
+  const out = []
+  for (const [gid, g] of Object.entries(games?.games ?? games ?? {})) {
+    for (const c of g.roster?.characters ?? []) {
+      if (norm(c.name) !== k) continue
+      const own = ownerOf(ledger, gid, c.name)
+      out.push({ game: gid, display: g.display, name: c.name, rarity: c.rarity ?? null, element: c.element ?? null, owned: own.owned, accounts: own.accounts })
+    }
+  }
+  return out
+}
+
+export function addAccount(ledger, gameId, account) {
+  const next = structuredClone(ledger ?? structuredClone(EMPTY_LEDGER))
+  next.games ??= {}
+  next.games[gameId] ??= { accounts: [] }
+  const accounts = next.games[gameId].accounts
+  const i = accounts.findIndex((a) => a.label === account.label)
+  const shaped = { label: account.label, server: account.server ?? "", ar: account.ar ?? null, characters: account.characters ?? [], resources: account.resources ?? {}, pity: account.pity ?? {}, notes: account.notes ?? [] }
+  if (i >= 0) accounts[i] = { ...accounts[i], ...shaped }
+  else accounts.push(shaped)
+  next.updated_at = new Date().toISOString()
+  return next
+}
+
+export function addNote(ledger, gameId, text, accountLabel) {
+  const next = structuredClone(ledger ?? structuredClone(EMPTY_LEDGER))
+  next.games ??= {}
+  next.games[gameId] ??= { accounts: [] }
+  const accounts = next.games[gameId].accounts
+  if (accountLabel) {
+    const a = accounts.find((x) => x.label === accountLabel)
+    if (!a) return { ...next, error: `no account labelled "${accountLabel}" in ${gameId}` }
+    a.notes ??= []
+    a.notes.push(text)
+  }
+  // No account label -> a game-level note, never attached to a random account.
+  next.games[gameId].notes ??= []
+  next.games[gameId].notes.push(text)
+  next.updated_at = new Date().toISOString()
+  return next
 }
