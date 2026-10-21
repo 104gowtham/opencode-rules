@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "as_of": "2026-10-21",
+  "notes": "Generic per-game registry. Ships with the mod. Personal data lives in ledger.json/state.json, which are NOT in this file.",
+  "games": {
+    "genshin": {
+      "display": "Genshin Impact",
+      "family": "HoYoverse",
+      "aliases": ["genshin", "gi", "原神"],
+      "currencies": { "premium": "primogems", "pull": "Wish", "cost_per_pull": 160 },
+      "f2p": {
+        "free_pulls_per_cycle": 86,
+        "cycle_days": 42,
+        "income_source": "community-estimate",
+        "endgame": [
+          { "mode": "Spiral Abyss", "resets": "1st & 16th of each month", "reward": "800 primogems per 12-star clear" },
+          { "mode": "Imaginarium Theater", "resets": "seasonal — next Hydro/Cryo/Anemo season", "reward": "seasonal" },
+          { "mode": "Stygian Onslaught", "resets": "monthly", "reward": "~450 primogems per cycle" }
+        ]
+      },
+      "routes": {
+        "official": ["https://genshin.hoyoverse.com/en/news"],
+        "api": [{ "name": "fandom", "url": "https://genshin-impact.fandom.com/api.php", "category": "Characters" }],
+        "tier": ["https://www.prydwen.gg/genshin-impact/characters", "https://game8.co/games/Genshin-Impact/archives/297465"],
+        "news": ["https://timesaver.gg/blog/genshin-banner-schedule-october-2026"]
+      },
+      "fandom_blocklist": ["Character", "Apocalypse", "Achupalla", "List"],
+      "roster": { "as_of": null, "characters": [] }
+    },
+    "wuwa": {
+      "display": "Wuthering Waves",
+      "family": "Kuro Games",
+      "aliases": ["wuwa", "wuw", "wuthering waves", "鸣潮"],
+      "currencies": { "premium": "astrite", "pull": "Convenient Store", "cost_per_pull": 160 },
+      "f2p": {
+        "free_pulls_per_cycle": null,
+        "cycle_days": 28,
+        "income_source": "unverified — compute from ToA/Endstate income at time of use",
+        "endgame": [
+          { "mode": "Tower of Adversity", "resets": "Hazard Zone every ~28 days", "reward": "~800 astrite per cycle" },
+          { "mode": "Whimpering Wastes", "resets": "Forbidden Waters per cycle", "reward": "~800 astrite per cycle" },
+          { "mode": "Endstate Matrix", "resets": "4-version cycle", "reward": "~400 astrite per cycle" }
+        ]
+      },
+      "routes": {
+        "official": ["https://wutheringwaves.kurogames.com/en/main/news"],
+        "api": [
+          { "name": "fandom", "url": "https://wuthering-waves.fandom.com/api.php", "category": "Characters" },
+          { "name": "wuthering.gg", "url": "https://wuthering.gg/characters", "kind": "html" }
+        ],
+        "tier": ["https://www.prydwen.gg/wuthering-waves/tier-list", "https://game8.co/games/Wuthering-Waves/archives/494979"],
+        "news": ["https://game8.co/games/Wuthering-Waves/archives/494979"]
+      },
+      "fandom_blocklist": ["Peach", "Eris", "Hydra", "List", "Character"],
+      "roster": { "as_of": null, "characters": [] }
+    },
+    "zzz": {
+      "display": "Zenless Zone Zero",
+      "family": "HoYoverse",
+      "aliases": ["zzz", "zenless", "zenless zone zero", "绝区零"],
+      "currencies": { "premium": "polychrome", "pull": "W-Engine Banner", "cost_per_pull": 300 },
+      "f2p": {
+        "free_pulls_per_cycle": 1440,
+        "cycle_days": 14,
+        "income_source": "community-estimate",
+        "endgame": [
+          { "mode": "Deadly Assault", "resets": "every other Friday (staggered)", "reward": "~300 polychrome per clear" },
+          { "mode": "Shiyu Defense", "resets": "Critical Node, staggered", "reward": "~780 polychrome per clear" },
+          { "mode": "Hollow Zero / Notorious Hunt", "resets": "weekly", "reward": "~160 polychrome per week" }
+        ]
+      },
+      "routes": {
+        "official": ["https://zenless.hoyoverse.com/en-us/news"],
+        "api": [{ "name": "fandom", "url": "https://zenless-zone-zero.fandom.com/api.php", "category": "Agents" }],
+        "tier": ["https://www.prydwen.gg/zenless/banners", "https://game8.co/games/Zenless-Zone-Zero/archives/435685"],
+        "news": ["https://zenless.hoyoverse.com/en-us/news"]
+      },
+      "fandom_blocklist": ["Agent", "List", "Character"],
+      "roster": { "as_of": null, "characters": [] }
+    },
+    "hsr": {
+      "display": "Honkai: Star Rail",
+      "family": "HoYoverse",
+      "aliases": ["hsr", "honkai", "honkai star rail", "崩铁"],
+      "currencies": { "premium": "stellar jade", "pull": "Warps", "cost_per_pull": 300 },
+      "f2p": {
+        "free_pulls_per_cycle": null,
+        "cycle_days": 42,
+        "income_source": "unverified — sum MoC/PF/AS/ASh cleared rewards at time of use",
+        "endgame": [
+          { "mode": "Memory of Chaos", "resets": "42-day phases, Monday 04:00 server time", "reward": "stellar jade" },
+          { "mode": "Apocalyptic Shadow", "resets": "42-day phases", "reward": "stellar jade" },
+          { "mode": "Pure Fiction", "resets": "42-day phases", "reward": "800 + 100 Starward per full clear" },
+          { "mode": "Anomaly Arbitration", "resets": "42-day phases", "reward": "stellar jade" }
+        ]
+      },
+      "routes": {
+        "official": ["https://hsr.hoyoverse.com/en-us/news"],
+        "api": [{ "name": "fandom", "url": "https://honkai-star-rail.fandom.com/api.php", "category": "Characters" }],
+        "tier": ["https://game8.co/games/Honkai-Star-Rail/archives/408381", "https://www.prydwen.gg/honkai-star-rail/characters"],
+        "news": ["https://allthings.how/honkai-star-rail-4-6-endgame-mode-release-dates"]
+      },
+      "fandom_blocklist": ["List", "Character"],
+      "roster": { "as_of": null, "characters": [] }
+    },
+    "endfield": {
+      "display": "Arknights: Endfield",
+      "family": "Gryphline",
+      "aliases": ["endfield", "ake", "arknights endfield", "明日方舟"],
+      "currencies": {
+        "premium": "headhunting permits / Oroberyl",
+        "pull": "Headhunting",
+        "cost_per_pull": null,
+        "cost_per_pull_note": "not on file — check the banner screen before quoting pull counts; never invent a number here"
+      },
+      "f2p": {
+        "free_pulls_per_cycle": 40,
+        "cycle_days": null,
+        "income_source": "official",
+        "free_pulls_per_cycle_note": "40 free beginner pulls in New Horizons Headhunting (starter banner), one-time per account",
+        "hard_guarantee_pulls": 80,
+        "independent_5050": true,
+        "rate_up_leaves_pool_after": 3,
+        "token_every_pulls": 240,
+        "endgame": []
+      },
+      "routes": {
+        "official": ["https://endfield.gryphline.com/en-us/operator", "https://endfield.gryphline.com/en-us/news"],
+        "api": [{ "name": "endfield.gg", "url": "https://endfield.gg/banners", "kind": "html" }],
+        "tier": ["https://endfield.gg/tier-list"],
+        "news": ["https://endfield.gg/articles"]
+      },
+      "fandom_blocklist": ["List", "Character"],
+      "tier_data_status": "none — game too new for reliable community tier data; answer 'unranked'",
+      "roster": { "as_of": null, "characters": [] }
+    },
+    "nte": {
+      "display": "Neverness to Everness",
+      "family": "Hotta Studio / Perfect World Games",
+      "aliases": ["nte", "neverness", "neverness to everness"],
+      "currencies": { "premium": "annulith", "pull": "Scarborough Fair", "cost_per_pull": 160 },
+      "f2p": {
+        "free_pulls_per_cycle": null,
+        "cycle_days": null,
+        "income_source": "official",
+        "hard_guarantee_pulls": 90,
+        "hard_guarantee_is_featured": true,
+        "pity_carries_between_boards": true,
+        "first_50_pulls_discount": 0.2,
+        "free_selector": "Puka Membership (City Tycoon Lv16) grants 2 S-Class Standard selectors; first 50 standard pulls carry a one-time free Standard S-class selector",
+        "free_character": "Chiz is obtainable free via City Tycoon",
+        "endgame": []
+      },
+      "routes": {
+        "official": ["https://nevernesstoeverness.com"],
+        "api": [{ "name": "fandom", "url": "https://nevernesstoeverness.fandom.com/api.php", "category": "Characters" }],
+        "tier": ["https://twistedvoxel.com/neverness-to-everness-version-14/", "https://game8.co/games/Neverness-to-Everness"],
+        "news": ["https://twistedvoxel.com/neverness-to-everness-version-14/"]
+      },
+      "fandom_blocklist": ["List", "Character"],
+      "roster": { "as_of": null, "characters": [] }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+// gaming data layer tests — run: node tests/gaming.test.mjs
+import { readFileSync, existsSync, mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const tmp = mkdtempSync(join(tmpdir(), "benny-gaming-"));
+process.env.TOM_GAMING_DIR = tmp;
+
+// Windows ESM needs a file:// URL for an absolute path specifier.
+const { gamingDir, readJson, writeJson, loadGames, loadLedger, saveLedger,
+        loadState, saveState, norm, findGame } =
+  await import(pathToFileURL(join(root, "mod", "payload", "plugins", "gaming-lib.mjs")).href);
+
+let pass = 0, fail = 0;
+const ok = (c, m) => (c ? (pass++, console.log("  ok   " + m)) : (fail++, console.log("  FAIL " + m)));
+
+// --- games.json is the shipped registry ---------------------------------
+console.log("games registry");
+const games = JSON.parse(readFileSync(join(root, "mod", "payload", "gaming", "games.json"), "utf8"));
+const ids = Object.keys(games.games ?? {});
+ok(ids.length === 6, "six games registered: " + ids.join(", "));
+for (const need of ["genshin", "wuwa", "zzz", "hsr", "endfield", "nte"])
+  ok(ids.includes(need), "has " + need);
+for (const [id, g] of Object.entries(games.games ?? {})) {
+  ok(typeof g.display === "string" && g.display.length > 0, id + " has a display name");
+  ok(Array.isArray(g.routes?.tier) && g.routes.tier.length > 0, id + " has tier routes");
+  ok(Array.isArray(g.routes?.official) || Array.isArray(g.routes?.api), id + " has a primary source route");
+  // A pull cost is either known or explicitly declared unknown — never silently absent.
+  ok(g.currencies?.cost_per_pull > 0 || typeof g.currencies?.cost_per_pull_note === "string",
+     id + " knows its pull cost or says it does not");
+  const blob = JSON.stringify(g);
+  ok(!/api\.ambr\.top|api\.hakush\.in/.test(blob), id + " references no dead domain");
+  // A game with no community tier data (endfield) declares that explicitly
+  // instead of pretending prydwen/game8 cover it.
+  ok(/prydwen\.gg|game8\.co/.test(blob) || typeof g.tier_data_status === "string",
+     id + " references prydwen/game8 or declares its tier-data status");
+}
+ok(games.games.ake === undefined && games.games.endfield.f2p.free_pulls_per_cycle === 40,
+  "endfield carries its 40 free beginner pulls");
+ok(games.games.nte.f2p.hard_guarantee_pulls === 90, "NTE carries its 90-pull S-class guarantee");
+ok(games.games.nte.f2p.pity_carries_between_boards === true, "NTE pity carries between boards");
+ok(games.games.endfield.f2p.rate_up_leaves_pool_after === 3, "endfield rate-up leaves the pool after 3 chartered banners");
+ok(games.games.endfield.f2p.token_every_pulls === 240, "endfield token every 240 pulls");
+
+// --- the store -----------------------------------------------------------
+console.log("json store");
+ok(gamingDir() === tmp, "gamingDir honours TOM_GAMING_DIR");
+writeJson(join(tmp, "x.json"), { a: 1 });
+ok(readJson(join(tmp, "x.json"), null).a === 1, "writeJson -> readJson round-trips");
+ok(readJson(join(tmp, "missing.json"), { d: 2 }).d === 2, "readJson falls back on a missing file");
+writeFileSync(join(tmp, "bad.json"), "{ not json");
+ok(readJson(join(tmp, "bad.json"), { d: 3 }).d === 3, "readJson falls back on corrupt JSON");
+
+// --- ledgers -------------------------------------------------------------
+console.log("ledger store");
+saveLedger({ version: 1, games: { genshin: { accounts: [{ label: "eu", characters: ["skirk"] }] } } });
+ok(loadLedger().games.genshin.accounts[0].label === "eu", "ledger round-trips");
+ok(loadLedger().version === 1, "ledger carries a version");
+saveState({ version: 1, games: {} });
+ok(Object.keys(loadState().games).length === 0, "state round-trips");
+
+// --- game resolution -----------------------------------------------------
+console.log("game resolution");
+const g = games.games;
+ok(findGame(g, "genshin").id === "genshin", "exact id resolves");
+ok(findGame(g, "Genshin Impact").id === "genshin", "display name resolves");
+ok(findGame(g, "zzz").id === "zzz", "alias resolves");
+ok(findGame(g, "nte").id === "nte", "nte alias resolves");
+ok(findGame(g, "wuw").id === "wuwa", "wuw alias resolves");
+ok(findGame(g, "endfield").id === "endfield", "endfield alias resolves");
+ok(findGame(g, "totally-not-a-game") === null, "unknown game returns null");
+// "star" only ever hits Honkai: Star Rail, so it resolves cleanly.
+// "en" hits Genshin Impact, Zenless Zone Zero and Arknights: Endfield —
+// that is the ambiguous case, and it must return candidates, never a pick.
+const amb = findGame(g, "en");
+ok(amb && amb.ambiguous && amb.ambiguous.length >= 2, "ambiguous query returns candidates, not a pick");
+
+// --- normalisation -------------------------------------------------------
+console.log("normalisation");
+ok(norm("Yumemizuki Mizuki") === "yumemizukimizuki", "norm strips spaces and case");
+ok(norm("Nekomata (Nekomiya)") === "nekomatanekomiya", "norm strips punctuation");
+
+console.log("\n" + pass + " passed, " + fail + " failed");
+rmSync(tmp, { recursive: true, force: true });
+process.exit(fail ? 1 : 0);
