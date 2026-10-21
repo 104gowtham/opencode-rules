@@ -82,6 +82,34 @@ console.log("normalisation");
 ok(norm("Yumemizuki Mizuki") === "yumemizukimizuki", "norm strips spaces and case");
 ok(norm("Nekomata (Nekomiya)") === "nekomatanekomiya", "norm strips punctuation");
 
+// --- roster seeding ------------------------------------------------------
+console.log("rosters");
+const { parseFandom, filt } = await import(pathToFileURL(join(root, "mod", "tools", "seed-roster.mjs")).href);
+const junk = JSON.parse('{"query":{"categorymembers":[{"pageid":1,"ns":0,"title":"Escoffier"},{"pageid":2,"ns":14,"title":"Playable Characters"},{"pageid":3,"ns":0,"title":"Apocalypse"},{"pageid":4,"ns":0,"title":"Escoffier"}]}}');
+// The blocklist rides on the response object — that is how the seeder calls it.
+junk.__blocklist = ["Apocalypse"];
+const parsed = parseFandom(junk);
+ok(parsed.includes("Escoffier"), "fandom parse keeps a real character");
+ok(!parsed.includes("Apocalypse"), "fandom parse drops blocklisted junk");
+ok(!parsed.includes("Playable Characters"), "fandom parse drops subcategory pages");
+ok(parsed.length === 1, "fandom parse de-duplicates");
+ok(filt(["Escoffier", "Apocalypse"], ["Apocalypse"]).length === 1, "filt drops blocklist hits");
+
+for (const [id, g] of Object.entries(games.games ?? {})) {
+  ok(Array.isArray(g.roster?.characters), id + " has a roster array");
+  ok(g.roster.characters.length > 0, id + " roster is seeded (" + g.roster.characters.length + " entries)");
+  ok(!!g.roster.as_of, id + " roster is stamped as_of");
+  ok(g.roster.characters.every((c) => typeof c.name === "string" && c.name.length > 0), id + " roster entries are named");
+  const names = g.roster.characters.map((c) => norm(c.name));
+  ok(new Set(names).size === names.length, id + " roster has no duplicate names");
+}
+ok(games.games.wuwa.roster.characters.length >= 40, "wuwa roster is substantial");
+ok(games.games.endfield.roster.characters.length >= 25, "endfield roster is substantial");
+ok(games.games.nte.roster.characters.length >= 10, "nte roster is substantial");
+ok(games.games.genshin.roster.characters.length >= 25, "genshin roster is substantial");
+ok(games.games.zzz.roster.characters.length >= 25, "zzz roster is substantial");
+ok(games.games.hsr.roster.characters.length >= 25, "hsr roster is substantial");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
