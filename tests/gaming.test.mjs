@@ -204,6 +204,16 @@ ok(snap.includes("2026"), "snapshot is dated");
 ok(snap.split("\n").length < 60, "snapshot stays compact");
 ok(/ledger snapshot/i.test(snap), "snapshot has a heading");
 
+// --- f2p lint ------------------------------------------------------------
+console.log("f2p lint");
+const lint = await import(pathToFileURL(join(root, "mod", "tools", "f2p-lint.mjs")).href);
+ok(lint.scan("Top up 1600 gems and pull Escoffier.").length > 0, "imperative purchase is flagged");
+ok(lint.scan("You can't afford this banner until Nov 12 — save up.").length === 0, "affordability talk is NOT flagged");
+ok(lint.scan("Save your primogems for the next run.").length === 0, "saving advice is NOT flagged");
+ok(lint.scan("The Welkin Moon is a good deal if you ever spend.").length > 0, "welkin mention is flagged");
+ok(lint.scan("This banner is a skip — free pulls only.").length === 0, "a skip verdict is NOT flagged");
+ok(lint.scan("I would buy the battle pass.").length > 0, "purchase language is flagged");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
