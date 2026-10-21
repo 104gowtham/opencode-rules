@@ -195,6 +195,15 @@ ok(src.curl.includes("-A "), "the curl recipe carries a browser User-Agent");
 ok(!/api\.ambr\.top|api\.hakush\.in/.test(src.curl), "the recipe references no dead domain");
 ok(src.routes.tier.length > 0, "the recipe lists tier sources");
 
+// --- snapshot ------------------------------------------------------------
+console.log("snapshot");
+const snap = lib.renderSnapshot(L);
+ok(snap.includes("eu") && snap.includes("asia"), "snapshot names every account");
+ok(snap.includes("escoffier") || snap.includes("Escoffier"), "snapshot lists characters");
+ok(snap.includes("2026"), "snapshot is dated");
+ok(snap.split("\n").length < 60, "snapshot stays compact");
+ok(/ledger snapshot/i.test(snap), "snapshot has a heading");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
