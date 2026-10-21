@@ -45,5 +45,28 @@ prydwen.gg and game8.co need a desktop browser User-Agent or they 403.
 Official sources: genshin.hoyoverse.com, zenless.hoyoverse.com, hsr.hoyoverse.com,
 wutheringwaves.kurogames.com, endfield.gryphline.com.
 
+### Banner extraction that actually works (verified live 2026-10-21)
+- **prydwen banners pages embed exact per-region timers.** genshin/wuwa/zzz/nte all serve
+  `data-mode` + `data-start-{na,eu,asia}` + `data-end-{na,eu,asia}` next to `banner-name`.
+  De-chunk the `self.__next_f.push([1,"..."])` payloads, then read a ~700-char window around
+  `data-mode`. That one pattern gives banner name, characters and exact end times per server.
+  Cheapest reliable route — use it first.
+- **prydwen's HSR banners page is a JS shell** (no banner cards in the payload). Use
+  `game8.co/games/Honkai-Star-Rail/archives/408381` (the Banners page): it states
+  "September 27, 2026 (UTC-5) until November 10, 2026 (UTC-5)" in plain text, plus the next
+  banner. Version pages: `archives/614847` (4.6 "Dance With the Beast Before Moonrise").
+- **Endfield's wiki is `endfield.fandom.com`** — `arknights-endfield.fandom.com` is a 404.
+  But that wiki is pre-launch (last edits 2026-03) and has only 6 operators; it is good for
+  *mechanics* (Headhunt page: banner types, duplicate→token rules), useless for current banners.
+  `endfield.gg/banners`, `endfield.gg/database` and the official operator page are JS/ad shells.
+  The official `endfield.gryphline.com/en-us/news` shell still exposes news TITLES in its payload —
+  enough to confirm the live version name.
+- **Dead ends, don't retry:** `sg-hyp-api.hoyoverse.com/hyp/hyp-connect/api/*` →
+  "launcher not found" / invalid (needs launcher auth); `bbs-api-os.hoyolab.com` → 404;
+  `endfield.wiki.gg` → 502.
+- **Never invent a pull cost.** Endfield's per-pull cost is published nowhere checked
+  (official site, game8, fandom) — it stays `null` in games.json with `cost_per_pull_note`.
+
+
 ## Ledger snapshot — 2026-10-21
 
