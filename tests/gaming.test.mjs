@@ -110,6 +110,50 @@ ok(games.games.genshin.roster.characters.length >= 25, "genshin roster is substa
 ok(games.games.zzz.roster.characters.length >= 25, "zzz roster is substantial");
 ok(games.games.hsr.roster.characters.length >= 25, "hsr roster is substantial");
 
+// --- ledger ops ----------------------------------------------------------
+console.log("ledger ops");
+const lib = await import(pathToFileURL(join(root, "mod", "payload", "plugins", "gaming-lib.mjs")).href);
+const L = {
+  version: 1,
+  games: {
+    genshin: {
+      accounts: [
+        { label: "eu", server: "Europe", ar: 58, characters: ["skirk", "escoffier"], resources: { primogems: 4820 }, pity: { since_5star: 34 }, notes: [] },
+        { label: "asia", server: "Asia", ar: 45, characters: ["escoffier"], resources: { primogems: 300 }, pity: { since_5star: 72 }, notes: [] }
+      ],
+    },
+  },
+};
+const accts = lib.listAccounts(L, "genshin");
+ok(accts.length === 2, "both accounts listed");
+ok(accts[0].label === "eu" && accts[1].label === "asia", "accounts keep their labels");
+const own = lib.ownerOf(L, "genshin", "Escoffier");
+ok(own.owned === true, "escoffier is owned");
+ok(own.accounts.length === 2, "escoffier is owned on BOTH accounts");
+ok(lib.ownerOf(L, "genshin", "Skirk").accounts.length === 1, "skirk is owned on one account only");
+ok(lib.ownerOf(L, "genshin", "Skirk").accounts[0] === "eu", "the owning account is named");
+ok(lib.ownerOf(L, "genshin", "Nobody").owned === false, "unowned character reports false");
+
+// character names that collide across games must NOT be silently picked
+const G = { games: { genshin: { display: "Genshin Impact", roster: { characters: [{ name: "Aurora" }] } },
+                    zzz: { display: "Zenless Zone Zero", roster: { characters: [{ name: "Aurora" }] } } } };
+const hits = lib.findCharacter(G, L, "Aurora");
+ok(hits.length === 2, "find returns every game that has the name");
+ok(hits.map((h) => h.game).sort().join(",") === "genshin,zzz", "find lists both games");
+
+// notes are per account and never silently land on the wrong one
+const L2 = lib.addNote(L, "genshin", "pulled escoffier C0 on 10/18", "asia");
+ok(L2.games.genshin.accounts[1].notes.length === 1, "note lands on the named account");
+ok(L2.games.genshin.accounts[0].notes.length === 0, "note does not leak to the other account");
+const L3 = lib.addNote(L, "genshin", "no account on file");
+ok(L3.games.genshin.accounts.length === 2, "note without an account does not create one");
+ok(L3.games.genshin.accounts.every((a) => a.notes.length === 0), "note without an account is not silently attached");
+
+// a corrupt ledger must be reported, never read as "owns nothing"
+writeFileSync(join(tmp, "ledger.json"), "{ broken");
+const corrupt = lib.loadLedger();
+ok(corrupt === null || corrupt.corrupt === true, "a corrupt ledger is flagged, not silently emptied");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);
