@@ -6,107 +6,2203 @@
     "genshin": {
       "display": "Genshin Impact",
       "family": "HoYoverse",
-      "aliases": ["genshin", "gi", "原神"],
-      "currencies": { "premium": "primogems", "pull": "Wish", "cost_per_pull": 160 },
+      "aliases": [
+        "genshin",
+        "gi",
+        "原神"
+      ],
+      "currencies": {
+        "premium": "primogems",
+        "pull": "Wish",
+        "cost_per_pull": 160
+      },
       "f2p": {
         "free_pulls_per_cycle": 86,
         "cycle_days": 42,
         "income_source": "community-estimate",
         "endgame": [
-          { "mode": "Spiral Abyss", "resets": "1st & 16th of each month", "reward": "800 primogems per 12-star clear" },
-          { "mode": "Imaginarium Theater", "resets": "seasonal — next Hydro/Cryo/Anemo season", "reward": "seasonal" },
-          { "mode": "Stygian Onslaught", "resets": "monthly", "reward": "~450 primogems per cycle" }
+          {
+            "mode": "Spiral Abyss",
+            "resets": "1st & 16th of each month",
+            "reward": "800 primogems per 12-star clear"
+          },
+          {
+            "mode": "Imaginarium Theater",
+            "resets": "seasonal — next Hydro/Cryo/Anemo season",
+            "reward": "seasonal"
+          },
+          {
+            "mode": "Stygian Onslaught",
+            "resets": "monthly",
+            "reward": "~450 primogems per cycle"
+          }
         ]
       },
       "routes": {
-        "official": ["https://genshin.hoyoverse.com/en/news"],
-        "api": [{ "name": "fandom", "url": "https://genshin-impact.fandom.com/api.php", "category": "Characters" }],
-        "tier": ["https://www.prydwen.gg/genshin-impact/characters", "https://game8.co/games/Genshin-Impact/archives/297465"],
-        "news": ["https://timesaver.gg/blog/genshin-banner-schedule-october-2026"]
+        "official": [
+          "https://genshin.hoyoverse.com/en/news"
+        ],
+        "api": [
+          {
+            "name": "fandom",
+            "url": "https://genshin-impact.fandom.com/api.php",
+            "category": "Playable Characters"
+          }
+        ],
+        "tier": [
+          "https://www.prydwen.gg/genshin-impact/characters",
+          "https://game8.co/games/Genshin-Impact/archives/297465"
+        ],
+        "news": [
+          "https://timesaver.gg/blog/genshin-banner-schedule-october-2026"
+        ]
       },
-      "fandom_blocklist": ["Character", "Apocalypse", "Achupalla", "List"],
-      "roster": { "as_of": null, "characters": [] }
+      "fandom_blocklist": [
+        "Character",
+        "Apocalypse",
+        "Achupalla",
+        "List",
+        "Character/List"
+      ],
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Vesna",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Anemo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Sandrone",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Escoffier",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Polearm"
+          },
+          {
+            "name": "Yumemizuki Mizuki",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Vodyanitsa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Catalyst"
+          },
+          {
+            "name": "Ineffa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Anemo",
+            "weapon": "Catalyst"
+          },
+          {
+            "name": "Lauma",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Anemo",
+            "weapon": "Polearm"
+          },
+          {
+            "name": "Nefer",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Bow"
+          },
+          {
+            "name": "Columbina",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Flins",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Skirk",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Wriothesley",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Mavuika",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Odette",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Alyosha",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Mitya",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Ningguang",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Geo",
+            "weapon": "Polearm"
+          },
+          {
+            "name": "Klee",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Jean",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Anemo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Diluc",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Mona",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Catalyst"
+          },
+          {
+            "name": "Qiqi",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Cryo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Keqing",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Dehya",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Tighnari",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Bow"
+          },
+          {
+            "name": "Tartaglia",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Nilou",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Baizhu",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Dendro",
+            "weapon": "Catalyst"
+          },
+          {
+            "name": "Chiori",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Geo",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Clorinde",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Varesa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Claymore"
+          },
+          {
+            "name": "Fischl",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Bow"
+          },
+          {
+            "name": "Bennett",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Xiangling",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Pyro",
+            "weapon": "Polearm"
+          },
+          {
+            "name": "Xingqiu",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Diona",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Hydro",
+            "weapon": "Bow"
+          },
+          {
+            "name": "Kuki Shinobu",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Sucrose",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Anemo",
+            "weapon": "Catalyst"
+          },
+          {
+            "name": "Ororon",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Polearm"
+          },
+          {
+            "name": "Aether",
+            "source": "fandom"
+          },
+          {
+            "name": "Aino",
+            "source": "fandom"
+          },
+          {
+            "name": "Albedo",
+            "source": "fandom"
+          },
+          {
+            "name": "Alhaitham",
+            "source": "fandom"
+          },
+          {
+            "name": "Aloy",
+            "source": "fandom"
+          },
+          {
+            "name": "Amber",
+            "source": "fandom"
+          },
+          {
+            "name": "Arataki Itto",
+            "source": "fandom"
+          },
+          {
+            "name": "Arlecchino",
+            "source": "fandom"
+          },
+          {
+            "name": "Barbara",
+            "source": "fandom"
+          },
+          {
+            "name": "Beidou",
+            "source": "fandom"
+          },
+          {
+            "name": "Candace",
+            "source": "fandom"
+          },
+          {
+            "name": "Charlotte",
+            "source": "fandom"
+          },
+          {
+            "name": "Chasca",
+            "source": "fandom"
+          },
+          {
+            "name": "Chevreuse",
+            "source": "fandom"
+          },
+          {
+            "name": "Chongyun",
+            "source": "fandom"
+          },
+          {
+            "name": "Citlali",
+            "source": "fandom"
+          },
+          {
+            "name": "Collei",
+            "source": "fandom"
+          },
+          {
+            "name": "Cyno",
+            "source": "fandom"
+          },
+          {
+            "name": "Dahlia",
+            "source": "fandom"
+          },
+          {
+            "name": "Dori",
+            "source": "fandom"
+          },
+          {
+            "name": "Durin",
+            "source": "fandom"
+          },
+          {
+            "name": "Emilie",
+            "source": "fandom"
+          },
+          {
+            "name": "Eula",
+            "source": "fandom"
+          },
+          {
+            "name": "Faruzan",
+            "source": "fandom"
+          },
+          {
+            "name": "Freminet",
+            "source": "fandom"
+          },
+          {
+            "name": "Furina",
+            "source": "fandom"
+          },
+          {
+            "name": "Gaming",
+            "source": "fandom"
+          },
+          {
+            "name": "Ganyu",
+            "source": "fandom"
+          },
+          {
+            "name": "Gorou",
+            "source": "fandom"
+          },
+          {
+            "name": "Hu Tao",
+            "source": "fandom"
+          },
+          {
+            "name": "Iansan",
+            "source": "fandom"
+          },
+          {
+            "name": "Ifa",
+            "source": "fandom"
+          },
+          {
+            "name": "Illuga",
+            "source": "fandom"
+          },
+          {
+            "name": "Jahoda",
+            "source": "fandom"
+          },
+          {
+            "name": "Kachina",
+            "source": "fandom"
+          },
+          {
+            "name": "Kaedehara Kazuha",
+            "source": "fandom"
+          },
+          {
+            "name": "Kaeya",
+            "source": "fandom"
+          },
+          {
+            "name": "Kamisato Ayaka",
+            "source": "fandom"
+          },
+          {
+            "name": "Kamisato Ayato",
+            "source": "fandom"
+          },
+          {
+            "name": "Kaveh",
+            "source": "fandom"
+          },
+          {
+            "name": "Kinich",
+            "source": "fandom"
+          },
+          {
+            "name": "Kirara",
+            "source": "fandom"
+          },
+          {
+            "name": "Kujou Sara",
+            "source": "fandom"
+          },
+          {
+            "name": "Lan Yan",
+            "source": "fandom"
+          },
+          {
+            "name": "Layla",
+            "source": "fandom"
+          },
+          {
+            "name": "Linnea",
+            "source": "fandom"
+          },
+          {
+            "name": "Lisa",
+            "source": "fandom"
+          },
+          {
+            "name": "Lohen",
+            "source": "fandom"
+          },
+          {
+            "name": "Lumine",
+            "source": "fandom"
+          },
+          {
+            "name": "Lynette",
+            "source": "fandom"
+          },
+          {
+            "name": "Lyney",
+            "source": "fandom"
+          },
+          {
+            "name": "Manekin",
+            "source": "fandom"
+          },
+          {
+            "name": "Manekina",
+            "source": "fandom"
+          },
+          {
+            "name": "Mika",
+            "source": "fandom"
+          },
+          {
+            "name": "Mualani",
+            "source": "fandom"
+          },
+          {
+            "name": "Nahida",
+            "source": "fandom"
+          },
+          {
+            "name": "Navia",
+            "source": "fandom"
+          },
+          {
+            "name": "Neuvillette",
+            "source": "fandom"
+          },
+          {
+            "name": "Nicole",
+            "source": "fandom"
+          },
+          {
+            "name": "Noelle",
+            "source": "fandom"
+          },
+          {
+            "name": "Prune",
+            "source": "fandom"
+          },
+          {
+            "name": "Raiden Shogun",
+            "source": "fandom"
+          },
+          {
+            "name": "Razor",
+            "source": "fandom"
+          },
+          {
+            "name": "Rosaria",
+            "source": "fandom"
+          },
+          {
+            "name": "Sangonomiya Kokomi",
+            "source": "fandom"
+          },
+          {
+            "name": "Sayu",
+            "source": "fandom"
+          },
+          {
+            "name": "Sethos",
+            "source": "fandom"
+          },
+          {
+            "name": "Shenhe",
+            "source": "fandom"
+          },
+          {
+            "name": "Shikanoin Heizou",
+            "source": "fandom"
+          },
+          {
+            "name": "Sigewinne",
+            "source": "fandom"
+          },
+          {
+            "name": "Thoma",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Anemo)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Cryo)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Dendro)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Electro)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Geo)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Hydro)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Pyro)",
+            "source": "fandom"
+          },
+          {
+            "name": "Traveler (Unaligned)",
+            "source": "fandom"
+          },
+          {
+            "name": "Varka",
+            "source": "fandom"
+          },
+          {
+            "name": "Venti",
+            "source": "fandom"
+          },
+          {
+            "name": "Wanderer",
+            "source": "fandom"
+          },
+          {
+            "name": "Wonderland Manekin",
+            "source": "fandom"
+          },
+          {
+            "name": "Xianyun",
+            "source": "fandom"
+          },
+          {
+            "name": "Xiao",
+            "source": "fandom"
+          },
+          {
+            "name": "Xilonen",
+            "source": "fandom"
+          },
+          {
+            "name": "Xinyan",
+            "source": "fandom"
+          },
+          {
+            "name": "Yae Miko",
+            "source": "fandom"
+          },
+          {
+            "name": "Yanfei",
+            "source": "fandom"
+          },
+          {
+            "name": "Yaoyao",
+            "source": "fandom"
+          },
+          {
+            "name": "Yelan",
+            "source": "fandom"
+          },
+          {
+            "name": "Yoimiya",
+            "source": "fandom"
+          },
+          {
+            "name": "Yun Jin",
+            "source": "fandom"
+          },
+          {
+            "name": "Zhongli",
+            "source": "fandom"
+          },
+          {
+            "name": "Zibai",
+            "source": "fandom"
+          }
+        ]
+      }
     },
     "wuwa": {
       "display": "Wuthering Waves",
       "family": "Kuro Games",
-      "aliases": ["wuwa", "wuw", "wuthering waves", "鸣潮"],
-      "currencies": { "premium": "astrite", "pull": "Convenient Store", "cost_per_pull": 160 },
+      "aliases": [
+        "wuwa",
+        "wuw",
+        "wuthering waves",
+        "鸣潮"
+      ],
+      "currencies": {
+        "premium": "astrite",
+        "pull": "Convenient Store",
+        "cost_per_pull": 160
+      },
       "f2p": {
         "free_pulls_per_cycle": null,
         "cycle_days": 28,
         "income_source": "unverified — compute from ToA/Endstate income at time of use",
         "endgame": [
-          { "mode": "Tower of Adversity", "resets": "Hazard Zone every ~28 days", "reward": "~800 astrite per cycle" },
-          { "mode": "Whimpering Wastes", "resets": "Forbidden Waters per cycle", "reward": "~800 astrite per cycle" },
-          { "mode": "Endstate Matrix", "resets": "4-version cycle", "reward": "~400 astrite per cycle" }
+          {
+            "mode": "Tower of Adversity",
+            "resets": "Hazard Zone every ~28 days",
+            "reward": "~800 astrite per cycle"
+          },
+          {
+            "mode": "Whimpering Wastes",
+            "resets": "Forbidden Waters per cycle",
+            "reward": "~800 astrite per cycle"
+          },
+          {
+            "mode": "Endstate Matrix",
+            "resets": "4-version cycle",
+            "reward": "~400 astrite per cycle"
+          }
         ]
       },
       "routes": {
-        "official": ["https://wutheringwaves.kurogames.com/en/main/news"],
-        "api": [
-          { "name": "fandom", "url": "https://wuthering-waves.fandom.com/api.php", "category": "Characters" },
-          { "name": "wuthering.gg", "url": "https://wuthering.gg/characters", "kind": "html" }
+        "official": [
+          "https://wutheringwaves.kurogames.com/en/main/news"
         ],
-        "tier": ["https://www.prydwen.gg/wuthering-waves/tier-list", "https://game8.co/games/Wuthering-Waves/archives/494979"],
-        "news": ["https://game8.co/games/Wuthering-Waves/archives/494979"]
+        "api": [
+          {
+            "name": "fandom",
+            "url": "https://wuthering-waves.fandom.com/api.php",
+            "category": "Characters",
+            "roster": false
+          },
+          {
+            "name": "wuthering.gg",
+            "url": "https://wuthering.gg/characters",
+            "kind": "html"
+          }
+        ],
+        "tier": [
+          "https://www.prydwen.gg/wuthering-waves/tier-list",
+          "https://game8.co/games/Wuthering-Waves/archives/494979"
+        ],
+        "news": [
+          "https://game8.co/games/Wuthering-Waves/archives/494979"
+        ]
       },
-      "fandom_blocklist": ["Peach", "Eris", "Hydra", "List", "Character"],
-      "roster": { "as_of": null, "characters": [] }
+      "fandom_blocklist": [
+        "Peach",
+        "Eris",
+        "Hydra",
+        "List",
+        "Character",
+        "Character/List"
+      ],
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Shorekeeper",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Jinhsi",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Verina",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Zani",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Camellya",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Cartethyia",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Zhezhi",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Carlotta",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Galbrena",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Mornye",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Aemeath",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Denia",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Changli",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Encore",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Lupa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fusion",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Hsin",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Suoming",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Calcharo",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Yinlin",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Xiangli Yao",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Augusta",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Rebecca",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Electro",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Jiyan",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Jianxin",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Ciaccona",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Iuno",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Qiuyuan",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Sigrika",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Qingxiao",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Aero",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Hiyuki",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Suisui",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Lingyang",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Lucilla",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Phoebe",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Lynae",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Luuk Herssen",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Lucy",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Spectro",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Phrolova",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Cantarella",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Rectifier"
+          },
+          {
+            "name": "Roccia",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Gauntlets"
+          },
+          {
+            "name": "Chisa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Broadblade"
+          },
+          {
+            "name": "Yangyang: Xuanling",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Sanhua",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Youhu",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Chixia",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Glacio",
+            "weapon": "Pistols"
+          },
+          {
+            "name": "Danjin",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Mortefi",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Taoqi",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Havoc",
+            "weapon": "Sword"
+          },
+          {
+            "name": "Baizhi",
+            "rarity": 4,
+            "element": "Glacio",
+            "weapon": "Rectifier",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Brant",
+            "rarity": 5,
+            "element": "Fusion",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Jingran",
+            "rarity": 5,
+            "element": "Fusion",
+            "weapon": "Broadblade",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Yuanwu",
+            "rarity": 4,
+            "element": "Electro",
+            "weapon": "Gauntlets",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Lumi",
+            "rarity": 4,
+            "element": "Electro",
+            "weapon": "Broadblade",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Buling",
+            "rarity": 4,
+            "element": "Electro",
+            "weapon": "Rectifier",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Rover (Electro)",
+            "rarity": 5,
+            "element": "Electro",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Yangyang",
+            "rarity": 4,
+            "element": "Aero",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Aalto",
+            "rarity": 4,
+            "element": "Aero",
+            "weapon": "Pistols",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Rover (Aero)",
+            "rarity": 5,
+            "element": "Aero",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Rover (Spectro)",
+            "rarity": 5,
+            "element": "Spectro",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          },
+          {
+            "name": "Rover (Havoc)",
+            "rarity": 5,
+            "element": "Havoc",
+            "weapon": "Sword",
+            "source": "local-wuwa-seed"
+          }
+        ]
+      }
     },
     "zzz": {
       "display": "Zenless Zone Zero",
       "family": "HoYoverse",
-      "aliases": ["zzz", "zenless", "zenless zone zero", "绝区零"],
-      "currencies": { "premium": "polychrome", "pull": "W-Engine Banner", "cost_per_pull": 300 },
+      "aliases": [
+        "zzz",
+        "zenless",
+        "zenless zone zero",
+        "绝区零"
+      ],
+      "currencies": {
+        "premium": "polychrome",
+        "pull": "W-Engine Banner",
+        "cost_per_pull": 300
+      },
       "f2p": {
         "free_pulls_per_cycle": 1440,
         "cycle_days": 14,
         "income_source": "community-estimate",
         "endgame": [
-          { "mode": "Deadly Assault", "resets": "every other Friday (staggered)", "reward": "~300 polychrome per clear" },
-          { "mode": "Shiyu Defense", "resets": "Critical Node, staggered", "reward": "~780 polychrome per clear" },
-          { "mode": "Hollow Zero / Notorious Hunt", "resets": "weekly", "reward": "~160 polychrome per week" }
+          {
+            "mode": "Deadly Assault",
+            "resets": "every other Friday (staggered)",
+            "reward": "~300 polychrome per clear"
+          },
+          {
+            "mode": "Shiyu Defense",
+            "resets": "Critical Node, staggered",
+            "reward": "~780 polychrome per clear"
+          },
+          {
+            "mode": "Hollow Zero / Notorious Hunt",
+            "resets": "weekly",
+            "reward": "~160 polychrome per week"
+          }
         ]
       },
       "routes": {
-        "official": ["https://zenless.hoyoverse.com/en-us/news"],
-        "api": [{ "name": "fandom", "url": "https://zenless-zone-zero.fandom.com/api.php", "category": "Agents" }],
-        "tier": ["https://www.prydwen.gg/zenless/banners", "https://game8.co/games/Zenless-Zone-Zero/archives/435685"],
-        "news": ["https://zenless.hoyoverse.com/en-us/news"]
+        "official": [
+          "https://zenless.hoyoverse.com/en-us/news"
+        ],
+        "api": [
+          {
+            "name": "fandom",
+            "url": "https://zenless-zone-zero.fandom.com/api.php",
+            "category": "Agents"
+          }
+        ],
+        "tier": [
+          "https://www.prydwen.gg/zenless/banners",
+          "https://game8.co/games/Zenless-Zone-Zero/archives/435685"
+        ],
+        "news": [
+          "https://zenless.hoyoverse.com/en-us/news"
+        ]
       },
-      "fandom_blocklist": ["Agent", "List", "Character"],
-      "roster": { "as_of": null, "characters": [] }
+      "fandom_blocklist": [
+        "Agent",
+        "List",
+        "Character",
+        "Agent/List"
+      ],
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Phoenix",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Fire"
+          },
+          {
+            "name": "Velina",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Wind"
+          },
+          {
+            "name": "Severian",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Norma",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Fire"
+          },
+          {
+            "name": "Pyrois",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Fire"
+          },
+          {
+            "name": "Sigrid",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Remielle Dan",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Lumiflux"
+          },
+          {
+            "name": "Claret Flint",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Roxy",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Wind"
+          },
+          {
+            "name": "Starlight-Billy",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Promeia",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Fire"
+          },
+          {
+            "name": "Nangong Yu",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Cissia",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Sunna",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Aria",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Ye Shunguang",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Zhao",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Dialyn",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Astra Yao",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Ice"
+          },
+          {
+            "name": "Ellen Joe",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Ice"
+          },
+          {
+            "name": "Ukinami Yuzuha",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Unknown"
+          },
+          {
+            "name": "Qingyi",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Yanagi",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Miyabi",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Frost"
+          },
+          {
+            "name": "Burnice",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Fire"
+          },
+          {
+            "name": "Caesar",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Nicole",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Anby",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Electric"
+          },
+          {
+            "name": "Nekomata",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Soldier 11",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Koleda",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Ben",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Grace Howard",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Anton Ivanov",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Billy",
+            "rarity": "S",
+            "source": "curated",
+            "element": "Physical"
+          },
+          {
+            "name": "Alexandrina Sebastiane",
+            "source": "fandom"
+          },
+          {
+            "name": "Alice Thymefield",
+            "source": "fandom"
+          },
+          {
+            "name": "Anby Demara",
+            "source": "fandom"
+          },
+          {
+            "name": "Asaba Harumasa",
+            "source": "fandom"
+          },
+          {
+            "name": "Banyue",
+            "source": "fandom"
+          },
+          {
+            "name": "Belle",
+            "source": "fandom"
+          },
+          {
+            "name": "Ben Bigger",
+            "source": "fandom"
+          },
+          {
+            "name": "Billy Kid",
+            "source": "fandom"
+          },
+          {
+            "name": "Burnice White",
+            "source": "fandom"
+          },
+          {
+            "name": "Caesar King",
+            "source": "fandom"
+          },
+          {
+            "name": "Corin Wickes",
+            "source": "fandom"
+          },
+          {
+            "name": "Evelyn Chevalier",
+            "source": "fandom"
+          },
+          {
+            "name": "Hoshimi Miyabi",
+            "source": "fandom"
+          },
+          {
+            "name": "Hugo Vlad",
+            "source": "fandom"
+          },
+          {
+            "name": "Jane Doe",
+            "source": "fandom"
+          },
+          {
+            "name": "Ju Fufu",
+            "source": "fandom"
+          },
+          {
+            "name": "Koleda Belobog",
+            "source": "fandom"
+          },
+          {
+            "name": "Komano Manato",
+            "source": "fandom"
+          },
+          {
+            "name": "Lighter",
+            "source": "fandom"
+          },
+          {
+            "name": "Lucia Elowen",
+            "source": "fandom"
+          },
+          {
+            "name": "Luciana de Montefio",
+            "source": "fandom"
+          },
+          {
+            "name": "Nekomiya Mana",
+            "source": "fandom"
+          },
+          {
+            "name": "Nicole Demara",
+            "source": "fandom"
+          },
+          {
+            "name": "Norma Hollowell",
+            "source": "fandom"
+          },
+          {
+            "name": "Orphie Magnusson & Magus",
+            "source": "fandom"
+          },
+          {
+            "name": "Pan Yinhu",
+            "source": "fandom"
+          },
+          {
+            "name": "Phoenix Reffaella",
+            "source": "fandom"
+          },
+          {
+            "name": "Piper Wheel",
+            "source": "fandom"
+          },
+          {
+            "name": "Pulchra Fellini",
+            "source": "fandom"
+          },
+          {
+            "name": "Roxy Ifrita Pryce",
+            "source": "fandom"
+          },
+          {
+            "name": "Seed",
+            "source": "fandom"
+          },
+          {
+            "name": "Seth Lowell",
+            "source": "fandom"
+          },
+          {
+            "name": "Severian Lowell",
+            "source": "fandom"
+          },
+          {
+            "name": "Sigrid de L'Azur",
+            "source": "fandom"
+          },
+          {
+            "name": "Soldier 0 - Anby",
+            "source": "fandom"
+          },
+          {
+            "name": "Soukaku",
+            "source": "fandom"
+          },
+          {
+            "name": "Starlight - Billy Kid",
+            "source": "fandom"
+          },
+          {
+            "name": "Trigger",
+            "source": "fandom"
+          },
+          {
+            "name": "Tsukishiro Yanagi",
+            "source": "fandom"
+          },
+          {
+            "name": "Velina Airgid",
+            "source": "fandom"
+          },
+          {
+            "name": "Vivian Banshee",
+            "source": "fandom"
+          },
+          {
+            "name": "Von Lycaon",
+            "source": "fandom"
+          },
+          {
+            "name": "Wise",
+            "source": "fandom"
+          },
+          {
+            "name": "Yidhari Murphy",
+            "source": "fandom"
+          },
+          {
+            "name": "Yixuan",
+            "source": "fandom"
+          },
+          {
+            "name": "Zhu Yuan",
+            "source": "fandom"
+          }
+        ]
+      }
     },
     "hsr": {
       "display": "Honkai: Star Rail",
       "family": "HoYoverse",
-      "aliases": ["hsr", "honkai", "honkai star rail", "崩铁"],
-      "currencies": { "premium": "stellar jade", "pull": "Warps", "cost_per_pull": 300 },
+      "aliases": [
+        "hsr",
+        "honkai",
+        "honkai star rail",
+        "崩铁"
+      ],
+      "currencies": {
+        "premium": "stellar jade",
+        "pull": "Warps",
+        "cost_per_pull": 300
+      },
       "f2p": {
         "free_pulls_per_cycle": null,
         "cycle_days": 42,
         "income_source": "unverified — sum MoC/PF/AS/ASh cleared rewards at time of use",
         "endgame": [
-          { "mode": "Memory of Chaos", "resets": "42-day phases, Monday 04:00 server time", "reward": "stellar jade" },
-          { "mode": "Apocalyptic Shadow", "resets": "42-day phases", "reward": "stellar jade" },
-          { "mode": "Pure Fiction", "resets": "42-day phases", "reward": "800 + 100 Starward per full clear" },
-          { "mode": "Anomaly Arbitration", "resets": "42-day phases", "reward": "stellar jade" }
+          {
+            "mode": "Memory of Chaos",
+            "resets": "42-day phases, Monday 04:00 server time",
+            "reward": "stellar jade"
+          },
+          {
+            "mode": "Apocalyptic Shadow",
+            "resets": "42-day phases",
+            "reward": "stellar jade"
+          },
+          {
+            "mode": "Pure Fiction",
+            "resets": "42-day phases",
+            "reward": "800 + 100 Starward per full clear"
+          },
+          {
+            "mode": "Anomaly Arbitration",
+            "resets": "42-day phases",
+            "reward": "stellar jade"
+          }
         ]
       },
       "routes": {
-        "official": ["https://hsr.hoyoverse.com/en-us/news"],
-        "api": [{ "name": "fandom", "url": "https://honkai-star-rail.fandom.com/api.php", "category": "Characters" }],
-        "tier": ["https://game8.co/games/Honkai-Star-Rail/archives/408381", "https://www.prydwen.gg/honkai-star-rail/characters"],
-        "news": ["https://allthings.how/honkai-star-rail-4-6-endgame-mode-release-dates"]
+        "official": [
+          "https://hsr.hoyoverse.com/en-us/news"
+        ],
+        "api": [
+          {
+            "name": "fandom",
+            "url": "https://honkai-star-rail.fandom.com/api.php",
+            "category": "Playable Characters"
+          }
+        ],
+        "tier": [
+          "https://game8.co/games/Honkai-Star-Rail/archives/408381",
+          "https://www.prydwen.gg/honkai-star-rail/characters"
+        ],
+        "news": [
+          "https://allthings.how/honkai-star-rail-4-6-endgame-mode-release-dates"
+        ]
       },
-      "fandom_blocklist": ["List", "Character"],
-      "roster": { "as_of": null, "characters": [] }
+      "fandom_blocklist": [
+        "List",
+        "Character",
+        "Character/List"
+      ],
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Pearl",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Ice",
+            "path": "Elation"
+          },
+          {
+            "name": "Mortenax Blade",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Nihility",
+            "path": "Fire"
+          },
+          {
+            "name": "Evanescia",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Silver Wolf Lv.999",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Quantum"
+          },
+          {
+            "name": "Elation Trailblazer",
+            "rarity": 5,
+            "source": "curated",
+            "path": "Elation"
+          },
+          {
+            "name": "Himeko Nova",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Summeretto",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Waveflair",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Ashveil",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Hyacine",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Cyrene",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Castorice",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Tribbie",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Ice",
+            "path": "Harmony"
+          },
+          {
+            "name": "Aglaea",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Physical",
+            "path": "Harmony"
+          },
+          {
+            "name": "Anaxa",
+            "rarity": 5,
+            "source": "curated",
+            "path": "Erudition"
+          },
+          {
+            "name": "Phainon",
+            "rarity": 5,
+            "source": "curated",
+            "path": "Destruction"
+          },
+          {
+            "name": "Evernight",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "The Dahlia",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "The Herta",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Ice",
+            "path": "Erudition"
+          },
+          {
+            "name": "Sparxie",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Hysilens",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Wind",
+            "path": "Nihility"
+          },
+          {
+            "name": "Cerydra",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Rappa",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Imaginary",
+            "path": "Erudition"
+          },
+          {
+            "name": "Feixiao",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Wind",
+            "path": "Destruction"
+          },
+          {
+            "name": "Sunday",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Harmony",
+            "path": "Harmony"
+          },
+          {
+            "name": "Aventurine",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Imaginary",
+            "path": "Preservation"
+          },
+          {
+            "name": "Robin",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Physical",
+            "path": "Harmony"
+          },
+          {
+            "name": "Topaz & Numby",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Fire",
+            "path": "Erudition"
+          },
+          {
+            "name": "Sparkle",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Quantum",
+            "path": "Nihility"
+          },
+          {
+            "name": "Yao Guang",
+            "rarity": 5,
+            "source": "curated",
+            "element": "Ice",
+            "path": "Erudition"
+          },
+          {
+            "name": "Archer",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Jinxi",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Physical",
+            "path": "Harmony"
+          },
+          {
+            "name": "Tingyun",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Lightning",
+            "path": "Harmony"
+          },
+          {
+            "name": "Hanya",
+            "rarity": 4,
+            "source": "curated",
+            "element": "Physical",
+            "path": "Harmony"
+          },
+          {
+            "name": "Acheron",
+            "source": "fandom"
+          },
+          {
+            "name": "Argenti",
+            "source": "fandom"
+          },
+          {
+            "name": "Arlan",
+            "source": "fandom"
+          },
+          {
+            "name": "Asta",
+            "source": "fandom"
+          },
+          {
+            "name": "Aventurine • Waveflair",
+            "source": "fandom"
+          },
+          {
+            "name": "Bailu",
+            "source": "fandom"
+          },
+          {
+            "name": "Black Swan",
+            "source": "fandom"
+          },
+          {
+            "name": "Blade",
+            "source": "fandom"
+          },
+          {
+            "name": "Boothill",
+            "source": "fandom"
+          },
+          {
+            "name": "Bronya",
+            "source": "fandom"
+          },
+          {
+            "name": "Cipher",
+            "source": "fandom"
+          },
+          {
+            "name": "Clara",
+            "source": "fandom"
+          },
+          {
+            "name": "Dan Heng",
+            "source": "fandom"
+          },
+          {
+            "name": "Dan Heng • Imbibitor Lunae",
+            "source": "fandom"
+          },
+          {
+            "name": "Dan Heng • Permansor Terrae",
+            "source": "fandom"
+          },
+          {
+            "name": "Dr. Ratio",
+            "source": "fandom"
+          },
+          {
+            "name": "Firefly",
+            "source": "fandom"
+          },
+          {
+            "name": "Fu Xuan",
+            "source": "fandom"
+          },
+          {
+            "name": "Fugue",
+            "source": "fandom"
+          },
+          {
+            "name": "Gallagher",
+            "source": "fandom"
+          },
+          {
+            "name": "Gepard",
+            "source": "fandom"
+          },
+          {
+            "name": "Gilgamesh",
+            "source": "fandom"
+          },
+          {
+            "name": "Guinaifen",
+            "source": "fandom"
+          },
+          {
+            "name": "Herta",
+            "source": "fandom"
+          },
+          {
+            "name": "Himeko",
+            "source": "fandom"
+          },
+          {
+            "name": "Hook",
+            "source": "fandom"
+          },
+          {
+            "name": "Huohuo",
+            "source": "fandom"
+          },
+          {
+            "name": "Jade",
+            "source": "fandom"
+          },
+          {
+            "name": "Jiaoqiu",
+            "source": "fandom"
+          },
+          {
+            "name": "Jing Yuan",
+            "source": "fandom"
+          },
+          {
+            "name": "Jingliu",
+            "source": "fandom"
+          },
+          {
+            "name": "Kafka",
+            "source": "fandom"
+          },
+          {
+            "name": "Lingsha",
+            "source": "fandom"
+          },
+          {
+            "name": "Luka",
+            "source": "fandom"
+          },
+          {
+            "name": "Luocha",
+            "source": "fandom"
+          },
+          {
+            "name": "Lynx",
+            "source": "fandom"
+          },
+          {
+            "name": "March 7th",
+            "source": "fandom"
+          },
+          {
+            "name": "Misha",
+            "source": "fandom"
+          },
+          {
+            "name": "Moze",
+            "source": "fandom"
+          },
+          {
+            "name": "Mydei",
+            "source": "fandom"
+          },
+          {
+            "name": "Natasha",
+            "source": "fandom"
+          },
+          {
+            "name": "Pela",
+            "source": "fandom"
+          },
+          {
+            "name": "Qingque",
+            "source": "fandom"
+          },
+          {
+            "name": "Rin Tohsaka",
+            "source": "fandom"
+          },
+          {
+            "name": "Robin • Summeretto",
+            "source": "fandom"
+          },
+          {
+            "name": "Ruan Mei",
+            "source": "fandom"
+          },
+          {
+            "name": "Saber",
+            "source": "fandom"
+          },
+          {
+            "name": "Sampo",
+            "source": "fandom"
+          },
+          {
+            "name": "Seele",
+            "source": "fandom"
+          },
+          {
+            "name": "Serval",
+            "source": "fandom"
+          },
+          {
+            "name": "Silver Wolf",
+            "source": "fandom"
+          },
+          {
+            "name": "Sushang",
+            "source": "fandom"
+          },
+          {
+            "name": "Trailblazer",
+            "source": "fandom"
+          },
+          {
+            "name": "Welt",
+            "source": "fandom"
+          },
+          {
+            "name": "Xueyi",
+            "source": "fandom"
+          },
+          {
+            "name": "Yanqing",
+            "source": "fandom"
+          },
+          {
+            "name": "Yukong",
+            "source": "fandom"
+          },
+          {
+            "name": "Yunli",
+            "source": "fandom"
+          }
+        ]
+      }
     },
     "endfield": {
       "display": "Arknights: Endfield",
       "family": "Gryphline",
-      "aliases": ["endfield", "ake", "arknights endfield", "明日方舟"],
+      "aliases": [
+        "endfield",
+        "ake",
+        "arknights endfield",
+        "明日方舟"
+      ],
       "currencies": {
         "premium": "headhunting permits / Oroberyl",
         "pull": "Headhunting",
@@ -125,20 +2221,175 @@
         "endgame": []
       },
       "routes": {
-        "official": ["https://endfield.gryphline.com/en-us/operator", "https://endfield.gryphline.com/en-us/news"],
-        "api": [{ "name": "endfield.gg", "url": "https://endfield.gg/banners", "kind": "html" }],
-        "tier": ["https://endfield.gg/tier-list"],
-        "news": ["https://endfield.gg/articles"]
+        "official": [
+          "https://endfield.gryphline.com/en-us/operator",
+          "https://endfield.gryphline.com/en-us/news"
+        ],
+        "api": [
+          {
+            "name": "endfield.gg",
+            "url": "https://endfield.gg/banners",
+            "kind": "html"
+          }
+        ],
+        "tier": [
+          "https://endfield.gg/tier-list"
+        ],
+        "news": [
+          "https://endfield.gg/articles"
+        ]
       },
-      "fandom_blocklist": ["List", "Character"],
+      "fandom_blocklist": [
+        "List",
+        "Character"
+      ],
       "tier_data_status": "none — game too new for reliable community tier data; answer 'unranked'",
-      "roster": { "as_of": null, "characters": [] }
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Endministrator",
+            "rarity": 6,
+            "source": "curated",
+            "note": "free via story"
+          },
+          {
+            "name": "Ardelia",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Laevatain",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Yvonne",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Gilberta",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Last Rite",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Pogranichnik",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Antal",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Si",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Argent Flow",
+            "rarity": 6,
+            "source": "curated"
+          },
+          {
+            "name": "Perlica",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Chen Qianyu",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Snowshine",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Lifeng",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Ember",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Xaihi",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Wulfgard",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Avywenna",
+            "rarity": 5,
+            "source": "curated"
+          },
+          {
+            "name": "Akekuri",
+            "rarity": 4,
+            "source": "curated",
+            "note": "guaranteed in beginner 10-pull"
+          },
+          {
+            "name": "Fluorite",
+            "rarity": 4,
+            "source": "curated"
+          },
+          {
+            "name": "Da Pan",
+            "rarity": 4,
+            "source": "curated"
+          },
+          {
+            "name": "Catcher",
+            "rarity": 4,
+            "source": "curated"
+          },
+          {
+            "name": "Estella",
+            "rarity": 4,
+            "source": "curated"
+          },
+          {
+            "name": "Alesh",
+            "rarity": 4,
+            "source": "curated"
+          },
+          {
+            "name": "Arclight",
+            "rarity": 4,
+            "source": "curated"
+          }
+        ]
+      }
     },
     "nte": {
       "display": "Neverness to Everness",
       "family": "Hotta Studio / Perfect World Games",
-      "aliases": ["nte", "neverness", "neverness to everness"],
-      "currencies": { "premium": "annulith", "pull": "Scarborough Fair", "cost_per_pull": 160 },
+      "aliases": [
+        "nte",
+        "neverness",
+        "neverness to everness"
+      ],
+      "currencies": {
+        "premium": "annulith",
+        "pull": "Scarborough Fair",
+        "cost_per_pull": 160
+      },
       "f2p": {
         "free_pulls_per_cycle": null,
         "cycle_days": null,
@@ -152,13 +2403,155 @@
         "endgame": []
       },
       "routes": {
-        "official": ["https://nevernesstoeverness.com"],
-        "api": [{ "name": "fandom", "url": "https://nevernesstoeverness.fandom.com/api.php", "category": "Characters" }],
-        "tier": ["https://twistedvoxel.com/neverness-to-everness-version-14/", "https://game8.co/games/Neverness-to-Everness"],
-        "news": ["https://twistedvoxel.com/neverness-to-everness-version-14/"]
+        "official": [
+          "https://nevernesstoeverness.com"
+        ],
+        "api": [
+          {
+            "name": "fandom",
+            "url": "https://nevernesstoeverness.fandom.com/api.php",
+            "category": "Playable Characters"
+          }
+        ],
+        "tier": [
+          "https://twistedvoxel.com/neverness-to-everness-version-14/",
+          "https://game8.co/games/Neverness-to-Everness"
+        ],
+        "news": [
+          "https://twistedvoxel.com/neverness-to-everness-version-14/"
+        ]
       },
-      "fandom_blocklist": ["List", "Character"],
-      "roster": { "as_of": null, "characters": [] }
+      "fandom_blocklist": [
+        "List",
+        "Character",
+        "Character/List"
+      ],
+      "roster": {
+        "as_of": "2026-10-21",
+        "characters": [
+          {
+            "name": "Akane Rin",
+            "rarity": "S",
+            "source": "curated",
+            "note": "Lakshana main DPS"
+          },
+          {
+            "name": "Nanally",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Hotori",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Iroi",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Jiuyuan",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Lacrimosa",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Linko",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Sakiri",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Shinku",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Zankou",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Chiz",
+            "rarity": "S",
+            "source": "curated",
+            "note": "free via City Tycoon"
+          },
+          {
+            "name": "Hathor",
+            "rarity": "S",
+            "source": "curated",
+            "note": "healer"
+          },
+          {
+            "name": "Blackbird",
+            "rarity": "S",
+            "source": "curated"
+          },
+          {
+            "name": "Haniel",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Aurelia",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Skia",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Mint",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Edgar",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Adler",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Baicang",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Fadia",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Daffodill",
+            "rarity": "A",
+            "source": "curated"
+          },
+          {
+            "name": "Chaos",
+            "source": "fandom"
+          },
+          {
+            "name": "Esper Zero",
+            "source": "fandom"
+          }
+        ]
+      }
     }
   }
 }
