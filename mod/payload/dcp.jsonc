@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json",
+  // Local patched copy lives at ~/.config/opencode/plugins/dcp-pruned.js
+  // Never reinstall @tarquinen/opencode-dcp@latest: it would replace the patch
+  // that stops <dcp-system-reminder> from being written into the user's messages.
+  "autoUpdate": false,
+  "pruneNotification": "minimal",
+  "pruneNotificationType": "toast",
+  "compress": {
+    "nudgeFrequency": 10
+  }
+}
