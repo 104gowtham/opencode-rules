@@ -86,7 +86,7 @@
       "enabled": false
     }
   },
-  "plugins": [
-    "@tarquinen/opencode-dcp@latest"
-  ]
+  // DCP is NOT loaded from npm anymore — it lives as a patched local plugin at
+  // plugins/dcp-pruned.js (see dcp.jsonc). npm @latest would overwrite the fix.
+  "plugins": []
 }
