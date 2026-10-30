@@ -1,0 +1,5 @@
+# Local-only secrets - never commit
+mod/secrets/*
+!mod/secrets/.gitignore
+!mod/secrets/README.md
+mod/archive/
