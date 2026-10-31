@@ -15,3 +15,24 @@ The user wants a proper hardware-knowledge training session before the showroom 
 - Once confirmed: run the Web App Project SOP (scaffold â†’ AGENTS.md â†’ private GitHub repo `lucifer098123-beep`).
 - Exams are done â€” this is now the active side-quest; user floated "showing dad the community" as a flex, which needs a real first commit.
 
+### 3. 90-day skill plan — "resume needs variety" (LOCKED 2026-10-31, starts **Nov 25 2026** -> Feb 23 2027)
+User: *"considering my laptop specs, what are some courses, practical ones i can get started on, im thingkning react, but that alone wont be enough for a resume, we need a variety of skills in various fields"*. Locked with start date **Nov 25 2026** (deliberately after the current exams, so nothing competes). Re-open this block on **2026-11-25**.
+
+**Laptop reality (measured 2026-10-31):** i3-1005G1 (2C/4T, 1.2GHz) - 8 GB RAM - Intel UHD integrated - 41.7 GB free of 222 GB. Verdict: text-and-browser machine. Fine: web dev, scripting, SQL, APIs, security labs. Dead: Android Studio/emulators, Docker as daily driver, Unity/Unreal, local LLMs, video editing.
+
+**Honest finding (don't lose this):** React was never the gap. `jigsaw_source` already runs React 19 + Vite + TS + Tailwind + shadcn + Supabase + react-query + zod + Playwright. Real gaps = (1) can't build it solo from a blank folder, (2) nothing outside the frontend lane, (3) every project is AI-driven — placement panels grill exactly there.
+
+**Phase 1 — Nov 25 -> Dec 30 (5 weeks, ~1h/day).** `react.dev` tutorial written by hand, no benny, no autocomplete. Then rebuild one tiny app (20-question quiz) from blank folder -> deployed. Point: prove the code is his.
+
+**Phase 2 — Dec 31 -> Feb 3 (5 weeks).** **Full Stack Open** (Univ. of Helsinki, free, project-based, free certificate): parts 0-5 + 7. Skip part 12 (containers) — Docker Desktop chokes 8 GB. Output: one real full-stack app + a university name on the resume.
+
+**Phase 3 — Feb 4 -> Feb 23 (3 weeks).** Breadth, shallow on purpose — two picks: **PortSwigger Web Security Academy** (100% in-browser, OWASP Top 10, XSS/SQLi — a fresher who can explain these stands out instantly) and **SQLBolt -> pgexercises.com**. Everything else waits.
+
+**Deferred / after the new laptop lands (Republic Day, late Jan 2027 — see block 1):** Docker, Android/emulators, Unity, 3D, local LLMs. Front-loading the light stuff is deliberate so the heavy stuff unlocks exactly when the hardware does.
+
+**Backup breadth list (only if Phase 1/2 finish early):** Automate the Boring Stuff (Python) - GitHub Skills (CI/CD) - Playwright docs (testing) - DeepLearning.AI short courses (LLM APIs) - Figma basics + Mobbin (design) - WSL2 + OverTheWire Bandit (Linux/CLI).
+
+**The rule that outweighs every course:** three deployed projects where he can explain every line beats twelve certificates. Certificates beat the filter; projects survive the interview.
+
+**Open question to ask him at Nov 25:** is the target **college placement**, **internship hunt**, or **freelance**? It reorders Phases 2-3.
+
