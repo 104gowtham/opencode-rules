@@ -8,6 +8,10 @@ Shelf — pulled out of the resident ledger **2026-10-18** so every turn stays c
 - Exam help must be **EXAM-SHAPED**: model answers, structure formulas, memory hooks ("Dream Time = Aboriginal Genesis"), and honest scoring reality — what actually earns marks, not what the syllabus pretends.
 - **Productively lazy in studying too**: hates typing, wants min-max content and answer banks, not lectures. Give compact reusable skeletons + one memory hook, then let him run.
 
+## Dated academic events (known deadlines)
+- **2026-11-22 — OPPE exam**, IITM BS online degree. Real, proctored, practical/programming. Not a theory paper - prep is hands-on, not reading. Time still unknown; ask. 13 popup reminders fire on Nov 21 (10:00-22:00).
+- Past anchors: Math2 + Stat2 end-term Aug 17 2026 (weeks 1-8), OPPE Sep 6 2026, college events Sep 5 + first week of Sep.
+
 ## The Golden Format (his gameplan for any question)
 **Summary + so-what.**
 1. Dump the summary.

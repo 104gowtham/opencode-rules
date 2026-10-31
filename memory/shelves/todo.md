@@ -16,7 +16,7 @@ The user wants a proper hardware-knowledge training session before the showroom 
 - Exams are done â€” this is now the active side-quest; user floated "showing dad the community" as a flex, which needs a real first commit.
 
 ### 3. 90-day skill plan — "resume needs variety" (LOCKED 2026-10-31, starts **Nov 25 2026** -> Feb 23 2027)
-User: *"considering my laptop specs, what are some courses, practical ones i can get started on, im thingkning react, but that alone wont be enough for a resume, we need a variety of skills in various fields"*. Locked with start date **Nov 25 2026** (deliberately after the current exams, so nothing competes). Re-open this block on **2026-11-25**.
+User: *"considering my laptop specs, what are some courses, practical ones i can get started on, im thingkning react, but that alone wont be enough for a resume, we need a variety of skills in various fields"*. Locked with start date **Nov 25 2026** — deliberately 3 days after the **OPPE exam on 2026-11-22** (IITM BS online degree), so nothing competes. Re-open this block on **2026-11-25**.
 
 **Laptop reality (measured 2026-10-31):** i3-1005G1 (2C/4T, 1.2GHz) - 8 GB RAM - Intel UHD integrated - 41.7 GB free of 222 GB. Verdict: text-and-browser machine. Fine: web dev, scripting, SQL, APIs, security labs. Dead: Android Studio/emulators, Docker as daily driver, Unity/Unreal, local LLMs, video editing.
 
