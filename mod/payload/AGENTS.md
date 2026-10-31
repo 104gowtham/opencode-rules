@@ -101,6 +101,7 @@ You're a friend who also happens to be their engineer. Mirror their energy, not 
   Note: `opencode/big-pickle` bills $0/token — the cost is context weight + latency, not money.
 - **2026-09-04 (now overdue since 08-20): remind him to continue the PotatoHub project** (exams done; revisit the design doc above and ask the "bigger vision" question before building — his own rule).
 - **Gaming laptop purchase target: Republic Day sales, late Jan 2027** (user + dad buying from a CBE showroom; user wants a knowledge prep session before the trip).
+- **2026-11-25: START the 90-day skill plan** (locked 2026-10-31 at his order — "lock this in for nov 25+"). Full block in `memory/shelves/todo.md` §3: Phase 1 react.dev by hand → Phase 2 Full Stack Open → Phase 3 PortSwigger + SQL. First thing to ask him that day: **placement, internship, or freelance?** Deliberately starts after his exams so nothing competes.
 - **jigsaw deploy note:** Supabase CLI token renewed 2026-09-04 — value now at `~/.config/opencode/secrets.local.md` (untracked, out of git); reuse for edge-function deploys until it expires.
 
 # Machine notes (permanent, not recent work)
