@@ -97,6 +97,11 @@ Genshin/HSR/ZZZ with the full wish log, which normalizes into exactly the `fives
 above. Parse from `AppData\Local\Temp\opencode\hoyo-import\` — raw archives never enter
 this repo, only distilled facts.
 
+**PENDING (requested 2026-11-02):** he submitted the HoYoverse personal-data request form
+for Genshin/HSR/ZZZ. Turnaround is days-to-weeks; nothing to do until the mail arrives.
+When it does: unzip into `Temp\opencode\hoyo-import\`, write one normalizer per game, fill
+`fives[]`, run `gacha snapshot`, delete the raw archives.
+
 ## Ledger snapshot — 2026-10-21
 
 _No accounts captured yet (checked 2026-11-02) — `ledger.json` is still `games: {}`._
