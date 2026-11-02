@@ -259,9 +259,114 @@ export function renderSnapshot(ledger) {
       const chars = a.characters ?? []
       const shown = chars.slice(0, 40).join(", ")
       const more = chars.length > 40 ? ` +${chars.length - 40} more` : ""
-      lines.push(`- ${gid} · ${a.label}${a.server ? ` (${a.server})` : ""} — AR ${a.ar ?? "?"} — ${chars.length} chars${shown ? `: ${shown}${more}` : ""} — ${res || "no balances"}${a.pity?.since_5star != null ? ` — pity ${a.pity.since_5star}` : ""}`)
+      const pity = Object.entries(a.pity?.banners ?? {}).map(([k, b]) => `${k} ${b.count ?? 0}`).join(", ")
+      const pityBit = pity || (a.pity?.since_5star != null ? `pity ${a.pity.since_5star}` : "")
+      lines.push(`- ${gid} · ${a.label}${a.server ? ` (${a.server})` : ""} — AR ${a.ar ?? "?"} — ${chars.length} chars${shown ? `: ${shown}${more}` : ""} — ${res || "no balances"}${pityBit ? ` — ${pityBit}` : ""}`)
       if (a.notes?.length) lines.push(`  - notes: ${a.notes.join(" | ")}`)
     }
   }
+  return lines.join("\n")
+}
+
+// --- pity -----------------------------------------------------------------
+//
+// Scope locked by the user 2026-11-02: "we dont need every 4* char/lc/weapon or
+// 3*s, we just need pity count, 50/50 win/lose."
+//
+// So a banner stores only: pulls since the last 5-star, whether the rate-up is
+// guaranteed, optional fate points, and a short log of 5-star rows. The count is
+// DERIVED from that log, so the ledger cannot drift out of sync with reality —
+// one line per 5-star is the whole maintenance cost.
+
+export function pityBanners(games, gameId) {
+  return games?.games?.[gameId]?.pity_rules?.banners ?? {}
+}
+
+const asBool = (v) => {
+  if (v === true || v === "true" || v === "yes" || v === "won") return true
+  if (v === false || v === "false" || v === "no" || v === "lost") return false
+  return null
+}
+
+export function findAccount(ledger, gameId, label) {
+  const accounts = ledger?.games?.[gameId]?.accounts ?? []
+  if (!label) return accounts.length === 1 ? accounts[0] : null
+  return accounts.find((a) => norm(a.label) === norm(label)) ?? null
+}
+
+export function addPull(ledger, gameId, pull = {}) {
+  const next = structuredClone(ledger ?? structuredClone(EMPTY_LEDGER))
+  next.games ??= {}
+  next.games[gameId] ??= { accounts: [] }
+  const account = findAccount(next, gameId, pull.account)
+  if (!account)
+    return { ...next, error: `no account${pull.account ? ` labelled "${pull.account}"` : ""} in ${gameId} — create it first (gacha account) or name one` }
+  const banner = String(pull.banner ?? "").trim()
+  if (!banner) return { ...next, error: "pull needs a banner key (character / weapon / standard … see gacha account)" }
+  account.pity ??= {}
+  account.pity.banners ??= {}
+  const b = (account.pity.banners[banner] ??= { count: 0, guarantee: false, fate: 0, fives: [] })
+  b.fives ??= []
+  const rule = pull.rule ?? null
+
+  if (pull.name) {
+    const won = asBool(pull.won)
+    b.fives.push({
+      name: String(pull.name),
+      date: pull.date ?? today(),
+      pulls: pull.pulls != null ? Number(pull.pulls) : null,
+      won,
+    })
+    b.fives.sort((x, y) => String(x.date).localeCompare(String(y.date)))
+    b.count = 0
+    if (won === true) b.guarantee = false
+    else if (won === false) b.guarantee = rule?.guarantee_after_loss === true
+    if (rule?.fate_points) b.fate = 0 // a 5-star resets Epitomized Path
+  } else if (pull.count != null) {
+    const n = Number(pull.count)
+    if (!Number.isFinite(n) || n < 0) return { ...next, error: "count must be a non-negative number" }
+    b.count = Math.floor(n)
+  } else {
+    return { ...next, error: "pull needs either `name` (a 5-star you just got) or `count` (your pity right now)" }
+  }
+  if (pull.guarantee != null) b.guarantee = asBool(pull.guarantee) === true
+  if (pull.fate != null) b.fate = Math.max(0, Math.floor(Number(pull.fate) || 0))
+  next.updated_at = new Date().toISOString()
+  return next
+}
+
+export function renderPity(games, gameId, account) {
+  const g = games?.games?.[gameId]
+  const rules = pityBanners(games, gameId)
+  const banners = account?.pity?.banners ?? {}
+  const head = `${g?.display ?? gameId} · ${account?.label ?? "?"}${account?.server ? ` (${account.server})` : ""} — pity`
+  const keys = Object.keys(banners)
+  if (!keys.length && account?.pity?.since_5star == null) return `${head}\n  nothing tracked yet — log a 5-star (name) or a bare count`
+  const lines = [head]
+  for (const k of keys) {
+    const b = banners[k]
+    const r = rules[k]
+    const count = Math.max(0, Math.floor(Number(b.count) || 0))
+    const parts = []
+    if (r?.hard) parts.push(`${count}/${r.hard}`, `${Math.max(0, r.hard - count)} to hard`)
+    else parts.push(`${count} pulls`)
+    if (b.guarantee) parts.push("next 5★ guaranteed rate-up")
+    else if (r?.rate_up_split === 0.5) parts.push("next 5★ = 50/50")
+    else if (r?.rate_up_split === 0.75) parts.push("next 5★ = 75/25")
+    else if (r?.rate_up_split === 1) parts.push("rate-up always, no split")
+    if (r?.fate_points) parts.push(`fate ${b.fate ?? 0}/${r.fate_points}`)
+    if (r && r.verified === false) parts.push("rules unverified")
+    lines.push(`  ${String(r?.label ?? k).padEnd(16)} ${parts.join(" · ")}`)
+    if (r?.soft && count >= r.soft) lines.push(`    ⚠ past soft pity (${r.soft}) — odds already climbing`)
+    if (r && !r.hard) lines.push(`    hard pity unknown — not guessed`)
+    const last = (b.fives ?? [])[(b.fives ?? []).length - 1]
+    if (last) {
+      const tail = last.pulls != null ? ` at ${last.pulls} pulls` : ""
+      const won = last.won === true ? " — won the split" : last.won === false ? " — LOST the split" : ""
+      lines.push(`    last 5★: ${last.name} — ${last.date}${tail}${won}`)
+    }
+  }
+  const legacy = account?.pity?.since_5star
+  if (legacy != null && !keys.length) lines.push(`  legacy counter: ${legacy}`)
   return lines.join("\n")
 }
