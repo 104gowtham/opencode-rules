@@ -245,6 +245,50 @@ const weaponRow = rs3.split("\n").find((l) => l.startsWith("• Weapon"));
 ok(weaponRow && weaponRow.endsWith(")"), "a banner with no characters does not print a dangling dash");
 ok(!/\s{2}/.test(weaponRow ?? ""), "no double spaces in a banner row");
 
+// --- pity: scope locked 2026-11-02 (count + 50/50 only) ------------------
+console.log("pity tracking");
+const GR = lib.pityBanners(games, "genshin");
+ok(GR.character?.hard === 90, "genshin character hard pity is 90");
+ok(GR.character?.rate_up_split === 0.5, "genshin character is a 50/50");
+ok(lib.pityBanners(games, "wuwa").weapon?.rate_up_split === 1, "wuwa weapon has no 50/50");
+ok(lib.pityBanners(games, "nte").limited?.rate_up_split === 1, "nte limited has no 50/50");
+ok(lib.pityBanners(games, "zzz").bangboo?.verified === false, "zzz bangboo rules are flagged unverified, not guessed");
+ok(lib.pityBanners(games, "endfield").headhunt?.hard === 80, "endfield 6-star guaranteed by 80");
+
+const pl = { version: 1, updated_at: null, games: { genshin: { accounts: [{ label: "asia", server: "Asia", characters: [] }] } } };
+ok(!!lib.addPull(pl, "genshin", { account: "eu", banner: "character", name: "Skirk", won: true }).error, "pull on a missing account errors instead of creating a ghost");
+ok(!!lib.addPull(pl, "genshin", { account: "asia", banner: "character" }).error, "pull needs a name or a count");
+
+const won = lib.addPull(pl, "genshin", { account: "asia", banner: "character", rule: GR.character, name: "Skirk", pulls: 78, won: true, date: "2026-10-30" });
+ok(won.games.genshin.accounts[0].pity.banners.character.count === 0, "a won 5-star resets the counter");
+ok(won.games.genshin.accounts[0].pity.banners.character.guarantee === false, "winning clears the guarantee");
+ok(won.games.genshin.accounts[0].pity.banners.character.fives.length === 1, "the 5-star is logged as one row");
+
+const lost = lib.addPull(won, "genshin", { account: "asia", banner: "character", rule: GR.character, name: "Diluc", pulls: 81, won: false, date: "2026-11-01" });
+ok(lost.games.genshin.accounts[0].pity.banners.character.guarantee === true, "losing the 50/50 sets the guarantee");
+
+const bare = lib.addPull(pl, "genshin", { account: "asia", banner: "character", count: 42 });
+ok(bare.games.genshin.accounts[0].pity.banners.character.count === 42, "a bare count is accepted without history");
+
+const fated = lib.addPull(lib.addPull(bare, "genshin", { account: "asia", banner: "weapon", fate: 2 }), "genshin", { account: "asia", banner: "weapon", rule: GR.weapon, name: "Staff of Homa", pulls: 65, won: false });
+ok(fated.games.genshin.accounts[0].pity.banners.weapon.fate === 0, "a 5-star weapon resets Epitomized Path fate points");
+ok(fated.games.genshin.accounts[0].pity.banners.weapon.guarantee === false, "genshin weapon loss does NOT set a rate-up guarantee (fate points instead)");
+
+const render = lib.renderPity(games, "genshin", bare.games.genshin.accounts[0]);
+ok(render.includes("42/90"), "render shows count over hard pity");
+ok(render.includes("48 to hard"), "render shows pulls to hard pity");
+ok(render.includes("50/50"), "render names the 50/50");
+const renderLost = lib.renderPity(games, "genshin", lost.games.genshin.accounts[0]);
+ok(/guaranteed rate-up/.test(renderLost), "guarantee is stated in plain words");
+ok(/LOST the split/.test(renderLost), "a lost split is recorded in the log line");
+
+const wl = { version: 1, games: { wuwa: { accounts: [{ label: "asia" }] } } };
+const ww = lib.addPull(wl, "wuwa", { account: "asia", banner: "weapon", rule: lib.pityBanners(games, "wuwa").weapon, name: "Ages of Harvest", pulls: 40, won: false });
+ok(ww.games.wuwa.accounts[0].pity.banners.weapon.guarantee === false, "wuwa weapon has nothing to guarantee");
+
+const pitySnap = lib.renderSnapshot(bare);
+ok(/character 42/.test(pitySnap), "snapshot carries the pity count");
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 rmSync(tmp, { recursive: true, force: true });
 process.exit(fail ? 1 : 0);

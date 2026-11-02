@@ -68,5 +68,37 @@ wutheringwaves.kurogames.com, endfield.gryphline.com.
   (official site, game8, fandom) — it stays `null` in games.json with `cost_per_pull_note`.
 
 
+## Pity tracking — scope locked 2026-11-02
+
+His call, verbatim intent: *"we dont need every 4★ char/lc/weapon or 3★s, we just need
+pity count, 50/50 win/lose."* So the ledger stores **no item lists** — per banner it keeps:
+
+| field | means |
+|---|---|
+| `count` | pulls since the last 5★/S/6★ |
+| `guarantee` | true = next 5★ is rate-up (you lost the last split) |
+| `fate` | Genshin Epitomized Path points (0–2) |
+| `fives[]` | one row per 5★: `{name, date, pulls, won}` |
+
+The count is **derived from the 5★ log**, so it can't drift. Maintenance is one line per
+5★: "got Skirk at 78, won" → `gacha pull {game, account, banner, name, pulls, won}`.
+A known-but-historyless number goes in with `count` alone.
+
+`pity_rules` live in `gaming/games.json` per game + banner, with `verified:false` on the
+ones we have not confirmed from a primary source (ZZZ bangboo, Endfield soft pity, NTE).
+Never invent a hard-pity number — unverified rules print as "rules unverified".
+
+Banner keys: genshin `character|weapon|standard` · hsr `character|lightcone|standard` ·
+zzz `agent|wengine|standard|bangboo` · wuwa `character|weapon|standard` ·
+endfield `headhunt` · nte `limited|standard`.
+
+**Hoyo personal-data export** is the planned cold start (his idea, 2026-11-02): it covers
+Genshin/HSR/ZZZ with the full wish log, which normalizes into exactly the `fives[]` rows
+above. Parse from `AppData\Local\Temp\opencode\hoyo-import\` — raw archives never enter
+this repo, only distilled facts.
+
 ## Ledger snapshot — 2026-10-21
+
+_No accounts captured yet (checked 2026-11-02) — `ledger.json` is still `games: {}`._
+_Run `gacha account {game, account, server}` then `gacha pull` to start filling it._
 

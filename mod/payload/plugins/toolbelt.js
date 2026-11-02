@@ -316,20 +316,28 @@ export default {
       editor.add({
         name: "gacha",
         description:
-          "Personal gacha advisor data: per-game registries and rosters, the player's per-account ledger (characters, resources, pity), and the live state snapshot (banners, free income, resets, as-of dates). Ops: init | roster | find | account | state | record | note | sources | snapshot. Local data only — live checks are fetched by the model and written back with `record`.",
+          "Personal gacha advisor data: per-game registries and rosters, the player's per-account ledger (characters, resources, pity), and the live state snapshot (banners, free income, resets, as-of dates). Ops: init | roster | find | account | state | record | note | sources | snapshot | pull. Local data only — live checks are fetched by the model and written back with `record`.",
         input: {
           type: "object",
           properties: {
             op: {
               type: "string",
-              enum: ["init", "roster", "find", "account", "state", "record", "note", "sources", "snapshot"],
+              enum: ["init", "roster", "find", "account", "state", "record", "note", "sources", "snapshot", "pull"],
               description: "Which operation to run",
             },
             game: { type: "string", description: "Game id or name: genshin | wuwa | zzz | hsr | endfield | nte" },
-            name: { type: "string", description: "Character name (for find)" },
-            account: { type: "string", description: "Account label, e.g. eu / asia / cn (for note, account)" },
+            account: { type: "string", description: "Account label, e.g. eu / asia / cn (for note, account, pull)" },
             text: { type: "string", description: "Note text (for note)" },
             facts: { type: "string", description: "JSON string of facts to merge into state (for record)" },
+            banner: { type: "string", description: "Banner key for pull: genshin/hsr/zzz character|weapon|lightcone|wengine|agent|standard, wuwa character|weapon|standard, endfield headhunt, nte limited|standard" },
+            name: { type: "string", description: "Character name — for find, or for pull the 5★/S/6★ you just got (resets the count)" },
+            pulls: { type: "number", description: "For pull: how many pulls it took to get that 5★" },
+            won: { type: "boolean", description: "For pull: did you win the rate-up split (true) or lose it (false)?" },
+            count: { type: "number", description: "For pull: bare pity count, when you know the number but not the history" },
+            guarantee: { type: "boolean", description: "For pull: is the next 5★ guaranteed rate-up?" },
+            fate: { type: "number", description: "For pull: Genshin Epitomized Path fate points (0-2)" },
+            server: { type: "string", description: "For account: the server, e.g. Asia / Europe / America / TW-HK-MO" },
+            ar: { type: "number", description: "For account: adventure rank / level, if you know it" },
           },
           required: ["op"],
           additionalProperties: false,
@@ -361,9 +369,15 @@ export default {
             case "account": {
               const g = gaming.findGame(games, input.game)
               if (!g) return { content: `Unknown game "${input.game}". Known: ${Object.keys(games.games ?? {}).join(", ")}` }
+              // Naming an account creates/updates it; no label = read-only listing.
+              if (input.account) {
+                const next = gaming.addAccount(ledger, g.id, { label: input.account, server: input.server, ar: input.ar })
+                gaming.saveLedger(next)
+                return { content: `Account "${input.account}" saved for ${g.display}${input.server ? ` (${input.server})` : ""}.\n${gaming.renderPity(games, g.id, gaming.findAccount(next, g.id, input.account))}` }
+              }
               const accounts = gaming.listAccounts(ledger, g.id)
               if (!accounts.length) return { content: `No account on file for ${g.display}. Capture one from a screenshot of the character list.` }
-              return { content: accounts.map((a) => `${g.display} · ${a.label}${a.server ? " (" + a.server + ")" : ""} — AR ${a.ar ?? "?"} — ${(a.characters ?? []).length} characters — ${Object.entries(a.resources ?? {}).map(([k, v]) => v + " " + k).join(", ") || "no balances"}${a.notes?.length ? "\n  notes: " + a.notes.join(" | ") : ""}`).join("\n") }
+              return { content: accounts.map((a) => `${g.display} · ${a.label}${a.server ? " (" + a.server + ")" : ""} — AR ${a.ar ?? "?"} — ${(a.characters ?? []).length} characters — ${Object.entries(a.resources ?? {}).map(([k, v]) => v + " " + k).join(", ") || "no balances"}${a.notes?.length ? "\n  notes: " + a.notes.join(" | ") : ""}\n${gaming.renderPity(games, g.id, a).split("\n").map((l) => "  " + l).join("\n")}`).join("\n") }
             }
             case "note": {
               if (!input.game || !input.text) return { content: "note needs `game` and `text`." }
@@ -373,6 +387,30 @@ export default {
               if (next.error) return { content: next.error }
               gaming.saveLedger(next)
               return { content: `Noted in ${g.display}${input.account ? " · " + input.account : " (game level)"}.` }
+            }
+            case "pull": {
+              if (!input.game) return { content: "pull needs `game`." }
+              const g = gaming.findGame(games, input.game)
+              if (!g) return { content: `Unknown game "${input.game}". Known: ${Object.keys(games.games ?? {}).join(", ")}` }
+              const rules = gaming.pityBanners(games, g.id)
+              const banner = String(input.banner ?? "")
+              if (banner && !rules[banner]) return { content: `${g.display} has no banner "${banner}". Known: ${Object.keys(rules).join(", ")}` }
+              if (!banner) return { content: `pull needs \`banner\`. ${g.display}: ${Object.keys(rules).join(", ")}` }
+              const acctLabel = input.account ?? gaming.findAccount(ledger, g.id)?.label
+              const next = gaming.addPull(ledger, g.id, {
+                account: acctLabel,
+                rule: rules[banner] ?? null,
+                banner,
+                name: input.name,
+                pulls: input.pulls,
+                won: input.won,
+                count: input.count,
+                guarantee: input.guarantee,
+                fate: input.fate,
+              })
+              if (next.error) return { content: next.error }
+              gaming.saveLedger(next)
+              return { content: gaming.renderPity(games, g.id, gaming.findAccount(next, g.id, acctLabel)) }
             }
             case "state": {
               const g = gaming.findGame(games, input.game)

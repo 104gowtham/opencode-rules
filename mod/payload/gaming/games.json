@@ -65,7 +65,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-10-21",
+        "as_of": "2026-11-02",
         "characters": [
           {
             "name": "Vesna",
@@ -725,6 +725,35 @@
             "source": "fandom"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "character": {
+            "label": "Character event",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": 0.5,
+            "guarantee_after_loss": true,
+            "verified": true
+          },
+          "weapon": {
+            "label": "Weapon event",
+            "hard": 80,
+            "soft": 63,
+            "rate_up_split": 0.75,
+            "guarantee_after_loss": false,
+            "fate_points": 2,
+            "verified": true
+          },
+          "standard": {
+            "label": "Standard",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": null,
+            "verified": true
+          }
+        },
+        "note": "50/50 on character banner: losing it sets guarantee=true for the next 5-star. Weapon: 75/25 into Epitomized Path, 2 fate points = guaranteed chosen weapon."
       }
     },
     "wuwa": {
@@ -1220,6 +1249,35 @@
             "source": "local-wuwa-seed"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "character": {
+            "label": "Character event",
+            "hard": 80,
+            "soft": 65,
+            "rate_up_split": 0.5,
+            "guarantee_after_loss": true,
+            "verified": true
+          },
+          "weapon": {
+            "label": "Weapon event",
+            "hard": 80,
+            "soft": 65,
+            "rate_up_split": 1,
+            "guarantee_after_loss": false,
+            "verified": true,
+            "note": "Weapon banner is 100% rate-up — there is no 50/50 to lose."
+          },
+          "standard": {
+            "label": "Standard",
+            "hard": 80,
+            "soft": 65,
+            "rate_up_split": null,
+            "verified": false
+          }
+        },
+        "note": "Character 50/50 resets on a loss into a guarantee. Weapon banner has no 50/50 at all."
       }
     },
     "zzz": {
@@ -1284,7 +1342,7 @@
         "Agent/List"
       ],
       "roster": {
-        "as_of": "2026-10-21",
+        "as_of": "2026-11-02",
         "characters": [
           {
             "name": "Phoenix",
@@ -1679,8 +1737,57 @@
           {
             "name": "Zhu Yuan",
             "source": "fandom"
+          },
+          {
+            "name": "Kafka",
+            "source": "fandom"
+          },
+          {
+            "name": "Robin",
+            "source": "fandom"
+          },
+          {
+            "name": "Sunbringer",
+            "source": "fandom"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "agent": {
+            "label": "Agent event",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": 0.5,
+            "guarantee_after_loss": true,
+            "verified": true
+          },
+          "wengine": {
+            "label": "W-Engine event",
+            "hard": 80,
+            "soft": 65,
+            "rate_up_split": 0.75,
+            "guarantee_after_loss": true,
+            "verified": true,
+            "note": "75/25 on the W-Engine; losing it guarantees the next one."
+          },
+          "standard": {
+            "label": "Standard",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": null,
+            "verified": true
+          },
+          "bangboo": {
+            "label": "Bangboo",
+            "hard": null,
+            "soft": null,
+            "rate_up_split": null,
+            "verified": false,
+            "note": "Bangboo channel has its own currency and pity; hard pity not confirmed from a primary source — treat as unknown until verified live."
+          }
+        },
+        "note": "Agents are 50/50; W-Engines 75/25. Bangboo is a separate channel and is NOT part of the agent counter."
       }
     },
     "hsr": {
@@ -1749,7 +1856,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-10-21",
+        "as_of": "2026-11-02",
         "characters": [
           {
             "name": "Pearl",
@@ -2192,6 +2299,35 @@
             "source": "fandom"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "character": {
+            "label": "Character event",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": 0.5,
+            "guarantee_after_loss": true,
+            "verified": true
+          },
+          "lightcone": {
+            "label": "Light cone event",
+            "hard": 80,
+            "soft": 65,
+            "rate_up_split": 0.75,
+            "guarantee_after_loss": true,
+            "verified": true,
+            "note": "75/25 on the light cone; losing it guarantees the next one. No fate-point system."
+          },
+          "standard": {
+            "label": "Standard",
+            "hard": 90,
+            "soft": 74,
+            "rate_up_split": null,
+            "verified": true
+          }
+        },
+        "note": "Same 50/50 shape as Genshin for characters; light cone is 75/25 with no fate-point system."
       }
     },
     "endfield": {
@@ -2375,6 +2511,20 @@
             "source": "curated"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "headhunt": {
+            "label": "Headhunt",
+            "hard": 80,
+            "soft": null,
+            "rate_up_split": null,
+            "guarantee_after_loss": false,
+            "verified": false,
+            "note": "Guaranteed 6-star by 80 pulls; a rate-up 6-star token every 240 pulls. Exact soft-pity curve not published — unknown, not guessed."
+          }
+        },
+        "note": "Endfield uses a token system on top of hard pity; per-pull cost is still unpublished (null in currencies)."
       }
     },
     "nte": {
@@ -2427,7 +2577,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-10-21",
+        "as_of": "2026-11-02",
         "characters": [
           {
             "name": "Akane Rin",
@@ -2551,6 +2701,27 @@
             "source": "fandom"
           }
         ]
+      },
+      "pity_rules": {
+        "banners": {
+          "limited": {
+            "label": "Limited board",
+            "hard": 90,
+            "soft": null,
+            "rate_up_split": 1,
+            "guarantee_after_loss": false,
+            "verified": false,
+            "note": "Featured S-class is guaranteed within 90 with no 50/50; pity carries between limited boards."
+          },
+          "standard": {
+            "label": "Standard board",
+            "hard": 90,
+            "soft": null,
+            "rate_up_split": null,
+            "verified": false
+          }
+        },
+        "note": "No 50/50 on the limited board — losing is not possible, so guarantee is always false."
       }
     }
   }
