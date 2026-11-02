@@ -102,6 +102,12 @@ for Genshin/HSR/ZZZ. Turnaround is days-to-weeks; nothing to do until the mail a
 When it does: unzip into `Temp\opencode\hoyo-import\`, write one normalizer per game, fill
 `fives[]`, run `gacha snapshot`, delete the raw archives.
 
+**Scope narrowed same day:** *"the past convene history is only a flex … so only roster is
+fine."* So the import extracts **owned characters only** — skip the wish history files
+entirely (pity starts from today's live counts, told to benny). Rationale: history answers
+"how lucky was I", roster answers "what do I actually have", and only the second one drives
+a pull decision.
+
 ## Ledger snapshot — 2026-10-21
 
 _No accounts captured yet (checked 2026-11-02) — `ledger.json` is still `games: {}`._
