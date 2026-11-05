@@ -65,7 +65,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-02",
+        "as_of": "2026-11-05",
         "characters": [
           {
             "name": "Vesna",
@@ -723,6 +723,10 @@
           {
             "name": "Zibai",
             "source": "fandom"
+          },
+          {
+            "name": "Valeriy",
+            "source": "fandom"
           }
         ]
       },
@@ -1342,7 +1346,7 @@
         "Agent/List"
       ],
       "roster": {
-        "as_of": "2026-11-02",
+        "as_of": "2026-11-05",
         "characters": [
           {
             "name": "Phoenix",
@@ -1856,7 +1860,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-02",
+        "as_of": "2026-11-05",
         "characters": [
           {
             "name": "Pearl",
@@ -2577,7 +2581,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-02",
+        "as_of": "2026-11-05",
         "characters": [
           {
             "name": "Akane Rin",

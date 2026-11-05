@@ -18,6 +18,8 @@ The user wants a proper hardware-knowledge training session before the showroom 
 ### 3. 90-day skill plan — "resume needs variety" (LOCKED 2026-10-31, starts **Nov 25 2026** -> Feb 23 2027)
 User: *"considering my laptop specs, what are some courses, practical ones i can get started on, im thingkning react, but that alone wont be enough for a resume, we need a variety of skills in various fields"*. Locked with start date **Nov 25 2026** — deliberately 3 days after the **OPPE exam on 2026-11-22** (IITM BS online degree), so nothing competes. Re-open this block on **2026-11-25**.
 
+**Materials already downloaded (2026-11-04):** all free, offline at `C:\Users\Hp\Desktop\Gowtham\js-learning` — `js\` (javascript.info = 251 tasks + 251 solutions, the exercise scoreboard; eloquent-javascript + runnable `code\`; 30-Days-Of-JavaScript; YDKJS for theory) and `react\` (react.dev docs + 93 challenges, 30-Days-Of-React, **fullstackopen** = Phase 2 in full, react-in-patterns). `README.md` in that folder has the exercise audit + reading order. Don't re-download.
+
 **Laptop reality (measured 2026-10-31):** i3-1005G1 (2C/4T, 1.2GHz) - 8 GB RAM - Intel UHD integrated - 41.7 GB free of 222 GB. Verdict: text-and-browser machine. Fine: web dev, scripting, SQL, APIs, security labs. Dead: Android Studio/emulators, Docker as daily driver, Unity/Unreal, local LLMs, video editing.
 
 **Honest finding (don't lose this):** React was never the gap. `jigsaw_source` already runs React 19 + Vite + TS + Tailwind + shadcn + Supabase + react-query + zod + Playwright. Real gaps = (1) can't build it solo from a blank folder, (2) nothing outside the frontend lane, (3) every project is AI-driven — placement panels grill exactly there.
