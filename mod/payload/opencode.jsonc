@@ -65,20 +65,15 @@
         "node",
         "C:/Users/Hp/.config/opencode/vision-mcp/index.js"
       ],
-      "enabled": true
+      "enabled": true,
+      "environment": {
+        "NVIDIA_API_KEY": "__NVIDIA_API_KEY__",
+        "VISION_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      }
     },
     "blockbench": {
       "type": "remote",
       "url": "http://localhost:3000/bb-mcp"
-    },
-    "glm-vision": {
-      "type": "local",
-      "command": ["glm-vision-mcp-server"],
-      "enabled": false,
-      "environment": {
-        "ZAI_API_KEY": "PASTE_KEY_HERE",
-        "GLM_MODEL": "glm-4.6v-flash"
-      }
     },
     "pollinations": {
       "type": "local",

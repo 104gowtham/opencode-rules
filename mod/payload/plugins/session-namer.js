@@ -5,11 +5,11 @@
 // "Greeting". 11 sessions ended up in one family (Greeting x5, Friendly greeting,
 // Quick hello, Quick check-in, Casual check-in chat...) — nothing to search.
 //
-// Two hooks, no extra model call:
-//   "title"   — fires once, where opencode would generate the title. We hand back our own,
-//               which also skips that model round-trip.
+// One hook, no extra model call:
 //   "context" — fires before every model call. If the title is still a placeholder (or a
 //               legacy generic one) and the transcript now has real content, rename it.
+// We deliberately do NOT name from the first message: with the 3-door boot that message is
+// a greeting, so a first-message title is always junk. Name it once there's real content.
 //
 // Format: "<project> · <keywords>" for project work, "<keywords>" elsewhere, and
 //         "Casual · Oct 30 14:05" for sessions that never got past a greeting.
@@ -18,6 +18,7 @@
 // live title stops matching ours, a human touched it and we back off for good.
 
 import path from "node:path";
+
 
 const MAX = 58;
 const RECHECK_MS = 30_000;
@@ -199,7 +200,9 @@ export default {
         await ctx.session.update({ sessionID, title });
         await ctx.storage.set(`t:${sessionID}`, title);
       } catch {}
-      settled.add(sessionID);
+      // A placeholder is not a conclusion — leave the session open so a later message
+      // can give it a real name. Only a substantive title ends the work.
+      if (!isGeneric(title) && !isThin(title)) settled.add(sessionID);
     };
 
     const retitle = async (sessionID, messages) => {
@@ -251,24 +254,7 @@ export default {
       }
     };
 
-    // 1. Take over the initial title. Supplying a result also skips the model call.
-    await ctx.session.hook("title", async (event) => {
-      try {
-        const info = await meta(event.sessionID);
-        const title = buildTitle({
-          texts: userTexts(event?.messages),
-          dir: info.dir,
-          createdAt: info.created,
-        });
-        event.result = title;
-        // Remember it as ours so a later human rename is detectable.
-        try {
-          await ctx.storage.set(`t:${event.sessionID}`, title);
-        } catch {}
-      } catch {}
-    });
-
-    // 2. Repair it as soon as the conversation has something to say.
+    // Repair the title as soon as the conversation has something to say.
     await ctx.session.hook("context", (event) => {
       // fire-and-forget: naming must never slow a model call down
       void retitle(event?.sessionID, event?.messages).catch(() => {});

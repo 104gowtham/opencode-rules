@@ -60,21 +60,22 @@ const fire = async (state, messages) => {
 
 const U = (text) => ({ type: "user", text });
 
-// ---- 0. the exact live regression (found 2026-10-30): the placeholder our own title
-//         hook writes must stay upgradable, not look like a meaningful title.
+// ---- 0. the exact live regression (found 2026-10-30): a placeholder WE wrote must stay
+//         upgradable, not look like a meaningful title. With no `title` hook any more, the
+//         placeholder now comes from the context hook on a greeting-only first turn.
 {
   const s = fresh();
   const { ctx, calls } = makeCtx(s);
   await plugin.setup(ctx);
-  const ev = { sessionID: "ses_test", messages: [U("hey")] };
-  await s.hooks.title(ev);
-  s.info.title = ev.result; // opencode writes it back verbatim
-  await fire(s, [U("hey"), U("which element counters havoc in wuthering waves")]);
+  await fire(s, [U("heyyy")]);
+  const first = calls.update.at(-1)?.title;
+  check("greeting-only first turn gets the Casual placeholder", /^Casual ·/.test(first ?? ""), JSON.stringify(calls.update));
+  await fire(s, [U("heyyy"), U("which element counters havoc in wuthering waves")]);
   const got = calls.update.at(-1)?.title;
   check("own placeholder is upgraded on the next turn", /element/i.test(got ?? ""), JSON.stringify(calls.update));
 }
 
-// ---- 1. greeting-only session: title hook says placeholder, context cannot improve it
+// ---- 1. greeting-only session: placeholder written, context cannot improve it
 {
   const s = fresh();
   const { ctx, calls } = makeCtx(s);
