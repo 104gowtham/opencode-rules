@@ -1,0 +1,50 @@
+{
+  "target": "opencode.jsonc",
+  "model": "opencode/big-pickle",
+  "instructions": [
+    "${OPENCODE_CONFIG_DIR}/AGENTS.md",
+    "C:/Users/Hp/git/opencode-rules/memory/index.md"
+  ],
+  "permissions": "inherit from canonical (OS boundary is engine-enforced)",
+  "provider_nvidia": {
+    "apiKey_env": "NVIDIA_API_KEY"
+  },
+  "mcp": {
+    "vision": {
+      "type": "local",
+      "command": [
+        "node",
+        "${OPENCODE_CONFIG_DIR}/vision-mcp/index.js"
+      ],
+      "enabled": true,
+      "environment": {
+        "NVIDIA_API_KEY": "${NVIDIA_API_KEY}",
+        "VISION_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      }
+    },
+    "gmail": {
+      "type": "local",
+      "command": [
+        "node",
+        "${OPENCODE_CONFIG_DIR}/gmail-mcp/index.mjs"
+      ],
+      "enabled": true,
+      "environment": {
+        "GMAIL_ALLOW_WRITE": "true"
+      }
+    },
+    "cloudflare_family": {
+      "enabled": false,
+      "note": "OAuth, enable per-need"
+    },
+    "blockbench": {
+      "type": "remote",
+      "url": "http://localhost:3000/bb-mcp",
+      "enabled": true
+    },
+    "pollinations": {
+      "enabled": false
+    }
+  },
+  "plugins": []
+}

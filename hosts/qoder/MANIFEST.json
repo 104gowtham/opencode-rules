@@ -1,0 +1,71 @@
+{
+  "host": "qoder",
+  "description": "Qoder Desktop — curated persona + memory pointer, no opencode machinery",
+  "canonical_root_env": "BENNY_ROOT",
+  "canonical_root_default": "C:/Users/Hp/git/opencode-rules",
+  "config_file": "~/.qoder/AGENTS.md",
+  "settings_file": "~/.qoder/settings.json",
+
+  "boot_strap": {
+    "source": "../../AGENTS.md",
+    "target": "AGENTS.md",
+    "mode": "curated",
+    "includes": [
+      "benny-birth-ledger",
+      "boot-the-doors-locked-2026-09-30-mail-door-added-2026-11-10-",
+      "token-discipline-audit-2026-10-18-applies-to-every-task-",
+      "session-hygiene-locked-2026-10-30-",
+      "persona",
+      "match-the-user-s-vibe",
+      "reminders-check-dates-on-every-session-start-",
+      "machine-notes-permanent-not-recent-work-",
+      "shelves-read-only-when-the-task-needs-them"
+    ],
+    "excludes": [
+      "voice-locked-2026-11-05-i-just-want-the-convo-to-feel-more-casual-natural-"
+    ],
+    "note": "Qoder boot strap is RESIDENT persona + memory pointer. Opencode machinery is a one-line pointer. The full persona from shelves/persona.md is appended in full because Qoder has no shelf-loading mechanism. Voice rule excluded (opencode-only)."
+  },
+
+  "tool_map": {
+    "canonical_tools": [],
+    "host_adaptations": {
+      "rooms_list": "read memory/projects.md directly",
+      "room_walkin": "read memory/index.md top lines directly",
+      "question": "AskUserQuestion (real tool)",
+      "explore": "SearchWorkspace",
+      "nim-worker": "Explore / general-purpose"
+    },
+    "note": "No benny tools on Qoder. Work is done directly or via Qoder Skills."
+  },
+
+  "command_map": {
+    "canonical_commands": [],
+    "note": "None of the 12 opencode slash commands exist on Qoder. On a command ask, do the work directly or offer to build a Qoder Skill."
+  },
+
+  "memory": {
+    "ledger_paths": [
+      "${BENNY_ROOT}/memory/index.md",
+      "${BENNY_ROOT}/memory/projects.md",
+      "${BENNY_ROOT}/memory/shelves/*.md",
+      "${BENNY_ROOT}/memory/history/2026-*.md"
+    ],
+    "policy": "SHARED, not forked. Write back to these paths. Never duplicate into ~/.qoder/memory/ (Qoder has its own auto-memory there)."
+  },
+
+  "secrets": {
+    "policy": "NO credentials in ~/.qoder files. NVIDIA key, Supabase PAT, serve password stay in ~/.config/opencode/. Qoder docs forbid keys in memory files.",
+    "violation_found": "settings.json currently contains an NVIDIA key — must be removed, injected at runtime instead."
+  },
+
+  "verify_checklist": [
+    "~/.qoder/AGENTS.md exists and matches generated output from canonical",
+    "Boot doors adapted: question→AskUserQuestion, rooms_list→file reads",
+    "Ledger paths point at canonical repo (not forked)",
+    "Persona fingerprint resident (inlined from shelves/persona.md)",
+    "No opencode plugins/commands/MCP in boot strap",
+    "settings.json has NO API keys",
+    "~/.qoder/memory/ not used for benny ledger"
+  ]
+}
