@@ -1,0 +1,163 @@
+{
+  "host": "opencode",
+  "description": "Primary host — full tooling, MCP, TTS, scheduled tasks, gaming ledger",
+  "canonical_root_env": "BENNY_ROOT",
+  "canonical_root_default": "C:/Users/Hp/git/opencode-rules",
+  "config_dir_env": "OPENCODE_CONFIG_DIR",
+  "config_dir_default": "C:/Users/Hp/.config/opencode",
+  "share_dir_env": "OPENCODE_SHARE_DIR",
+  "share_dir_default": "C:/Users/Hp/.local/share/opencode",
+
+  "boot_strap": {
+    "source": "../../AGENTS.md",
+    "target": "AGENTS.md",
+    "mode": "slim",
+    "includes": [
+      "benny-birth-ledger",
+      "boot-the-doors-locked-2026-09-30-mail-door-added-2026-11-10-",
+      "token-discipline-audit-2026-10-18-applies-to-every-task-",
+      "session-hygiene-locked-2026-10-30-",
+      "persona",
+      "match-the-user-s-vibe",
+      "voice-locked-2026-11-05-i-just-want-the-convo-to-feel-more-casual-natural-",
+      "reminders-check-dates-on-every-session-start-",
+      "machine-notes-permanent-not-recent-work-",
+      "shelves-read-only-when-the-task-needs-them"
+    ],
+    "excludes": [],
+    "note": "Voice rule included (opencode-only). Persona/machine/delegation are shelf refs in the canonical; they stay as references in the slim boot strap."
+  },
+
+  "config_fragment": {
+    "target": "opencode.jsonc",
+    "model": "opencode/big-pickle",
+    "instructions": [
+      "${OPENCODE_CONFIG_DIR}/AGENTS.md",
+      "${BENNY_ROOT}/memory/index.md"
+    ],
+    "permissions": "inherit from canonical (OS boundary is engine-enforced)",
+    "provider_nvidia": {
+      "apiKey_env": "NVIDIA_API_KEY"
+    },
+    "mcp": {
+      "vision": {
+        "type": "local",
+        "command": ["node", "${OPENCODE_CONFIG_DIR}/vision-mcp/index.js"],
+        "enabled": true,
+        "environment": {
+          "NVIDIA_API_KEY": "${NVIDIA_API_KEY}",
+          "VISION_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        }
+      },
+      "gmail": {
+        "type": "local",
+        "command": ["node", "${OPENCODE_CONFIG_DIR}/gmail-mcp/index.mjs"],
+        "enabled": true,
+        "environment": { "GMAIL_ALLOW_WRITE": "true" }
+      },
+      "cloudflare_family": { "enabled": false, "note": "OAuth, enable per-need" },
+      "blockbench": { "type": "remote", "url": "http://localhost:3000/bb-mcp", "enabled": true },
+      "pollinations": { "enabled": false }
+    },
+    "plugins": []
+  },
+
+  "tool_map": {
+    "canonical_tools": [
+      "rooms_list",
+      "room_walkin",
+      "push_git",
+      "sys_status",
+      "gacha",
+      "say"
+    ],
+    "host_tool_names": {
+      "rooms_list": "rooms_list",
+      "room_walkin": "room_walkin",
+      "push_git": "push_git",
+      "sys_status": "sys_status",
+      "gacha": "gacha",
+      "say": "say"
+    },
+    "opencode_only_tools": ["say", "gacha"],
+    "note": "say = TTS (voice.js + server). gacha = gaming advisory. Both are opencode-plugin tools, not portable."
+  },
+
+  "command_map": {
+    "canonical_commands": [
+      "projects",
+      "push-git",
+      "afk",
+      "back",
+      "harvest",
+      "notes",
+      "learn",
+      "status",
+      "judge",
+      "ideas",
+      "wuwa",
+      "gacha"
+    ],
+    "host_command_names": "same",
+    "note": "All 12 are opencode slash commands (.md in command/). Thin callers to toolbelt or engine. Not portable."
+  },
+
+  "plugins": {
+    "auto_load_dir": "${OPENCODE_CONFIG_DIR}/plugins",
+    "list": [
+      { "file": "auto-model-fallback.js", "purpose": "retry hook: private lane first, free pool last", "portable": false },
+      { "file": "context-guard.js", "purpose": "execute.before: clamp blind reads >60KB", "portable": false },
+      { "file": "dcp-pruned.js", "purpose": "patched DCP: suppress nudge in user messages", "portable": false },
+      { "file": "gaming-lib.mjs", "purpose": "deterministic data layer (imported by toolbelt)", "portable": true, "note": "Pure JS, no opencode deps — could be shared" },
+      { "file": "session-namer.js", "purpose": "context hook: deterministic searchable titles", "portable": false },
+      { "file": "toolbelt.js", "purpose": "registers 5 real tools + registry reader", "portable": false },
+      { "file": "voice.js", "purpose": "say tool + Kokoro TTS server", "portable": false }
+    ]
+  },
+
+  "scheduled_tasks": {
+    "prefix": "Benny-",
+    "source_dir": "${OPENCODE_SHARE_DIR}/reminders",
+    "tasks": [
+      { "name": "OPPE-1000..2200", "count": 13, "script": "oppe-2026-11-21.ps1", "params": "-Slot HH:00", "next_run": "2026-11-21 10:00-22:00" },
+      { "name": "AutoPush", "script": "C:/Users/Hp/Desktop/projects/Benny-AI/scripts/file-watcher.ps1", "note": "Outside core benny — separate project" },
+      { "name": "ScanReminder-2200/2230/2300", "script": "%TEMP%/opencode/scan-reminder.ps1", "note": "Temp dependency — fragile, not in payload" }
+    ],
+    "note": "Tasks are registered by install script; definitions live in share dir, not payload."
+  },
+
+  "secrets": {
+    "source_dir": "mod/secrets",
+    "injected_at_install": [
+      "secrets.local.md",
+      "service.json",
+      "auth.json (→ share)",
+      "mcp-auth.json (→ share)",
+      "nvidia-api-key.txt (→ opencode.jsonc template)"
+    ],
+    "never_in_memory": true,
+    "note": "Qoder explicitly forbids keys in its memory; opencode allows but we keep them out of repo."
+  },
+
+  "gaming": {
+    "games_json": "${OPENCODE_CONFIG_DIR}/gaming/games.json",
+    "ledger_json": "${OPENCODE_CONFIG_DIR}/gaming/ledger.json",
+    "state_json": "${OPENCODE_CONFIG_DIR}/gaming/state.json",
+    "imports_dir": "${OPENCODE_SHARE_DIR}/gaming/imports",
+    "backups_dir": "${OPENCODE_CONFIG_DIR}/gaming",
+    "note": "ledger/state/imports/backups are personal — survive reinstalls, never in payload"
+  },
+
+  "verify_checklist": [
+    "AGENTS.md exists and is valid UTF-8",
+    "opencode.jsonc instructions point at correct AGENTS.md and index.md (via env)",
+    "tools present: rooms_list, room_walkin, push_git, sys_status, gacha, say",
+    "plugins load (4): auto-model-fallback, context-guard, toolbelt, dcp-pruned",
+    "commands present: 12 slash commands",
+    "gaming data dir exists, games.json installed, ledger.json + state.json survive",
+    "mcp: vision + gmail enabled, cloudflare family disabled",
+    "memory index wired: ${BENNY_ROOT}/memory/index.md readable",
+    "secrets present: NVIDIA_API_KEY in env, secrets.local.md, service.json",
+    "tests green: node tests/gaming.test.mjs, node tests/mod.test.mjs, node tests/toolbelt.test.mjs"
+  ]
+}
