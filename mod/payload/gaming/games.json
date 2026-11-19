@@ -65,7 +65,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-05",
+        "as_of": "2026-11-19",
         "characters": [
           {
             "name": "Vesna",
@@ -1346,7 +1346,7 @@
         "Agent/List"
       ],
       "roster": {
-        "as_of": "2026-11-05",
+        "as_of": "2026-11-19",
         "characters": [
           {
             "name": "Phoenix",
@@ -1860,7 +1860,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-05",
+        "as_of": "2026-11-19",
         "characters": [
           {
             "name": "Pearl",
@@ -2301,6 +2301,10 @@
           {
             "name": "Yunli",
             "source": "fandom"
+          },
+          {
+            "name": "Aeon ★ Aha",
+            "source": "fandom"
           }
         ]
       },
@@ -2581,7 +2585,7 @@
         "Character/List"
       ],
       "roster": {
-        "as_of": "2026-11-05",
+        "as_of": "2026-11-19",
         "characters": [
           {
             "name": "Akane Rin",
@@ -2702,6 +2706,10 @@
           },
           {
             "name": "Esper Zero",
+            "source": "fandom"
+          },
+          {
+            "name": "Elyms",
             "source": "fandom"
           }
         ]
