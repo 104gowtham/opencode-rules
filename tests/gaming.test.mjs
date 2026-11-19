@@ -149,6 +149,21 @@ const L3 = lib.addNote(L, "genshin", "no account on file");
 ok(L3.games.genshin.accounts.length === 2, "note without an account does not create one");
 ok(L3.games.genshin.accounts.every((a) => a.notes.length === 0), "note without an account is not silently attached");
 
+// naming an existing account must not blank what is already recorded
+// (2026-11-12: `gacha account <label>` with no other args wiped a full HSR import)
+const seededAcc = lib.addAccount(L, "genshin", { label: "eu", server: "Europe", characters: ["skirk"], pity: { banners: { character: { count: 12, guarantee: false, fate: 0, fives: [] } } }, notes: ["UID 123"] });
+const relabelledAcc = lib.addAccount(seededAcc, "genshin", { label: "eu" });
+const euAcc = relabelledAcc.games.genshin.accounts.find((a) => a.label === "eu");
+ok(euAcc.characters.length === 1 && euAcc.characters[0] === "skirk", "re-naming an account keeps its characters");
+ok(euAcc.server === "Europe", "re-naming an account keeps its server");
+ok(euAcc.pity.banners.character.count === 12, "re-naming an account keeps its pity");
+ok(euAcc.notes.length === 1, "re-naming an account keeps its notes");
+const patchedAcc = lib.addAccount(seededAcc, "genshin", { label: "eu", server: "Asia" });
+ok(patchedAcc.games.genshin.accounts.find((a) => a.label === "eu").server === "Asia", "a passed field still updates");
+ok(patchedAcc.games.genshin.accounts.find((a) => a.label === "eu").characters.length === 1, "an unpassed field is left alone");
+const brandNewAcc = lib.addAccount(L, "genshin", { label: "new" });
+ok(brandNewAcc.games.genshin.accounts.find((a) => a.label === "new").characters.length === 0, "a brand new account still gets shaped defaults");
+
 // a corrupt ledger must be reported, never read as "owns nothing"
 writeFileSync(join(tmp, "ledger.json"), "{ broken");
 const corrupt = lib.loadLedger();

@@ -112,8 +112,13 @@ export function addAccount(ledger, gameId, account) {
   next.games[gameId] ??= { accounts: [] }
   const accounts = next.games[gameId].accounts
   const i = accounts.findIndex((a) => a.label === account.label)
-  const shaped = { label: account.label, server: account.server ?? "", ar: account.ar ?? null, characters: account.characters ?? [], resources: account.resources ?? {}, pity: account.pity ?? {}, notes: account.notes ?? [] }
-  if (i >= 0) accounts[i] = { ...accounts[i], ...shaped }
+  // Only fields the caller actually passed may change: naming an existing account
+  // with no arguments must not blank its characters/pity/notes.
+  const patch = {}
+  for (const k of ["server", "ar", "characters", "resources", "pity", "notes"])
+    if (account[k] !== undefined) patch[k] = account[k]
+  const shaped = { label: account.label, server: "", ar: null, characters: [], resources: {}, pity: {}, notes: [], ...patch }
+  if (i >= 0) accounts[i] = { ...accounts[i], ...patch }
   else accounts.push(shaped)
   next.updated_at = new Date().toISOString()
   return next

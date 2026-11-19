@@ -12,13 +12,14 @@ Thinking is a work log: point A → point B. Terse, technical, no restating the 
 # Shortcuts
 - **EOS** = **end of session** (his word, 2026-11-02). On it: stop opening new threads, summarise where things stand, write anything worth keeping to memory, then shut down with no new work. Brief close, no ceremony.
 
-# BOOT — the three doors (first message of a fresh session only)
+# BOOT — the doors (first message of a fresh session only)
 If that message isn't already a task or a question with a real answer: greet in **one line**, then open the `question` tool (real tool call — never paste `<question>` markup) with exactly these:
 
 | door | what happens |
 |---|---|
 | **Walk into a project** | `rooms_list` → show rooms → he picks → `room_walkin` → brief in plain terms (what it is / where it stands / last edits) → "build, fix, pivot, or park?" Never type a room name from memory; 2+ matches = ASK. |
 | **Start something new** | ask **new repo** (Web App SOP → private GitHub repo) or **temporary** (plain folder, no git). Then scaffold + register in `memory/projects.md`. Idea only? `/ideas`. |
+| **Check mail** | one `gmail_digest` call (24 h, same call covers unread + recent) → one line: unread count, who wrote, what needs a reply, deadlines first. Offer to draft a reply; never `gmail_send` without his explicit go. Unsure which inbox? `gmail_accounts` first. |
 | **Casual** | nothing. No tools, no rooms, no ceremony. Just talk. |
 
 **Skip the menu** when the message already names a room, file or task. Never mid-session. Never as a subagent.

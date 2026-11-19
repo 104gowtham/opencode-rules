@@ -97,19 +97,51 @@ Genshin/HSR/ZZZ with the full wish log, which normalizes into exactly the `fives
 above. Parse from `AppData\Local\Temp\opencode\hoyo-import\` — raw archives never enter
 this repo, only distilled facts.
 
-**PENDING (requested 2026-11-02):** he submitted the HoYoverse personal-data request form
-for Genshin/HSR/ZZZ. Turnaround is days-to-weeks; nothing to do until the mail arrives.
-When it does: unzip into `Temp\opencode\hoyo-import\`, write one normalizer per game, fill
-`fives[]`, run `gacha snapshot`, delete the raw archives.
+**DONE 2026-11-12** — he asked for the HoYoverse personal-data request form for Genshin/HSR/ZZZ;
+the exports for **Genshin Asia, HSR Asia, HSR America** landed and are imported (see the snapshot below).
+ZZZ never arrived. The original plan here said "roster only, skip the wish history", and that got
+overturned the moment the logs showed up: the log is what proves pity and 50/50 state, so fives were
+derived from it. Still roster-only for 4★/3★ and for items — scope stayed 5★ pity + 50/50.
 
-**Scope narrowed same day:** *"the past convene history is only a flex … so only roster is
-fine."* So the import extracts **owned characters only** — skip the wish history files
-entirely (pity starts from today's live counts, told to benny). Rationale: history answers
-"how lucky was I", roster answers "what do I actually have", and only the second one drives
-a pull decision.
+## Ledger snapshot — 2026-11-12
 
-## Ledger snapshot — 2026-10-21
+All three Hoyo personal-data exports imported (`gaming/ledger.json`). Currency balances unknown on every
+account — the exports don't carry them. Still nothing tracked for wuwa / zzz / endfield / nte.
 
-_No accounts captured yet (checked 2026-11-02) — `ledger.json` is still `games: {}`._
-_Run `gacha account {game, account, server}` then `gacha pull` to start filling it._
+**HSR · asia (Asia) — UID 833988564**, TB 70, 385 pulls 2026-05-06 → 2026-10-29, 49 characters.
+character **15/90** — Fu Xuan 06-02 @66 *lost*, Evernight 07-22 @75, Hyacine 09-06 @54,
+Pearl 10-10 @82 *won* → next 5★ is a 50/50 · lightcone **7/80**, no 5★ ·
+standard **16/90** — Gepard 09-26 @56, In the Name of the World 10-03 @13 · collab **1**.
+
+**HSR · america (America) — UID 622850260**, TB 65, 440 pulls 2026-05-15 → 2026-11-08, 36 characters.
+character **15/90** — Evanescia @6, Seele @6 *lost*, Yao Guang @14, Himeko @40 *lost*,
+Pearl @80 *won* → next 5★ is a 50/50 · lightcone **0/80** — Until the Flowers Bloom Again @80 ·
+standard **5/90** — Geniuses' Repose @7, Bailu @43, But the Battle Isn't Over @80 and @2 ·
+collab **0** — Saber @62.
+
+**Genshin · asia (Asia) — UID 1801772158**, AR 56, WL 8, 259 pulls 2026-05-06 → 2026-10-25,
+62 characters. character **58/90** — Citlali 07-05 @64 *won*, Qiqi 08-02 @9 *lost*,
+Alyosha 08-15 @27 (the guarantee), Ineffa 09-06 @38 *won* → next 5★ is a 50/50 ·
+weapon **35/80**, no 5★, fate 0/2 · standard **21/90** — Skyward Pride 07-08 @7.
+
+**Two derivation rules the ledger depends on** (both proven from the logs, never guessed):
+1. Genshin `Character Event Wish` + `Character Event Wish-2` are **one shared pity counter**. Merged in
+   time the 5★s sit 64 / 9 / 27 / 38 apart (max 64 ≤ 90); kept apart, Qiqi would land 3 pulls after
+   Citlali — the log contradicts that. No `character2` rule exists in `games.json`.
+2. HSR's four LC banners (`Brilliant Fixation`, `Bygone Reminiscence`, `The Gem Coursing in Red`,
+   `Over the Gilded Tides`) share **one LC counter** — they total exactly 80 pulls with the 5★ on pull 80.
+   HSR LC warps do drop 4★ characters, so a character drop does not disqualify an LC warp.
+
+**Genshin roster caveat:** `games.json`'s genshin roster is incomplete — Citlali, Xilonen, Neuvillette and
+Chasca return no rarity at all. Rarity for a wish-log 5★ must come from the importer's explicit proven set
+(this log: `{Citlali, Qiqi, Ineffa, Alyosha, Skyward Pride}`), never from the roster. Don't add unproven
+rarities to it.
+
+**Importer scripts** (rerun templates): `~/.local/share/opencode/gaming/imports/hsr-import3.py` and
+`gi-import.py`. Both write a `ledger.backup-*.json` first and abort unless
+`sum(fives.pulls) + count == pulls` for every pool, so a missed 5★ can't silently drift pity.
+
+_Read the ledger with `gacha account {game}` and **no** account label — passing a label is a write (it
+creates/updates). Since 2026-11-12 an update only touches the fields you actually pass, but never pass
+a label when you only want to look._
 
