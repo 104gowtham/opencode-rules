@@ -124,20 +124,33 @@ foreach ($sub in @('command', 'agents', 'plugins', 'vision-mcp', 'gaming', 'voic
     Ok "$sub\ (from $srcLabel)"
 }
 
-# ---------------------------------------------------------------- 3. key template
-Step "3. inject secrets into opencode.jsonc"
+# ---------------------------------------------------------------- 3. resolve placeholders + inject secrets
+Step "3. resolve placeholders + inject secrets"
 $jsonc = Join-Path $Config 'opencode.jsonc'
 $keyFile = Join-Path $Secrets 'nvidia-api-key.txt'
-if (Test-Path $keyFile) {
-    $key = (Get-Content $keyFile -Raw).Trim()
-    if (-not $DryRun) {
-        $txt = Get-Content $jsonc -Raw
+$repoRoot = (Resolve-Path (Join-Path $ModRoot '..')).Path
+$configPath = $Config.Replace('\', '/')
+$sharePath = $Share.Replace('\', '/')
+$repoPath = $repoRoot.Replace('\', '/')
+if (Test-Path $jsonc) {
+    $txt = Get-Content $jsonc -Raw
+    $txt = $txt.Replace('${OPENCODE_CONFIG_DIR}', $configPath)
+    $txt = $txt.Replace('${OPENCODE_SHARE_DIR}', $sharePath)
+    $txt = $txt.Replace('${BENNY_ROOT}', $repoPath)
+    if (Test-Path $keyFile) {
+        $key = (Get-Content $keyFile -Raw).Trim()
         $txt = $txt.Replace('__NVIDIA_API_KEY__', $key)
+        $txt = $txt.Replace('${NVIDIA_API_KEY}', $key)
+        Ok "placeholders resolved + NVIDIA key injected"
+    } else {
+        Warn "secrets\nvidia-api-key.txt missing - NVIDIA_API_KEY placeholder left; set it yourself or 'opencode auth login'"
+        Ok "path placeholders resolved"
+    }
+    if (-not $DryRun) {
         [System.IO.File]::WriteAllText($jsonc, $txt, (New-Object System.Text.UTF8Encoding($false)))
     }
-    Ok "NVIDIA key injected"
 } else {
-    Warn "secrets\nvidia-api-key.txt missing - opencode.jsonc keeps __NVIDIA_API_KEY__ placeholder; set it yourself or 'opencode auth login'"
+    Warn "opencode.jsonc not found at $jsonc"
 }
 
 # ---------------------------------------------------------------- 4. creds

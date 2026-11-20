@@ -37,11 +37,6 @@
       "enabled": false,
       "note": "OAuth, enable per-need"
     },
-    "blockbench": {
-      "type": "remote",
-      "url": "http://localhost:3000/bb-mcp",
-      "enabled": true
-    },
     "pollinations": {
       "enabled": false
     }

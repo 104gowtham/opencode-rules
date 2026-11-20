@@ -71,10 +71,6 @@
         "VISION_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b"
       }
     },
-    "blockbench": {
-      "type": "remote",
-      "url": "http://localhost:3000/bb-mcp"
-    },
     "pollinations": {
       "type": "local",
       "command": ["pollinations-mcp"],
