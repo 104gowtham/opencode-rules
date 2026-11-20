@@ -5,7 +5,7 @@
  * Hosts: opencode, qoder
  */
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,6 +83,35 @@ function buildConfigFragment(manifest, env) {
   return json;
 }
 
+function copyGeneratedFromLive(manifest, env, outputDir, verifyOnly) {
+  const gfl = manifest.generated_from_live;
+  if (!gfl?.files?.length) return;
+
+  for (const file of gfl.files) {
+    const source = file.source
+      .replace(/\$\{OPENCODE_CONFIG_DIR\}/g, "C:/Users/Hp/.config/opencode")
+      .replace(/\$\{OPENCODE_SHARE_DIR\}/g, "C:/Users/Hp/.local/share/opencode");
+    const target = join(outputDir, file.target);
+
+    if (!existsSync(source)) {
+      console.warn(`  [warn] generated_from_live source not found: ${source}`);
+      continue;
+    }
+
+    const isDir = file.recursive || statSync(source).isDirectory();
+    if (!verifyOnly) {
+      if (isDir) {
+        mkdirSync(target, { recursive: true });
+        cpSync(source, target, { recursive: true, force: true });
+      } else {
+        mkdirSync(dirname(target), { recursive: true });
+        cpSync(source, target, { force: true });
+      }
+      console.log(`  Copied live → generated: ${file.target}`);
+    }
+  }
+}
+
 function generateHost(host, verifyOnly = false) {
   console.log(`\n=== Generating for ${host} ===`);
 
@@ -152,6 +181,9 @@ function generateHost(host, verifyOnly = false) {
         return match;
       }
     }
+
+    // 2b. Copy live-only generated files (voice.js, voice/)
+    copyGeneratedFromLive(manifest, env, outputDir, verifyOnly);
   }
 
   // 3. Tool map doc

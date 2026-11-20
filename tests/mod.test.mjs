@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "mod");
+const repoRoot = join(root, "..");
+const generatedDir = join(repoRoot, "hosts", "opencode", "output");
+const liveConfigDir = join(process.env.USERPROFILE || "", ".config", "opencode");
 let pass = 0, fail = 0;
 const ok = (c, m) => (c ? (pass++, console.log("  ok   " + m)) : (fail++, console.log("  FAIL " + m)));
 
@@ -51,14 +54,42 @@ ok(existsSync(join(root, "secrets", ".gitignore")), "secrets/.gitignore present"
 const gi = readFileSync(join(root, "..", ".gitignore"), "utf8");
 ok(gi.includes("mod/secrets"), "repo .gitignore excludes mod/secrets");
 
-console.log("ledger copy is byte-identical to the live config ledger");
-const live = join(process.env.USERPROFILE || "", ".config", "opencode", "AGENTS.md");
-if (existsSync(live)) {
-  ok(readFileSync(live, "utf8") === readFileSync(join(root, "payload", "AGENTS.md"), "utf8"),
-    "live AGENTS.md == payload/AGENTS.md");
-} else {
-  console.log("  skip  live config not present");
-}
+console.log("canonical → generated → live chain");
+const canonicalAgents = join(repoRoot, "AGENTS.md");
+const generatedAgents = join(generatedDir, "AGENTS.md");
+const liveAgents = join(liveConfigDir, "AGENTS.md");
+ok(existsSync(generatedAgents), "generated AGENTS.md exists");
+ok(existsSync(liveAgents), "live AGENTS.md exists");
+
+// Canonical is the full ledger (21KB), generated is slim (21KB), live is slim (5.9KB)
+// After install, generated should match live (both slim)
+const genAgents = readFileSync(generatedAgents, "utf8");
+const liveAgentsContent = readFileSync(liveAgents, "utf8");
+ok(genAgents.trim() === liveAgentsContent.trim(), "generated AGENTS.md == live AGENTS.md (post-install)");
+
+// Generated opencode.jsonc should match live after env resolution
+const generatedJsonc = join(generatedDir, "opencode.jsonc");
+const liveJsonc = join(liveConfigDir, "opencode.jsonc");
+ok(existsSync(generatedJsonc), "generated opencode.jsonc exists");
+ok(existsSync(liveJsonc), "live opencode.jsonc exists");
+
+const genJsonc = readFileSync(generatedJsonc, "utf8");
+const liveJsoncContent = readFileSync(liveJsonc, "utf8");
+// Resolve placeholders in both for comparison
+const resolvedGen = genJsonc
+  .replace(/\$\{OPENCODE_CONFIG_DIR\}/g, liveConfigDir.replace(/\\/g, "/"))
+  .replace(/\$\{OPENCODE_SHARE_DIR\}/g, (process.env.USERPROFILE || "") + "/.local/share/opencode")
+  .replace(/\$\{NVIDIA_API_KEY\}/g, "***")  // live has real key
+  .replace(/\$\{BENNY_ROOT\}/g, repoRoot.replace(/\\/g, "/"));
+const resolvedLive = liveJsoncContent
+  .replace(/(?<="apiKey": ")[^"]+(?=")/, "***");  // mask real key
+ok(resolvedGen.trim() === resolvedLive.trim(), "generated opencode.jsonc == live opencode.jsonc (post-install, env-resolved)");
+
+console.log("generated output structure");
+ok(existsSync(join(generatedDir, "plugins", "voice.js")), "generated plugins/voice.js exists");
+ok(existsSync(join(generatedDir, "voice", "server.mjs")), "generated voice/server.mjs exists");
+ok(existsSync(join(generatedDir, "tool-map.md")), "tool-map.md exists");
+ok(existsSync(join(generatedDir, "verify-checklist.md")), "verify-checklist.md exists");
 
 console.log("gaming layer");
 ok(existsSync(join(root, "payload", "gaming", "games.json")), "payload/gaming/games.json present");
