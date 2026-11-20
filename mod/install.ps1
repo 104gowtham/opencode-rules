@@ -54,6 +54,19 @@ else { Warn "opencode not found on PATH - install it first:  npm install -g @ope
 
 if (-not (Test-Path $Payload)) { throw "payload folder missing: $Payload (run this from the repo checkout)" }
 Ok "payload found: $Payload"
+
+# ---------------------------------------------------------------- 0b. GENERATE fresh adapter from canonical
+Step "0b. generate fresh adapter from canonical"
+$GenScript = Join-Path $ModRoot '..\scripts\generate.mjs'
+$GenOut = Join-Path $ModRoot '..\hosts\opencode\output'
+if (-not (Test-Path $GenScript)) { throw "generator script missing: $GenScript" }
+if (-not $DryRun) {
+    $genResult = & node $GenScript opencode 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "generator failed: $genResult" }
+    Ok "generated: $GenOut"
+} else {
+    Ok "(dry-run) would run generator"
+}
 if ($DryRun) { Write-Host "  [dry-run] no files will be changed" -ForegroundColor Magenta }
 
 # ---------------------------------------------------------------- 1. dirs
@@ -64,15 +77,31 @@ foreach ($d in @($Config, $Share, (Join-Path $Config 'command'), (Join-Path $Con
 Ok "target: $Config"
 
 # ---------------------------------------------------------------- 2. files
-Step "2. copy payload -> config (existing files backed up first)"
-$fileMap = @(
-    @{ from = 'AGENTS.md';              to = 'AGENTS.md' },
-    @{ from = 'cli.json';               to = 'cli.json' },
-    @{ from = 'opencode.jsonc';         to = 'opencode.jsonc' },
-    @{ from = 'secrets.local.md';       to = 'secrets.local.md'; src = $Secrets },
-    @{ from = 'service.json';           to = 'service.json';     src = $Secrets }
+Step "2. copy GENERATED output -> config (existing files backed up first)"
+$Generated = Join-Path $ModRoot '..\hosts\opencode\output'
+
+# Files from generated output (fresh from canonical)
+$genFileMap = @(
+    @{ from = 'AGENTS.md';        to = 'AGENTS.md' },
+    @{ from = 'opencode.jsonc';   to = 'opencode.jsonc' }
 )
-foreach ($f in $fileMap) {
+foreach ($f in $genFileMap) {
+    $src = Join-Path $Generated $f.from
+    $dst = Join-Path $Config $f.to
+    if (-not (Test-Path $src)) { Warn "missing generated source, skipped: $src"; continue }
+    Backup-Path $dst
+    if (-not $DryRun) { Copy-Item -Path $src -Destination $dst -Force }
+    Ok $f.to
+}
+
+# Static files still from payload (cli.json, dcp.jsonc)
+$staticFileMap = @(
+    @{ from = 'cli.json';         to = 'cli.json' },
+    @{ from = 'dcp.jsonc';        to = 'dcp.jsonc' },
+    @{ from = 'secrets.local.md'; to = 'secrets.local.md'; src = $Secrets },
+    @{ from = 'service.json';     to = 'service.json';     src = $Secrets }
+)
+foreach ($f in $staticFileMap) {
     $srcDir = if ($f.src) { $f.src } else { $Payload }
     $src = Join-Path $srcDir $f.from
     $dst = Join-Path $Config $f.to
@@ -82,13 +111,17 @@ foreach ($f in $fileMap) {
     Ok $f.to
 }
 
-foreach ($sub in @('command', 'agents', 'plugins', 'vision-mcp', 'gaming')) {
-    $src = Join-Path $Payload $sub
-    if (-not (Test-Path $src)) { Warn "missing payload/$sub, skipped"; continue }
+# Subdirs: prefer generated, fall back to payload
+foreach ($sub in @('command', 'agents', 'plugins', 'vision-mcp', 'gaming', 'voice')) {
+    $srcGen = Join-Path $Generated $sub
+    $srcOld = Join-Path $Payload $sub
+    if (Test-Path $srcGen) { $src = $srcGen; $srcLabel = 'generated' }
+    elseif (Test-Path $srcOld) { $src = $srcOld; $srcLabel = 'payload' }
+    else { Warn "missing $sub in both generated and payload, skipped"; continue }
     $dst = Join-Path $Config $sub
     Backup-Path $dst
     if (-not $DryRun) { Copy-Item -Path (Join-Path $src '*') -Destination $dst -Recurse -Force }
-    Ok "$sub\"
+    Ok "$sub\ (from $srcLabel)"
 }
 
 # ---------------------------------------------------------------- 3. key template

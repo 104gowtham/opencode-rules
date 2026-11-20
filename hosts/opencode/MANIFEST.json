@@ -111,7 +111,14 @@
       { "file": "gaming-lib.mjs", "purpose": "deterministic data layer (imported by toolbelt)", "portable": true, "note": "Pure JS, no opencode deps — could be shared" },
       { "file": "session-namer.js", "purpose": "context hook: deterministic searchable titles", "portable": false },
       { "file": "toolbelt.js", "purpose": "registers 5 real tools + registry reader", "portable": false },
-      { "file": "voice.js", "purpose": "say tool + Kokoro TTS server", "portable": false }
+      { "file": "voice.js", "purpose": "say tool + Kokoro TTS server", "portable": false, "generated": true }
+    ]
+  },
+  "generated_from_live": {
+    "note": "These files/dirs exist only in live config (not canonical). Generator copies them from live → generated output so installer can place them fresh.",
+    "files": [
+      { "source": "${OPENCODE_CONFIG_DIR}/plugins/voice.js", "target": "plugins/voice.js" },
+      { "source": "${OPENCODE_CONFIG_DIR}/voice/", "target": "voice/", "recursive": true }
     ]
   },
 
