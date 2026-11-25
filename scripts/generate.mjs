@@ -47,6 +47,23 @@ function loadManifest(host) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
+function liveConfigDir(manifest) {
+  if (process.env.BENNY_CONFIG_DIR) return process.env.BENNY_CONFIG_DIR.replace(/\\/g, "/");
+  if (manifest.config_dir_default) return manifest.config_dir_default;
+  if (manifest.config_file) {
+    const file = manifest.config_file.replace(/^~(?=[\\/])/, process.env.USERPROFILE || "");
+    return dirname(file).replace(/\\/g, "/");
+  }
+  return "";
+}
+
+function maskSecrets(text) {
+  return text
+    .replace(/(?<="apiKey":\s*")[^"]+(?=")/g, "***")
+    .replace(/(?<="NVIDIA_API_KEY":\s*")[^"]+(?=")/g, "***")
+    .replace(/\$\{NVIDIA_API_KEY\}/g, "***");
+}
+
 function buildBootStrap(canonical, persona, manifest) {
   const includes = manifest.boot_strap?.includes || [];
   const excludes = manifest.boot_strap?.excludes || [];
@@ -140,8 +157,11 @@ function generateHost(host, verifyOnly = false) {
   const bootStrap = buildBootStrap(canonicalSections, personaContent, manifest);
   const bootStrapPath = join(outputDir, "AGENTS.md");
 
+  const configDir = liveConfigDir(manifest);
+  let healthy = true;
+
   if (verifyOnly) {
-    const livePath = manifest.config_dir_default + "/AGENTS.md";
+    const livePath = join(configDir, "AGENTS.md");
     if (existsSync(livePath)) {
       const live = readFileSync(livePath, "utf8");
       const match = live.trim() === bootStrap.trim();
@@ -149,10 +169,10 @@ function generateHost(host, verifyOnly = false) {
       if (!match) {
         console.log(`    Expected ${bootStrap.length} chars, got ${live.length}`);
       }
-      return match;
+      healthy = healthy && match;
     } else {
       console.log(`  Boot strap: LIVE NOT FOUND (${livePath})`);
-      return false;
+      healthy = false;
     }
   } else {
     writeFileSync(bootStrapPath, bootStrap);
@@ -167,18 +187,23 @@ function generateHost(host, verifyOnly = false) {
       writeFileSync(configPath, configFrag);
       console.log(`  Wrote config fragment: ${configPath}`);
     } else {
-      const livePath = manifest.config_dir_default + "/opencode.jsonc";
+      const livePath = join(configDir, "opencode.jsonc");
       if (existsSync(livePath)) {
-        const live = readFileSync(livePath, "utf8");
-        // Compare after resolving env in both
-        const liveResolved = live
-          .replace(/\$\{OPENCODE_CONFIG_DIR\}/g, env.OPENCODE_CONFIG_DIR)
-          .replace(/\$\{OPENCODE_SHARE_DIR\}/g, env.OPENCODE_SHARE_DIR)
-          .replace(/\$\{NVIDIA_API_KEY\}/g, env.NVIDIA_API_KEY)
-          .replace(/\$\{BENNY_ROOT\}/g, env.BENNY_ROOT);
-        const match = liveResolved.trim() === configFrag.trim();
+        // Generated keeps placeholders for the installer; resolve them to live paths before comparing.
+        // Secrets are masked on both sides - never print a key.
+        const resolvedEnv = {
+          ...env,
+          OPENCODE_CONFIG_DIR: configDir,
+          OPENCODE_SHARE_DIR: (process.env.USERPROFILE || "") + "/.local/share/opencode"
+        };
+        const expected = maskSecrets(buildConfigFragment(manifest, resolvedEnv));
+        const actual = maskSecrets(readFileSync(livePath, "utf8"));
+        const match = expected.trim() === actual.trim();
         console.log(`  Config fragment: ${match ? "MATCH" : "DRIFT"} (live: ${livePath})`);
-        return match;
+        healthy = healthy && match;
+      } else {
+        console.log(`  Config fragment: LIVE NOT FOUND (${livePath})`);
+        healthy = false;
       }
     }
 
@@ -205,13 +230,18 @@ function generateHost(host, verifyOnly = false) {
   if (!verifyOnly) writeFileSync(checklistPath, checklist);
 
   console.log(`  Wrote tool-map.md, verify-checklist.md`);
-  return true;
+  return verifyOnly ? healthy : true;
 }
 
 function verifyAll() {
-  console.log("\n=== benny doctor — verifying all hosts ===");
+  console.log("\n=== benny doctor — verifying active hosts ===");
   let allOk = true;
   for (const host of ["opencode", "qoder"]) {
+    const manifest = loadManifest(host);
+    if (manifest.status === "retired") {
+      console.log(`\n=== Skipping ${host} — retired ${manifest.retired_on || ""} (QUARANTINE.md) ===`);
+      continue;
+    }
     try {
       const ok = generateHost(host, true);
       allOk = allOk && ok;

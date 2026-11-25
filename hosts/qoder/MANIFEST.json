@@ -1,6 +1,8 @@
 {
   "host": "qoder",
-  "description": "Qoder Desktop — curated persona + memory pointer, no opencode machinery",
+  "status": "retired",
+  "retired_on": "2026-11-25",
+  "description": "Qoder Desktop — curated persona + memory pointer, no opencode machinery. RETIRED: experiment only, see QUARANTINE.md",
   "canonical_root_env": "BENNY_ROOT",
   "canonical_root_default": "C:/Users/Hp/git/opencode-rules",
   "config_file": "~/.qoder/AGENTS.md",
