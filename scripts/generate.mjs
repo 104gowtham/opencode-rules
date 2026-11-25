@@ -6,7 +6,7 @@
  */
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -233,6 +233,52 @@ function generateHost(host, verifyOnly = false) {
   return verifyOnly ? healthy : true;
 }
 
+function walkTextFiles(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === ".git") continue;
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) walkTextFiles(p, out);
+    else if (/\.(md|json|jsonc|js|mjs|txt)$/i.test(entry.name)) out.push(p);
+  }
+  return out;
+}
+
+function checkSecrets() {
+  const keyFile = join(REPO_ROOT, "mod", "secrets", "nvidia-api-key.txt");
+  const keyPresent = existsSync(keyFile);
+  const leaks = [];
+  for (const dir of [
+    join(REPO_ROOT, "memory"),
+    join(HOSTS_DIR, "opencode", "output"),
+    join(HOSTS_DIR, "qoder", "output")
+  ]) {
+    for (const file of walkTextFiles(dir)) {
+      if (/nvapi-[A-Za-z0-9_-]{12,}/.test(readFileSync(file, "utf8"))) {
+        leaks.push(relative(REPO_ROOT, file).replace(/\\/g, "/"));
+      }
+    }
+  }
+  const ok = keyPresent && leaks.length === 0;
+  console.log(`  Secrets: ${ok ? "OK" : "LEAK"} (key file ${keyPresent ? "present" : "MISSING"}, ${leaks.length} leaked ${leaks.length === 1 ? "file" : "files"})`);
+  if (leaks.length) console.log(`    leaked: ${leaks.join(", ")}`);
+  return ok;
+}
+
+function checkStaleForks() {
+  const quarantine = join(HOSTS_DIR, "codex", "QUARANTINE.md");
+  const deprecation = join(REPO_ROOT, "mod", "payload", "DEPRECATED.md");
+  const stray = [];
+  for (const host of ["opencode", "qoder", "codex"]) {
+    const p = join(HOSTS_DIR, host, "AGENTS.md");
+    if (existsSync(p)) stray.push(`hosts/${host}/AGENTS.md`);
+  }
+  const ok = existsSync(quarantine) && existsSync(deprecation) && stray.length === 0;
+  console.log(`  Stale forks: ${ok ? "OK" : "STRAY"} (codex quarantine ${existsSync(quarantine) ? "present" : "MISSING"}, payload deprecation ${existsSync(deprecation) ? "present" : "MISSING"}, ${stray.length} stray boot straps)`);
+  if (stray.length) console.log(`    stray: ${stray.join(", ")}`);
+  return ok;
+}
+
 function verifyAll() {
   console.log("\n=== benny doctor — verifying active hosts ===");
   let allOk = true;
@@ -250,6 +296,8 @@ function verifyAll() {
       allOk = false;
     }
   }
+  allOk = checkSecrets() && allOk;
+  allOk = checkStaleForks() && allOk;
   console.log(allOk ? "\n✓ All hosts in sync" : "\n✗ Drift detected");
   process.exit(allOk ? 0 : 1);
 }

@@ -15,7 +15,7 @@ canonical/
 
 hosts/
   opencode/MANIFEST.json       ← what opencode needs
-  qoder/MANIFEST.json          ← what qoder needs
+  qoder/MANIFEST.json          ← retired 2026-11-25 (QUARANTINE.md, doctor skips)
   codex/QUARANTINE.md          ← stale, pointer only
 
 scripts/
@@ -113,13 +113,13 @@ New flow:
 node scripts/generate.mjs --verify
 ```
 
-Checks:
-1. Canonical → generated: hash of each section matches
-2. Generated → live: generated boot strap == live AGENTS.md (byte-identical for opencode/qoder)
-3. Generated → live: config fragment matches live `opencode.jsonc` (after env resolution)
-4. Secrets: NVIDIA_API_KEY in env, not in memory files
-5. Tests: all test suites green
-6. No stale forks: codex pointer exists, no other untracked copies
+Checks (active hosts only — Qoder retired 2026-11-25, doctor skips it):
+1. Canonical → live boot strap: built from canonical + manifest, compared byte-for-byte
+2. Generated → live config fragment: compared after env resolution, secrets masked on both sides
+3. Secrets: key file present, no `nvapi-` key leaked into `memory/` or generated outputs
+4. No stale forks: `hosts/codex/QUARANTINE.md` + `mod/payload/DEPRECATED.md` exist, no stray host boot straps
+
+Tests are run separately (`node tests/generator.test.mjs`, `node tests/mod.test.mjs`, etc.) — the generator itself does not run them.
 
 Exit code 0 = healthy. Non-zero = drift detected, prints what's wrong.
 
@@ -137,7 +137,19 @@ No fancy AST — markdown headers are stable. The canonical ledger *is* the spec
 
 ## Why this kills rot
 
-- **Payload is output, not input** — `mod/payload/` is deleted (or archived) once generator works.
+- **Payload is output, not input** — `mod/payload/` is deprecated (see `DEPRECATED.md`), kept only as a rollback fallback for static files/subdirs the generator doesn't emit yet.
 - **Single edit point** — change a rule in canonical, re-generate, all hosts updated.
 - **Tests catch drift** — `mod.test.mjs` extended to verify canonical↔generated↔live.
 - **No hand-edits to generated** — if you catch yourself editing `~/.config/opencode/AGENTS.md`, you're doing it wrong. Edit canonical, re-generate.
+
+## Phase status — complete (2026-11-25)
+
+| Phase | What landed | Where |
+|---|---|---|
+| 0 | Canonical identity layer (`IDENTITY.md`, `GENERATOR.md`) | `docs/benny/` |
+| 1 | Host adapter manifests + quarantine pointers | `hosts/*/MANIFEST.json`, `hosts/*/QUARANTINE.md` |
+| 2 | Generator + `benny doctor` drift check | `scripts/generate.mjs`, `tests/generator.test.mjs` |
+| 3 | Installer wired to generated output; voice module generated; secrets injection | `mod/install.ps1`, `hosts/opencode/output/` |
+| 4 | Real install, doctor hardened (live path, config, secrets, stale forks), full test sweep, ledger released | `6283cb4` + follow-up |
+
+Qoder was retired at his call — "we dont use qoder anymore"; no host-swap proof, by design. Remaining fallback surface is `mod/payload/` (marked deprecated) plus the 90-day skill plan, which he explicitly deferred.
