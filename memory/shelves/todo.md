@@ -36,5 +36,8 @@ User: *"considering my laptop specs, what are some courses, practical ones i can
 
 **The rule that outweighs every course:** three deployed projects where he can explain every line beats twelve certificates. Certificates beat the filter; projects survive the interview.
 
-**Open question to ask him at Nov 25:** is the target **college placement**, **internship hunt**, or **freelance**? It reorders Phases 2-3.
+**Open question (asked 2026-11-25, DEFERRED by him):** placement / internship / freelance — he said "no, not rn, we have something more important at hand" and put the opencode/benny overhaul first. Don't re-ask until he brings the 90-day plan back; it reorders Phases 2-3 then.
+
+### 4. Parked — user-facing QoL ideas (2026-11-20)
+Leave on the roster until he hits a real snag (user demand first). Candidates raised: smarter mail check (filter promo noise when unread is huge, surface replies/deadlines), sharper project walk-in brief (last touched + open threads + next move), quick "what's on my plate" summary, faster gacha logging flow. Revisit when friction shows up.
 

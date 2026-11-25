@@ -81,8 +81,10 @@ const resolvedGen = genJsonc
   .replace(/\$\{OPENCODE_SHARE_DIR\}/g, (process.env.USERPROFILE || "") + "/.local/share/opencode")
   .replace(/\$\{NVIDIA_API_KEY\}/g, "***")  // live has real key
   .replace(/\$\{BENNY_ROOT\}/g, repoRoot.replace(/\\/g, "/"));
-const resolvedLive = liveJsoncContent
-  .replace(/(?<="apiKey": ")[^"]+(?=")/, "***");  // mask real key
+const maskKeys = s => s
+  .replace(/(?<="apiKey":\s*")[^"]+(?=")/g, "***")
+  .replace(/(?<="NVIDIA_API_KEY":\s*")[^"]+(?=")/g, "***");
+const resolvedLive = maskKeys(liveJsoncContent);  // mask real keys in both fields
 ok(resolvedGen.trim() === resolvedLive.trim(), "generated opencode.jsonc == live opencode.jsonc (post-install, env-resolved)");
 
 console.log("generated output structure");
