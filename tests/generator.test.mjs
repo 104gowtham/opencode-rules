@@ -26,6 +26,8 @@ ok(live.stdout.includes("Skipping qoder — retired"), "skips retired Qoder host
 ok(live.stdout.includes("Boot strap: MATCH"), "checks boot strap");
 ok(live.stdout.includes("Config fragment: MATCH"), "checks config fragment, not just boot strap");
 ok(!/LIVE NOT FOUND|DRIFT/.test(live.stdout), "no hidden drift in output");
+ok(live.stdout.includes("Secrets: OK"), "checks secrets without leaking the key");
+ok(live.stdout.includes("Stale forks: OK"), "checks quarantine + payload deprecation markers");
 
 console.log("doctor — drift detection (sandbox with unresolved placeholders)");
 const sandbox = join(tmpdir(), "opencode", "benny-phase4", "doctor-sandbox");
