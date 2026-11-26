@@ -38,12 +38,15 @@ console.log("scripts present");
 for (const s of ["install.ps1", "uninstall.ps1"]) ok(existsSync(join(root, s)), s);
 
 console.log("payload mirrors the config dir");
-for (const d of ["payload/command", "payload/agents", "payload/plugins", "payload/vision-mcp"]) {
+for (const d of ["payload/benny/commands", "payload/benny/launcher", "payload/agents", "payload/plugins", "payload/vision-mcp"]) {
   const p = join(root, d);
   ok(existsSync(p) && statSync(p).isDirectory() && readdirSync(p).length > 0, d + " (non-empty)");
 }
-ok(readdirSync(join(root, "payload", "command")).filter((f) => f.endsWith(".md")).length === 12,
-  "12 slash commands");
+ok(readdirSync(join(root, "payload", "benny", "commands")).filter((f) => f.endsWith(".md")).length === 12,
+  "12 private benny commands");
+ok(existsSync(join(root, "payload", "benny", "launcher", "tui.ts")), "TUI launcher plugin exists");
+const cliFragment = JSON.parse(readFileSync(join(root, "payload", "cli.json"), "utf8"));
+ok(cliFragment.plugins?.includes("./benny/launcher"), "cli.json registers the TUI launcher");
 
 console.log("payload has no dead weight");
 ok(!existsSync(join(root, "payload", "node_modules")), "no node_modules in payload");
@@ -100,7 +103,7 @@ ok(Object.keys(gj.games).length === 6, "payload ships all six games");
 ok(!existsSync(join(root, "payload", "gaming", "ledger.json")), "payload carries NO personal ledger");
 ok(!existsSync(join(root, "payload", "gaming", "state.json")), "payload carries NO personal state");
 ok(existsSync(join(root, "payload", "plugins", "gaming-lib.mjs")), "payload carries gaming-lib.mjs");
-ok(existsSync(join(root, "payload", "command", "gacha.md")), "payload carries the gacha command");
+ok(existsSync(join(root, "payload", "benny", "commands", "gacha.md")), "payload carries the gacha command");
 const inst = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 ok(inst.install.some((i) => i.from === "payload/gaming" && i.to === "gaming"), "manifest installs the gaming dir");
 ok(inst.verify.some((v) => v.includes("gacha")), "manifest verify mentions gacha");

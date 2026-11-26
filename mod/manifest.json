@@ -16,7 +16,7 @@
     { "from": "payload/AGENTS.md",        "to": "AGENTS.md",        "kind": "file" },
     { "from": "payload/cli.json",         "to": "cli.json",         "kind": "file" },
     { "from": "payload/opencode.jsonc",   "to": "opencode.jsonc",   "kind": "file", "templated": true },
-    { "from": "payload/command",          "to": "command",          "kind": "dir" },
+    { "from": "payload/benny",            "to": "benny",            "kind": "dir" },
     { "from": "payload/agents",           "to": "agents",           "kind": "dir" },
     { "from": "payload/plugins",          "to": "plugins",          "kind": "dir" },
     { "from": "payload/dcp.jsonc",        "to": "dcp.jsonc",        "kind": "file" },
@@ -37,7 +37,7 @@
     "ledger loads: ~/.config/opencode/AGENTS.md exists and is valid UTF-8",
     "tools present: rooms_list, room_walkin, push_git, sys_status, gacha",
     "plugins load (4): auto-model-fallback.js, context-guard.js, toolbelt.js, dcp-pruned.js (patched DCP - dep @anthropic-ai/tokenizer + tiktoken MUST be npm-installed in the config dir, they are not shipped in payload; gaming-lib.mjs is a library toolbelt imports, not a plugin)",
-    "commands present: /projects /push-git /afk /back /harvest /notes /learn /status /judge /ideas /wuwa /gacha",
+    "private benny commands present: 12, launched by /benny (not in the built-in slash list)",
     "gaming data dir: ~/.config/opencode/gaming (games.json installed; ledger.json + state.json are personal and survive reinstalls)",
     "mcp: only 'vision' enabled; cloudflare family + glm-vision + pollinations parked (enabled:false)",
     "memory index wired: ../memory/index.md readable"

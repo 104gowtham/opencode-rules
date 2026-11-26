@@ -71,7 +71,7 @@ if ($DryRun) { Write-Host "  [dry-run] no files will be changed" -ForegroundColo
 
 # ---------------------------------------------------------------- 1. dirs
 Step "1. prepare target"
-foreach ($d in @($Config, $Share, (Join-Path $Config 'command'), (Join-Path $Config 'agents'), (Join-Path $Config 'plugins'), (Join-Path $Config 'vision-mcp'), (Join-Path $Config 'gaming'))) {
+foreach ($d in @($Config, $Share, (Join-Path $Config 'benny'), (Join-Path $Config 'agents'), (Join-Path $Config 'plugins'), (Join-Path $Config 'vision-mcp'), (Join-Path $Config 'gaming'))) {
     if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
 }
 Ok "target: $Config"
@@ -112,7 +112,7 @@ foreach ($f in $staticFileMap) {
 }
 
 # Subdirs: prefer generated, fall back to payload
-foreach ($sub in @('command', 'agents', 'plugins', 'vision-mcp', 'gaming', 'voice')) {
+foreach ($sub in @('benny', 'agents', 'plugins', 'vision-mcp', 'gaming', 'voice')) {
     $srcGen = Join-Path $Generated $sub
     $srcOld = Join-Path $Payload $sub
     if (Test-Path $srcGen) { $src = $srcGen; $srcLabel = 'generated' }
@@ -122,6 +122,14 @@ foreach ($sub in @('command', 'agents', 'plugins', 'vision-mcp', 'gaming', 'voic
     Backup-Path $dst
     if (-not $DryRun) { Copy-Item -Path (Join-Path $src '*') -Destination $dst -Recurse -Force }
     Ok "$sub\ (from $srcLabel)"
+}
+
+# Legacy: the old discoverable command\ folder is replaced by private benny\commands.
+$legacyCommands = Join-Path $Config 'command'
+if (Test-Path $legacyCommands) {
+    Backup-Path $legacyCommands
+    if (-not $DryRun) { Remove-Item -Path $legacyCommands -Recurse -Force }
+    Ok 'legacy command\ removed (backed up)'
 }
 
 # ---------------------------------------------------------------- 3. resolve placeholders + inject secrets
@@ -151,6 +159,31 @@ if (Test-Path $jsonc) {
     }
 } else {
     Warn "opencode.jsonc not found at $jsonc"
+}
+
+# TUI-only launcher plugin is registered in cli.json; merge, never replace user settings.
+$cliSource = Join-Path $Payload 'cli.json'
+$cliTarget = Join-Path $Config 'cli.json'
+if (Test-Path $cliSource) {
+    try {
+        $cliAddon = Get-Content $cliSource -Raw -Encoding UTF8 | ConvertFrom-Json
+        $cliLive = if (Test-Path $cliTarget) { Get-Content $cliTarget -Raw -Encoding UTF8 | ConvertFrom-Json } else { [pscustomobject]@{} }
+        $cliMap = @{}
+        foreach ($property in $cliLive.PSObject.Properties) { $cliMap[$property.Name] = $property.Value }
+        $cliPlugins = @()
+        if ($cliMap.ContainsKey('plugins') -and $cliMap['plugins']) { $cliPlugins = @($cliMap['plugins']) }
+        foreach ($plugin in @($cliAddon.plugins)) {
+            if ($cliPlugins -notcontains $plugin) { $cliPlugins += $plugin }
+        }
+        $cliMap['plugins'] = $cliPlugins
+        if (-not $DryRun) {
+            $cliJson = $cliMap | ConvertTo-Json -Depth 20
+            [System.IO.File]::WriteAllText($cliTarget, $cliJson, (New-Object System.Text.UTF8Encoding($false)))
+        }
+        Ok 'cli.json: benny launcher registered'
+    } catch {
+        Warn "cli.json merge failed: $_"
+    }
 }
 
 # ---------------------------------------------------------------- 4. creds
@@ -184,7 +217,8 @@ $checks = @(
     @{ label = 'AGENTS.md';   path = (Join-Path $Config 'AGENTS.md') },
     @{ label = 'cli.json';    path = (Join-Path $Config 'cli.json') },
     @{ label = 'opencode.jsonc'; path = $jsonc },
-    @{ label = 'command\';    path = (Join-Path $Config 'command') },
+    @{ label = 'benny\';      path = (Join-Path $Config 'benny') },
+    @{ label = 'benny\launcher\tui.ts'; path = (Join-Path $Config 'benny/launcher/tui.ts') },
     @{ label = 'agents\';     path = (Join-Path $Config 'agents') },
     @{ label = 'plugins\';    path = (Join-Path $Config 'plugins') },
     @{ label = 'memory\index.md'; path = (Join-Path $ModRoot '..\memory\index.md') }
@@ -206,6 +240,6 @@ if (Test-Path $Backup) { Write-Host "pre-install backup: $Backup" }
 Write-Host ""
 Write-Host "Verify in a fresh opencode session:" -ForegroundColor Cyan
 Write-Host "  tools:    rooms_list, room_walkin, push_git, sys_status"
-Write-Host "  commands: /projects  /push-git  /status  /learn  /ideas  ..."
+Write-Host "  commands: /benny  -> type, autocomplete, pick from the 12 private commands"
 Write-Host "  mcp:      cloudflare, cloudflare-docs, vision, pollinations"
 Write-Host "  ledger:   benny answers as benny (greet + three doors on an empty open)"

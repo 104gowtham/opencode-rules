@@ -1,18 +1,4 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
-  "session": {
-    "thinking": "hide",
-    "markdown": "source"
-  },
-  "mini": {
-    "thinking": "hide"
-  },
-  "debug": {
-    "devtools": true
-  },
-  "theme": {
-    "mode": "system",
-    "name": "opencode"
-  },
-  "animations": true
+  "plugins": ["./benny/launcher"]
 }

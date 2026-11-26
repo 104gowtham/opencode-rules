@@ -62,6 +62,12 @@
     "plugins": []
   },
 
+  "cli_fragment": {
+    "target": "cli.json",
+    "plugins": ["./benny/launcher"],
+    "note": "TUI-only launcher plugin. The installer merges this plugin path into live cli.json; user settings are preserved."
+  },
+
   "tool_map": {
     "canonical_tools": [
       "rooms_list",
@@ -99,7 +105,8 @@
       "gacha"
     ],
     "host_command_names": "same",
-    "note": "All 12 are opencode slash commands (.md in command/). Thin callers to toolbelt or engine. Not portable."
+    "discoverable": false,
+    "note": "All 12 are private prompt files in benny/commands/, not discovered as built-in slash commands. The /benny TUI launcher dispatches them. Not portable."
   },
 
   "plugins": {
@@ -160,7 +167,8 @@
     "opencode.jsonc instructions point at correct AGENTS.md and index.md (via env)",
     "tools present: rooms_list, room_walkin, push_git, sys_status, gacha, say",
     "plugins load (4): auto-model-fallback, context-guard, toolbelt, dcp-pruned",
-    "commands present: 12 slash commands",
+    "private benny commands present: 12 in benny/commands/, not in built-in slash list",
+    "cli.json registers ./benny/launcher TUI plugin; /benny opens the launcher dialog",
     "gaming data dir exists, games.json installed, ledger.json + state.json survive",
     "mcp: vision + gmail enabled, cloudflare family disabled",
     "memory index wired: ${BENNY_ROOT}/memory/index.md readable",
