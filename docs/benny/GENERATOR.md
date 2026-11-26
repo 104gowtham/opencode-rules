@@ -107,6 +107,10 @@ New flow:
 2. `install.ps1` reads generated output + injects secrets → config dir
 3. `mod/payload/` becomes **deprecated** (kept for rollback, marked stale)
 
+### Private commands and the `/benny` launcher
+
+The 12 prompt templates live in `benny/commands/`, not in the discovered command folder, so they no longer clutter the built-in slash list. `benny/launcher/tui.ts` is a TUI-only plugin registered through `cli.json`. `/benny` opens a select dialog with a type bar, filters the 12 by name/description, and submits the chosen prompt into the current session. The no-chat executor is the next frontier, not part of this step.
+
 ## `benny doctor` (verify)
 
 ```bash
