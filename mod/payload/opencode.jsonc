@@ -1,0 +1,83 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "instructions": ["C:/Users/Hp/.config/opencode/AGENTS.md", "C:/Users/Hp/git/opencode-rules/memory/index.md"],
+  "permission": {
+    "read": {
+      "*": "allow",
+      "C:/Windows/**": "deny",
+      "C:/Program Files/**": "deny",
+      "C:/Program Files (x86)/**": "deny",
+      "C:/ProgramData/**": "deny",
+      "C:/$Recycle.Bin/**": "deny",
+      "C:/System Volume Information/**": "deny",
+      "C:/pagefile.sys": "deny",
+      "C:/hiberfil.sys": "deny",
+      "C:/swapfile.sys": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "C:/Windows/**": "deny",
+      "C:/Program Files/**": "deny",
+      "C:/Program Files (x86)/**": "deny",
+      "C:/ProgramData/**": "deny",
+      "C:/$Recycle.Bin/**": "deny",
+      "C:/System Volume Information/**": "deny",
+      "C:/pagefile.sys": "deny",
+      "C:/hiberfil.sys": "deny",
+      "C:/swapfile.sys": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "git *": "allow",
+      "gh *": "allow",
+      "supabase *": "allow",
+      "wrangler *": "allow",
+      "npm *": "allow",
+      "npx *": "allow",
+      "node *": "allow",
+      "cat C:/Windows/**": "deny",
+      "cat /usr/**": "deny",
+      "cat /etc/**": "deny",
+      "type C:/Windows/**": "deny",
+      "del C:/Windows/**": "deny",
+      "Remove-Item C:/Windows/**": "deny",
+      "rm -rf /usr/**": "deny",
+      "rm -rf /etc/**": "deny"
+    }
+  },
+  "provider": {
+    "nvidia": {
+      "options": {
+        "apiKey": "__NVIDIA_API_KEY__"
+      }
+    }
+  },
+  "mcp": {
+    "cloudflare": { "type": "remote", "url": "https://mcp.cloudflare.com/mcp", "enabled": false, "oauth": {} },
+    "cloudflare-docs": { "type": "remote", "url": "https://docs.mcp.cloudflare.com/mcp", "enabled": false },
+    "cloudflare-bindings": { "type": "remote", "url": "https://bindings.mcp.cloudflare.com/mcp", "enabled": false, "oauth": {} },
+    "cloudflare-builds": { "type": "remote", "url": "https://builds.mcp.cloudflare.com/mcp", "enabled": false, "oauth": {} },
+    "cloudflare-observability": { "type": "remote", "url": "https://observability.mcp.cloudflare.com/mcp", "enabled": false, "oauth": {} },
+    "vision": {
+      "type": "local",
+      "command": [
+        "node",
+        "C:/Users/Hp/.config/opencode/vision-mcp/index.js"
+      ],
+      "enabled": true,
+      "environment": {
+        "NVIDIA_API_KEY": "__NVIDIA_API_KEY__",
+        "VISION_MODEL": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      }
+    },
+    "pollinations": {
+      "type": "local",
+      "command": ["pollinations-mcp"],
+      "enabled": false
+    }
+  },
+  // DCP is NOT loaded from npm anymore — it lives as a patched local plugin at
+  // plugins/dcp-pruned.js (see dcp.jsonc). npm @latest would overwrite the fix.
+  "plugins": []
+}

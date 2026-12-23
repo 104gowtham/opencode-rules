@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Opencode-DCP/opencode-dynamic-context-pruning/master/dcp.schema.json",
+  // Local patched copy lives at ~/.config/opencode/plugins/dcp-pruned.js
+  // Never reinstall @tarquinen/opencode-dcp@latest: it would replace patches:
+  // - no nudge injection into user messages
+  // - nudges injected as separate synthetic parts (never appended into existing text), prevents chat leaks
+  "autoUpdate": false,
+  "pruneNotification": "minimal",
+  "pruneNotificationType": "toast",
+  "compress": {
+    "nudgeFrequency": 30
+  }
+}
